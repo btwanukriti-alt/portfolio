@@ -132,16 +132,29 @@ export default function Work() {
   // either side of it. Cards further along load as the row reaches them. A video fades in over its
   // still once its first frame is ready. Sources are set directly on the videos, so loading never
   // re-renders the section. Phones held upright get the portrait cut.
+  // Touch screens (phones, usually on mobile data) are lighter: only the open card's video loads,
+  // and only once the row is on screen; until then each card shows its still. Opening a project
+  // stops every video download, so the project page isn't kept waiting behind them.
   const near = useRef(false)
   const requested = useRef<boolean[]>([])
   const loading = useRef(false)
   const loadNext = useRef(() => {})
+  const stopVideos = () => {
+    near.current = false
+    for (const v of videos.current) {
+      if (!v?.getAttribute('src')) continue
+      v.pause()
+      v.removeAttribute('src')
+      v.load()
+    }
+  }
   useEffect(() => {
+    const touch = touchScreen()
     loadNext.current = () => {
       if (!near.current || loading.current) return
       const at = activeRef.current
-      // The open card, then its neighbours (the one ahead first).
-      const i = [at, at + 1, at - 1].find((j) => j >= 0 && j < N && !requested.current[j])
+      // The open card, then (except on touch screens) its neighbours, the one ahead first.
+      const i = (touch ? [at] : [at, at + 1, at - 1]).find((j) => j >= 0 && j < N && !requested.current[j])
       const frame = i === undefined ? null : videos.current[i]
       if (i === undefined || !frame) return
       requested.current[i] = true
@@ -160,7 +173,7 @@ export default function Work() {
         loadNext.current()
         io.disconnect()
       },
-      { rootMargin: '150% 0px' },
+      { rootMargin: touchScreen() ? '0px' : '150% 0px' },
     )
     io.observe(el)
     return () => io.disconnect()
@@ -217,6 +230,7 @@ export default function Work() {
     if (!start || !p || e.timeStamp - start.t > 400 || Math.hypot(p.clientX - start.x, p.clientY - start.y) > 10) return
     // The link's own click would follow; this one goes now and the click is dropped.
     e.preventDefault()
+    stopVideos()
     router.push(caseStudyHref(PROJECTS[i].slug))
   }
   const leaveCard = (e: React.PointerEvent) => {
@@ -671,6 +685,7 @@ export default function Work() {
                     onPointerLeave={leaveCard}
                     onTouchStart={(e) => touchStart(e, i)}
                     onTouchEnd={(e) => touchEnd(e, i)}
+                    onClick={stopVideos}
                     style={{ background: project.color }}
                     className="absolute inset-0 block cursor-pointer overflow-hidden [@media(hover:hover)]:cursor-none"
                   >
