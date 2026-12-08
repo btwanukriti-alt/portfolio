@@ -59,9 +59,37 @@ export const ERP = {
   beforeNote: 'The old screens are rebuilt with sample names and figures. [[confirm the client is OK with showing the old system\'s layout]]',
 
   // ---------- Who it's for ----------
-  usersTitle: 'Who opens these screens',
+  usersTitle: 'Who opens these screens, and what they need to get done',
   users:
-    '[[Who uses each screen and what they ask it. For example: the trust chairman checks the group total, the accountant chases pending fees by batch, the principal watches staff attendance. Replace with what you actually know.]]',
+    '[[Who uses each screen. For example: the trust chairman, the accountant, the principal, HR. Replace with what you actually know about the client\'s roles.]]',
+  // Use cases: the jobs each screen has to do. These are read from what the screens offer, not from
+  // research; the owner of each job is a gap until Anu confirms the roles.
+  useCases: [
+    { job: 'See whether the group is on track for the year', who: '[[role]]', where: 'Finance dashboard' },
+    { job: 'Find which college, programme and batch is furthest behind on fees', who: '[[role]]', where: 'Drill-down drawers' },
+    { job: 'Check who is absent, late or on leave today', who: '[[role]]', where: 'Staff attendance' },
+    { job: 'Spot a settlement that is late or pending', who: '[[role]]', where: 'Settlements' },
+  ],
+
+  // ---------- Key decisions ----------
+  decisionsTitle: 'Three decisions shaped the redesign',
+  decisions: [
+    {
+      title: 'Drawers over the page, not new pages',
+      text: 'Each level opens as a drawer over the one before, and the earlier levels stay as labelled spines. A new page per level would lose the comparison you came from.',
+      trade: 'Four stacked drawers get narrow on a small laptop. [[how the design handles this, or note it as a known limit]]',
+    },
+    {
+      title: 'Percent of target before rupees',
+      text: 'Rows are compared by percent collected against what each one expected, so a small college and a large one sit on the same scale. The rupee amounts stay in the row for anyone who needs them.',
+      trade: 'A large college slightly behind can owe more money than a small college far behind, so pending stays a visible column.',
+    },
+    {
+      title: 'Two drill-down orders, one kept',
+      text: 'The file explores two orders below programme: batch then department, and department then batch. [[which order you kept, and why]]',
+      trade: '[[what the other order did better]]',
+    },
+  ],
 
   insight: 'What if every level answered the same question: who is furthest behind, and by how much?',
 
@@ -178,5 +206,14 @@ export const ERP = {
     'Time to find the weakest college, old screens vs new',
     'How often finance staff drill past college level',
     'Whether the lowest-collection line changes what they open first',
+  ],
+
+  // ---------- Sources ----------
+  sourcesTitle: 'What this is based on',
+  sources: [
+    'The client\'s existing ERP screens: finance stats, the Head Wise Totals export, staff, settlements and bank accounts. Rebuilt here with sample names and figures.',
+    'My earlier version of the redesign, from the same file.',
+    '[[the brief or PRD, and any client calls or messages about goals]]',
+    'No user research or usage data. Step and column counts are counted from the designs.',
   ],
 }

@@ -177,6 +177,16 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
           <p className={`${BODY} mt-6`}>
             <Text>{ERP.users}</Text>
           </p>
+          <ul className="m-0 mt-8 grid list-none gap-3 p-0">
+            {ERP.useCases.map((u) => (
+              <li key={u.job} className="grid gap-1 rounded-[16px] bg-[#F6F7F9] p-5 min-[701px]:grid-cols-[1fr_auto] min-[701px]:items-center min-[701px]:gap-6">
+                <span className="text-[16px] leading-[1.45] font-semibold text-ink">{u.job}</span>
+                <span className="text-[14px] leading-[1.45] text-muted">
+                  <Text>{u.who}</Text> · {u.where}
+                </span>
+              </li>
+            ))}
+          </ul>
         </Section>
 
         <Section className={COL}>
@@ -221,6 +231,28 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
             <BeforeAfter before={ERP.compare.before} after={ERP.compare.after} />
           </Reveal>
           <p className="m-0 mt-3 text-[14px] leading-[1.5] text-muted">Drag across the picture or use the slider. Every figure is sample data.</p>
+        </Section>
+
+        {/* ---------- Key decisions ---------- */}
+        <Section className={COL}>
+          <h2 className={H2}>{ERP.decisionsTitle}</h2>
+          <ol className="m-0 mt-10 grid list-none gap-10 p-0">
+            {ERP.decisions.map((d, i) => (
+              <li key={d.title} className="grid grid-cols-[2.2em_1fr] gap-x-3">
+                <span className="font-title text-[22px] leading-[1.1] font-bold text-[var(--c-accent)]">{i + 1}</span>
+                <div>
+                  <h3 className={H3}>{d.title}</h3>
+                  <p className={`${BODY} mt-3`}>
+                    <Text>{d.text}</Text>
+                  </p>
+                  <p className="m-0 mt-3 text-[15px] leading-[1.55] text-muted">
+                    <span className="font-semibold text-ink">What it trades off: </span>
+                    <Text>{d.trade}</Text>
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </Section>
 
         {/* ---------- Final design ---------- */}
@@ -304,6 +336,18 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
             {ERP.measure.map((m) => (
               <li key={m} className={BODY}>
                 {m}
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        {/* ---------- Sources ---------- */}
+        <Section className={`${COL} border-t border-line pt-10`}>
+          <h2 className={`${H3}`}>{ERP.sourcesTitle}</h2>
+          <ul className="m-0 mt-4 grid gap-2 pl-5">
+            {ERP.sources.map((x) => (
+              <li key={x} className="text-[15px] leading-[1.55] text-muted">
+                <Text>{x}</Text>
               </li>
             ))}
           </ul>
