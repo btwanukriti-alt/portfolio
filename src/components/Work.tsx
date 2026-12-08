@@ -151,7 +151,9 @@ export default function Work() {
   useEffect(() => {
     const touch = touchScreen()
     loadNext.current = () => {
-      if (!near.current || loading.current) return
+      // On a touch screen only the open card loads, so a video that is still loading never holds
+      // up the next card the user swipes to.
+      if (!near.current || (loading.current && !touch)) return
       const at = activeRef.current
       // The open card, then (except on touch screens) its neighbours, the one ahead first.
       const i = (touch ? [at] : [at, at + 1, at - 1]).find((j) => j >= 0 && j < N && !requested.current[j])
@@ -161,6 +163,10 @@ export default function Work() {
       loading.current = true
       const cut = matchMedia('(orientation: portrait) and (max-width: 719px)').matches ? 'port' : 'land'
       frame.src = `/showcase/video/${PROJECTS[i].slug}-${cut}.mp4?v=${SHOWCASE_VERSION}`
+      // iOS Safari ignores preload and only fetches a video once it is asked to: load it now, and
+      // play it if its card is already the settled one (its play() call came before it had a source).
+      frame.load()
+      if (playing.current[i]) playVideo(frame)
     }
   }, [])
   useEffect(() => {
