@@ -173,3 +173,45 @@
     translate: 0 -6px;
   }
 }
+
+/* College ERP drill-down loop (src/components/college/ErpMotion.tsx): 10s, dashboard, then the
+   college drawer, then the programme drawer. Paused until on screen (data-on); with reduced motion
+   it rests on the last state. Transforms and opacity only. */
+.erp-clip .erp-clip-d1,
+.erp-clip .erp-clip-d2 {
+  transform: translateX(0);
+}
+.erp-clip .erp-clip-dim {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .erp-clip .erp-clip-d1 {
+    animation: erp-d1 10s cubic-bezier(0.16, 1, 0.3, 1) infinite paused;
+  }
+  .erp-clip .erp-clip-d2 {
+    animation: erp-d2 10s cubic-bezier(0.16, 1, 0.3, 1) infinite paused;
+  }
+  .erp-clip .erp-clip-dim {
+    animation: erp-dim 10s ease infinite paused;
+  }
+  .erp-clip[data-on] .erp-clip-d1,
+  .erp-clip[data-on] .erp-clip-d2,
+  .erp-clip[data-on] .erp-clip-dim {
+    animation-play-state: running;
+  }
+}
+@keyframes erp-d1 {
+  0%, 14% { transform: translateX(105%); }
+  26%, 88% { transform: translateX(0); }
+  96%, 100% { transform: translateX(105%); }
+}
+@keyframes erp-d2 {
+  0%, 46% { transform: translateX(105%); }
+  58%, 86% { transform: translateX(0); }
+  94%, 100% { transform: translateX(105%); }
+}
+@keyframes erp-dim {
+  0%, 12% { opacity: 0; }
+  24%, 88% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
