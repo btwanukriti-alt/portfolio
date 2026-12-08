@@ -250,6 +250,12 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
                     <Text>{d.trade}</Text>
                   </p>
                 </div>
+                {'clip' in d && d.clip && (
+                  <div className="col-span-2 mt-8 min-[1001px]:-mx-[180px]">
+                    <DrawerClip />
+                    <p className="m-0 mt-3 text-[14px] leading-[1.5] text-muted">The dashboard, then a college, then one of its programs. Every figure is sample data.</p>
+                  </div>
+                )}
               </li>
             ))}
           </ol>
@@ -273,9 +279,9 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
                     </p>
                   </div>
                 </div>
-                {(p.image || p.clip) && (
-                  <div className={`${WIDE} mt-8 ${p.image && p.image.height > p.image.width ? 'max-w-[860px]' : ''}`}>
-                    {p.clip ? <DrawerClip /> : p.image && <Shot image={p.image} />}
+                {p.image && (
+                  <div className={`${WIDE} mt-8 ${p.image.height > p.image.width ? 'max-w-[860px]' : ''}`}>
+                    <Shot image={p.image} />
                   </div>
                 )}
               </li>

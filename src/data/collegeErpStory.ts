@@ -8,6 +8,9 @@ const S = '/case-studies/college-erp/story'
 export type StoryImage = { src: string; width: number; height: number; alt: string }
 const img = (file: string, width: number, height: number, alt: string): StoryImage => ({ src: `${S}/${file}`, width, height, alt })
 
+const F = '/case-studies/college-erp/final'
+const fimg = (file: string, width: number, height: number, alt: string): StoryImage => ({ src: `${F}/${file}`, width, height, alt })
+
 export const ERP = {
   chip: 'Internship · [[company or "a college group, under NDA"]] · [[dates]]',
   title: 'From a 28-column spreadsheet to the weakest batch in two clicks',
@@ -72,21 +75,23 @@ export const ERP = {
   ],
 
   // ---------- Key decisions ----------
-  decisionsTitle: 'Three decisions shaped the redesign',
+  // The first one is the main idea of the project, shown with the drawer loop.
+  decisionsTitle: 'The decisions that shaped the redesign',
   decisions: [
     {
-      title: 'Drawers over the page, not new pages',
-      text: 'Each level opens as a drawer over the one before, and the earlier levels stay as labelled spines. A new page per level would lose the comparison you came from.',
-      trade: 'Four stacked drawers get narrow on a small laptop. [[how the design handles this, or note it as a known limit]]',
+      title: 'Drill down in drawers, not new pages',
+      text: 'The group dashboard stays behind every level. A college opens as a drawer over it, a program opens inside that drawer, and "All Colleges" stays on the left as a spine you can click back to. Each level repeats the same banner, the same lowest-collection line and the same table, so once you can read one level you can read them all.',
+      trade: 'Stacked drawers leave less width for the table on a small laptop. [[how the design handles this, or note it as a known limit]]',
+      clip: true,
     },
     {
-      title: 'Percent of target before rupees',
-      text: 'Rows are compared by percent collected against what each one expected, so a small college and a large one sit on the same scale. The rupee amounts stay in the row for anyone who needs them.',
-      trade: 'A large college slightly behind can owe more money than a small college far behind, so pending stays a visible column.',
+      title: 'Rupees and percent answer different questions, so both stay',
+      text: 'Pending by college ranks colleges by rupees owed, with the percent of expected beside each bar: where the most money is. Collection efficiency ranks them by percent, lowest first: who is furthest behind. A large college can owe the most while a small one is further behind, so the dashboard shows both.',
+      trade: 'Two rankings of the same colleges take more room than one.',
     },
     {
       title: 'Two drill-down orders, one kept',
-      text: 'The file explores two orders below programme: batch then department, and department then batch. [[which order you kept, and why]]',
+      text: 'The file explores two orders below program: batch then department, and department then batch. The final goes college, program, batch. [[why you kept this order]]',
       trade: '[[what the other order did better]]',
     },
   ],
@@ -94,33 +99,25 @@ export const ERP = {
   insight: 'What if every level answered the same question: who is furthest behind, and by how much?',
 
   // ---------- Rejected ideas ----------
-  rejectedTitle: 'My first version got some of this wrong',
+  // Only changes visible between my earlier frames and the final ones. The earlier frames are cropped
+  // so the client's name doesn't show.
+  rejectedTitle: 'What I changed from my first version',
   rejectedIntro:
     'These frames are from my earlier version of the dashboard and drawers. The reasons are how I read the changes now. [[confirm each reason, or replace it with what actually drove the change: client feedback, a dev constraint, a review]]',
   rejected: [
     {
-      title: 'A greeting banner with a bare 80%',
-      why: 'The bar said 80% collected but never said 80% of what. The final names the target at the end of the bar.',
-      image: img('earlier-banner.webp', 965, 212, 'Earlier banner: Welcome back, received total, and an 80% collected bar with no target'),
+      title: 'A month-by-month curve with nothing to compare it to',
+      why: 'The earlier chart rose and fell by month, so it could not say whether collection was on track. The final plots fees received so far against a dashed line for what was expected, and greys out the months not yet due.',
+      image: img('earlier-progress.webp', 655, 355, 'Earlier collection progress chart: a monthly curve with no expected line'),
     },
     {
-      title: 'A second figure under every number',
-      why: 'Each amount carried a smaller ₹1.60 Cr with an info icon, which doubled what you had to read. [[what the second figure stood for]]',
-      image: img('earlier-drawer-head.webp', 1120, 420, 'Earlier B.Tech drawer header: every figure has a smaller amount and an info icon beneath it'),
+      title: 'A lowest-collection line that named itself',
+      why: 'Inside the B.Tech drawer, the earlier banner said the lowest collection was B.Tech. The final names the weakest row one level down: inside B.Tech, the 2029 batch.',
+      image: img('earlier-drawer-head.webp', 1120, 420, 'Earlier B.Tech drawer: the lowest-collection line names B.Tech itself'),
     },
     {
-      title: 'A lowest-collection line with no way in',
-      why: 'Inside the B.Tech drawer it named B.Tech itself, and it had no action. The final names the weakest row one level down and opens it.',
-      image: undefined,
-    },
-    {
-      title: 'A collection chart with no target line',
-      why: 'A curve that rises and falls by month cannot say whether collection is on track. The final draws the target as a dashed line.',
-      image: img('earlier-progress.webp', 655, 355, 'Earlier collection progress chart: a monthly curve with no target line'),
-    },
-    {
-      title: 'A pending-amount ranking in crores',
-      why: 'Ranking colleges by rupees pending puts the biggest college on top, not the one furthest behind. The final ranks by percent collected against target.',
+      title: 'Collection efficiency in no particular order',
+      why: 'The earlier list mixed colleges in no order. The final sorts them lowest first, so the college furthest behind is always the first line.',
       image: undefined,
     },
   ],
@@ -129,45 +126,51 @@ export const ERP = {
   compareTitle: 'The same finance data, before and after',
   compare: {
     before: img('before-finance.webp', 1440, 1000, 'Before: the old finance stats page'),
-    after: img('after-finance.webp', 1440, 1000, 'After: the new finance dashboard with a target bar and collection by college'),
+    after: fimg('f1-dashboard-top.webp', 1440, 1000, 'After: the finance dashboard with received against expected, fees received so far and pending by college'),
   },
 
   // ---------- Final design, piece by piece ----------
   finalTitle: 'The final design, piece by piece',
   pieces: [
     {
-      title: 'One banner, one target',
-      text: 'Received sits next to its percentage, and the target closes the bar. Pending, expected and fines sit under it as three equal tiles, so the eye reads one number first.',
-      image: img('summary.webp', 2040, 546, 'The consolidated finances banner: ₹93.8 Cr received, 83.8% collected, target ₹112 Cr'),
+      title: 'One screen answers: how much is in, how much is pending, and where',
+      text: 'The dashboard opens on received against expected for all five colleges, then fees received so far against the expected line, pending by college, and collection efficiency with the lowest college first. The college table at the bottom opens any college.',
+      image: fimg('f1-dashboard.webp', 1440, 2633, 'The finance dashboard: summary banner, fees received so far, alerts, pending by college, collection efficiency, income contribution and the college table'),
     },
     {
-      title: 'Colleges ranked by how far behind they are',
-      text: 'Collection by college shows each one as a percentage of what it expected, coloured green, amber or red, so a small college and a large one compare fairly. The table under it opens any college.',
-      image: img('dashboard.webp', 2240, 2531, 'The full finance dashboard: banner, collection chart with target line, alerts, collection by college and the college table'),
+      title: 'Every college side by side, with scholarships next to the fees',
+      text: 'Revenue contribution puts all five colleges in one table with received, expected, pending, fines and collection percent. Scholarships approved, pending and expected sit under the matching fee figures.',
+      image: fimg('f2-revenue.webp', 1440, 1275, 'Revenue contribution: totals with scholarships beneath them, and all five colleges in one table'),
     },
     {
-      title: 'Drill down without leaving the page',
-      text: 'Group, college, programme and batch each open as a drawer over the last. The levels behind stay visible as labelled spines on the left, so you always know where you are and can step back.',
-      clip: true,
+      title: 'Open a college without losing the group view behind it',
+      text: 'A college opens as a drawer over the dashboard, with "All Colleges" kept as a labelled spine on the left. Its banner, its lowest-collection line and its program table use the same layout as the level above.',
+      image: fimg('f3-college-drawer.webp', 1440, 1009, 'Engineering College drawer: banner, lowest collection B Tech, and the program table'),
     },
     {
-      title: 'The weakest row is named at every level',
-      text: 'Each drawer opens with a lowest-collection line that names the weakest row one level down, its pending amount and its percentage, with a button straight to it. The same row is tinted in the table.',
-      image: img('drawer-programme.webp', 1600, 1362, 'The BA LLB drawer: lowest collection is the 2025 batch at 33% collected, with an Open batch button'),
+      title: 'Drill into a program and the weakest batch is called out first',
+      text: 'Opening a program shows its batches in the same drawer. The banner above the table names the batch furthest behind, with its pending amount and collection percent.',
+      image: fimg('f4-batch-drawer.webp', 1440, 924, 'B Tech drawer: lowest collection is the 2029 batch, then the four batches'),
     },
     {
-      title: 'The spreadsheet becomes a tab',
-      text: 'Every drawer has a Fee heads tab next to its rows, so the fee-head detail from the 28-column export sits at the level you are already looking at. [[add a frame of the final Fee heads tab]]',
+      title: 'Same drawer, one tab over: which fee head is falling behind',
+      text: 'The Fee Breakdown tab turns the 28-column export into five columns at the level you are already looking at: fee head, received, expected, pending and collection percent.',
+      image: fimg('f5-fee-breakdown.webp', 1440, 1064, 'B Tech drawer on the Fee Breakdown tab: lowest collection is the transport fee'),
     },
     {
-      title: 'Staff attendance you can filter',
-      text: 'Status tabs carry their counts (present, absent, on leave, late, early check-out), with search and college, department and division filters. Check-in and check-out times are coloured when they are off.',
-      image: img('attendance.webp', 2240, 1352, 'The attendance list with status tabs and counts, search, filters, and coloured check-in times'),
+      title: 'Colleges ranked by overdue settlements, so the urgent ones come first',
+      text: 'Settlements groups the bank settlements by college, counts the overdue transactions and tags each college Critical, At risk or On track.',
+      image: fimg('f6-settlements.webp', 1440, 964, 'Settlements by college with overdue counts and risk tags'),
     },
     {
-      title: 'A late settlement looks late',
-      text: 'Settlements split into pending, settled, late and refunded. A late row is tinted and says "2 days late" in its status, and "Due in the next 7 days" replaces the old "Future Settlements" total.',
-      image: img('settlements.webp', 2240, 1370, 'The settlements screen with status tabs, and a late row tinted and marked 2 days late'),
+      title: 'Each settlement shows its timeline and the payments that make it up',
+      text: 'A settlement opens with its due date next to its settled date, a three-step timeline from initiated to settled, and the transactions that add up to its amount.',
+      image: fimg('f7-settlement-detail.webp', 1440, 1140, 'Settlement detail drawer: dates, status, timeline and four transactions'),
+    },
+    {
+      title: "Today's attendance across five colleges at a glance",
+      text: 'Staff overview opens on present, absent, on leave, late check-in and early check-out counts, then attendance by college, alerts and the top absentees.',
+      image: fimg('s1-staff.webp', 1440, 2415, 'Staff overview: attendance counts, attendance today by college, alerts, staff by college and role, and top absentees'),
     },
   ],
 
@@ -179,23 +182,23 @@ export const ERP = {
     {
       task: 'Find the batch furthest behind on fees',
       before: 'Open the finance stats page and divide pending by expected for each of the 9 batch rows. [[how you moved between colleges in the old system]]',
-      after: '2 clicks from the dashboard: the college, then the programme. The lowest-collection line names the batch. No arithmetic.',
+      after: '2 clicks from the dashboard: the college, then the program its banner names. The batch drawer names the weakest batch. No arithmetic.',
     },
     {
-      task: 'See who checked in late today',
-      before: 'No late status. Scan the check-in column of the whole list.',
-      after: '1 click on the Late tab, which shows its count before you click.',
+      task: 'See which fee head is falling behind',
+      before: 'Download the 28-column export and compare paid against total for each of the 8 fee heads.',
+      after: '1 click on the Fee Breakdown tab of the drawer you are in. Its banner names the lowest fee head.',
     },
     {
-      task: 'Find settlements that came in late',
+      task: 'Find the colleges with overdue settlements',
       before: 'Compare due date and settled date on every row. The remark reads "Settlement on Time" either way.',
-      after: '1 click on the Late tab. Each late row says how many days late.',
+      after: 'The settlements list opens on the overdue count and a risk tag for each college, most urgent first.',
     },
   ],
   counts: [
-    ['28 → 5', 'columns: the export vs each drawer table (name, received, expected, pending, collection)'],
-    ['1 pattern', 'the same drawer, banner and table at four levels: group, college, programme, batch'],
-    ['1 scale', 'green, amber and red mean the same thing across finance, staff and settlements'],
+    ['28 → 5', 'columns: the export vs the Fee Breakdown tab (fee head, received, expected, pending, collection)'],
+    ['1 drawer', 'the same banner, lowest-collection line and table for colleges, programs and fee heads'],
+    ['5 colleges', 'compared on one screen, where the old page showed one at a time [[confirm the old page was per college]]'],
   ] as [string, string][],
   feedback: '[[A real line of feedback from the client, PM or developers, if you have one. Leave this out if not.]]',
 
@@ -203,7 +206,7 @@ export const ERP = {
   reflectTitle: 'Looking back',
   differently: '[[One or two things you would do differently. For example, whether you would test the drill-down order with the accountant before building out all four levels.]]',
   measure: [
-    'Time to find the weakest college, old screens vs new',
+    'Time to find the weakest batch, old screens vs new',
     'How often finance staff drill past college level',
     'Whether the lowest-collection line changes what they open first',
   ],

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { reducedMotion } from '@/lib/gsap'
 import type { StoryImage } from '@/data/collegeErpStory'
 
-const S = '/case-studies/college-erp/story'
+const S = '/case-studies/college-erp/final'
 
 // The drill-down as a short loop, built from the redesigned screens: the dashboard, then the college
 // drawer, then the programme drawer slide in over it. Pure CSS transforms (keyframes in globals.css),
@@ -26,27 +26,27 @@ export function DrawerClip() {
     <div
       ref={box}
       data-on={on ? '' : undefined}
-      className="erp-clip relative isolate aspect-[2240/1650] w-full overflow-hidden rounded-[clamp(14px,1.6vw,24px)] bg-[#F4F6FA] ring-1 ring-[#E4E7EE]"
+      className="erp-clip relative isolate aspect-[1440/1000] w-full overflow-hidden rounded-[clamp(14px,1.6vw,24px)] bg-[#F4F6FA] ring-1 ring-[#E4E7EE]"
       role="img"
-      aria-label="Animation: from the finance dashboard, the Vertex Law College drawer slides in, then the BA LLB drawer slides in over it, with the earlier levels kept as spines on the left"
+      aria-label="Animation: from the finance dashboard, the Engineering College drawer slides in, then the B Tech drawer slides in over it, with All Colleges kept as a spine on the left"
     >
-      <img className="absolute inset-0 h-full w-full object-cover object-top" src={`${S}/dashboard.webp`} alt="" width={2240} height={2531} loading="lazy" decoding="async" />
+      <img className="absolute inset-0 h-full w-full object-cover object-top" src={`${S}/f1-dashboard-top.webp`} alt="" width={1440} height={1000} loading="lazy" decoding="async" />
       <div className="erp-clip-dim absolute inset-0 bg-[#0B1530]/35" />
       <img
-        className="erp-clip-d1 absolute top-[2%] right-0 h-auto w-[80%] rounded-l-[14px] shadow-[-24px_0_60px_rgba(8,21,58,0.25)]"
-        src={`${S}/drawer-college.webp`}
+        className="erp-clip-d1 absolute top-[1%] right-[0.5%] h-auto w-[83.5%] rounded-[14px] shadow-[-24px_0_60px_rgba(8,21,58,0.25)]"
+        src={`${S}/clip-college.webp`}
         alt=""
-        width={1600}
-        height={1362}
+        width={1203}
+        height={988}
         loading="lazy"
         decoding="async"
       />
       <img
-        className="erp-clip-d2 absolute top-[2%] right-0 h-auto w-[72%] rounded-l-[14px] shadow-[-24px_0_60px_rgba(8,21,58,0.3)]"
-        src={`${S}/drawer-programme.webp`}
+        className="erp-clip-d2 absolute top-[1%] right-[0.5%] h-auto w-[83.5%] rounded-[14px] shadow-[-24px_0_60px_rgba(8,21,58,0.3)]"
+        src={`${S}/clip-batch.webp`}
         alt=""
-        width={1600}
-        height={1362}
+        width={1203}
+        height={904}
         loading="lazy"
         decoding="async"
       />
