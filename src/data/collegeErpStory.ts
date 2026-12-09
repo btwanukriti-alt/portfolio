@@ -145,7 +145,7 @@ export const ERP = {
     {
       title: 'Open a college without losing the group view behind it',
       text: 'A college opens as a drawer over the dashboard, with "All Colleges" kept as a labelled spine on the left. Its banner, its lowest-collection line and its program table use the same layout as the level above.',
-      image: fimg('f3-college-drawer.webp', 1440, 1009, 'Engineering College drawer: banner, lowest collection B Tech, and the program table'),
+      image: fimg('f3-college-drawer.webp', 1440, 1009, 'Aster Engineering College drawer: banner, lowest collection B Tech, and the program table'),
     },
     {
       title: 'Drill into a program and the weakest batch is called out first',
