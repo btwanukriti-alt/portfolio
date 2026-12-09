@@ -11,6 +11,25 @@ const img = (file: string, width: number, height: number, alt: string): StoryIma
 const F = '/case-studies/college-erp/final'
 const fimg = (file: string, width: number, height: number, alt: string): StoryImage => ({ src: `${F}/${file}`, width, height, alt })
 
+// How a piece is shown: a tall screen scrolls in a window; an interaction plays with a cursor.
+// Click targets are in the screen's own 1440-wide pixels, with the screen at its top.
+type Rect = [number, number, number, number]
+type Click = { at: [number, number]; hl: Rect }
+const scroll = { kind: 'scroll' as const }
+const flow = (label: string, ...steps: { image: StoryImage; click?: Click }[]) => ({ kind: 'flow' as const, label, steps })
+
+const SHOT = {
+  f3: fimg('f3-college-drawer.webp', 1440, 1009, 'Aster Engineering College drawer with its programs'),
+  f4: fimg('f4-batch-drawer.webp', 1440, 924, 'B Tech drawer: the banner names the 2029 batch'),
+  f5: fimg('f5-fee-breakdown.webp', 1440, 1064, 'Fee Breakdown tab: the banner names the transport fee'),
+  f6: fimg('f6-settlements.webp', 1440, 964, 'Settlements by college with overdue counts and risk tags'),
+  f7b: fimg('f7b-settlements-split.webp', 1440, 1500, 'Settlements list on the left and the selected settlement on the right'),
+  e2: fimg('e2-directory.webp', 1440, 799, 'Staff directory: colleges on the left, departments with staff counts on the right'),
+  e3: fimg('e3-staff-cards.webp', 1440, 1489, 'Staff cards for the Computer Science department'),
+  e4: fimg('e4-profile-identity.webp', 1440, 789, 'Employee profile, Identity tab, with the PAN number masked'),
+  e5: fimg('e5-profile-background.webp', 1440, 1107, 'Employee profile, Background tab: work experience, education, PhD and eligibility'),
+}
+
 export const ERP = {
   chip: 'Internship · [[company or "a college group, under NDA"]] · [[dates]]',
   title: 'From a 28-column spreadsheet to the weakest batch in two clicks',
@@ -90,8 +109,8 @@ export const ERP = {
       trade: 'The ranking uses rupees only.',
     },
     {
-      title: 'Pick one drill-down order',
-      text: 'I tried two orders below program. The final order is college, program, batch. [[why you kept this order]]',
+      title: 'Two drill-down orders',
+      text: 'I designed two orders below program. One goes straight to batches. The other adds departments: college, program, department, batch. [[why you kept both or which one leads]]',
       trade: '[[what the other order did better]]',
     },
   ],
@@ -129,72 +148,85 @@ export const ERP = {
       problem: 'Totals had no target.',
       text: 'It shows received against expected for all five colleges. Below are monthly collection, pending by college and alerts. Click a college in the table to open it.',
       image: fimg('f1-dashboard.webp', 1440, 1996, 'Finance dashboard with totals, monthly collection, pending by college, alerts and the college table'),
+      motion: scroll,
     },
     {
       title: 'Revenue by college',
       text: 'All five colleges are in one table. Scholarships sit under the fee amounts.',
       image: fimg('f2-revenue.webp', 1440, 1275, 'Revenue contribution: all five colleges in one table'),
+      motion: scroll,
     },
     {
       title: 'College drawer',
       problem: 'Batches were hard to compare.',
       text: 'A college opens as a drawer. A banner names its weakest program.',
       image: fimg('f3-college-drawer.webp', 1440, 1009, 'Aster Engineering College drawer with its programs'),
+      motion: flow('A click on B Tech opens its drawer.', { image: SHOT.f3, click: { at: [372, 598], hl: [291, 565, 1047, 74] } }, { image: SHOT.f4 }),
     },
     {
       title: 'Program drawer',
       problem: 'Nothing pointed to the batch that needed action.',
       text: 'The banner names the batch furthest behind, with its pending amount.',
       image: fimg('f4-batch-drawer.webp', 1440, 924, 'B Tech drawer: the banner names the 2029 batch'),
+      motion: flow('A click on the Fee Breakdown tab shows the fee heads.', { image: SHOT.f4, click: { at: [1120, 474], hl: [864, 454, 522, 40] } }, { image: SHOT.f5 }),
     },
     {
       title: 'Fee breakdown',
       problem: 'Fee details were in a 28-column export.',
       text: 'A tab in the same drawer shows each fee head in five columns.',
       image: fimg('f5-fee-breakdown.webp', 1440, 1064, 'Fee Breakdown tab: the banner names the transport fee'),
+      motion: scroll,
     },
     {
       title: 'Settlements by college',
       problem: 'Late settlements looked on time.',
       text: 'Each college shows its overdue count and a risk tag. The most urgent college is first.',
       image: fimg('f6-settlements.webp', 1440, 964, 'Settlements by college with overdue counts and risk tags'),
+      motion: flow('A click on Aster Law College opens its settlements with the first one selected.', { image: SHOT.f6, click: { at: [477, 500], hl: [341, 462, 1038, 76] } }, { image: SHOT.f7b }),
     },
     {
       title: 'Settlement details',
       problem: 'Checking one settlement meant scanning a long table.',
       text: 'Pick a settlement from the list. Its details, timeline and transactions show on the right.',
       image: fimg('f7b-settlements-split.webp', 1440, 1500, 'Settlements list on the left and the selected settlement on the right'),
+      motion: scroll,
     },
     {
       title: 'Staff overview',
       problem: 'Attendance was one long list.',
       text: 'It starts with today\'s counts. Colleges with the lowest attendance come first.',
       image: fimg('s1-staff.webp', 1440, 2415, 'Staff overview with attendance counts, attendance by college and top absentees'),
+      motion: scroll,
     },
     {
       title: 'Staff details',
       text: 'It shows staff by type and by college. Roles, experience and publications sit below.',
       image: fimg('e1-staff-details.webp', 1440, 1830, 'Staff details: totals by type, staff by college, roles, experience and publications'),
+      motion: scroll,
     },
     {
       title: 'Staff directory',
       text: 'Pick a college, then a department. It works like the finance drawers.',
       image: fimg('e2-directory.webp', 1440, 799, 'Staff directory: colleges on the left, departments with staff counts on the right'),
+      motion: flow('A click on Computer Science opens its staff cards.', { image: SHOT.e2, click: { at: [783, 346], hl: [666, 311, 336, 72] } }, { image: SHOT.e3 }),
     },
     {
       title: 'Staff cards',
       text: 'Each card shows the role, contact details and IDs. Filters stay at the top.',
       image: fimg('e3-staff-cards.webp', 1440, 1489, 'Staff cards for the Computer Science department'),
+      motion: scroll,
     },
     {
       title: 'Employee profile',
       text: 'Tabs split the profile into identity, background, research, workshops and achievements. ID numbers are masked.',
       image: fimg('e4-profile-identity.webp', 1440, 789, 'Employee profile, Identity tab, with the PAN number masked'),
+      motion: flow('A click on the Background tab shows work history and education.', { image: SHOT.e4, click: { at: [590, 270], hl: [480, 252, 200, 40] } }, { image: SHOT.e5 }),
     },
     {
       title: 'Background and credentials',
       text: 'Work history and education sit side by side. PhD and eligibility details follow.',
       image: fimg('e5-profile-background.webp', 1440, 1107, 'Employee profile, Background tab: work experience, education, PhD and eligibility'),
+      motion: scroll,
     },
   ],
 

@@ -8,6 +8,7 @@ import Contact from '../Contact'
 import ShowcaseVideo from '../ShowcaseVideo'
 import { Reveal, SplitReveal } from '../Reveal'
 import { BeforeAfter, DrawerClip } from './ErpMotion'
+import { ScrollShot, FlowShot, type FlowStep } from './ScreenMotion'
 import ErpSideNav from './ErpSideNav'
 
 // Long-form College Group ERP case study. Structure: a colour hero with the product framed under
@@ -72,6 +73,20 @@ function Stage({ image, caption }: { image: StoryImage; caption?: string }) {
         <Img image={image} className="rounded-[clamp(8px,1vw,14px)] shadow-[0_20px_60px_rgba(4,10,30,0.35)]" />
       </div>
       {caption && <figcaption className={CAP}>{caption}</figcaption>}
+    </Reveal>
+  )
+}
+
+type PieceMotion = { kind: 'scroll' } | { kind: 'flow'; label: string; steps: FlowStep[] }
+
+// A final screen that moves: a scrolling window for tall screens, a cursor for an interaction.
+function MotionStage({ image, motion }: { image: StoryImage; motion: PieceMotion }) {
+  return (
+    <Reveal as="figure" className="m-0">
+      <div className="rounded-[clamp(14px,1.6vw,22px)] bg-[linear-gradient(160deg,var(--c-accent),var(--c-deep))] p-[clamp(10px,2.6vw,36px)]">
+        {motion.kind === 'scroll' ? <ScrollShot image={image} /> : <FlowShot steps={motion.steps} label={motion.label} />}
+      </div>
+      <figcaption className={CAP}>{motion.kind === 'scroll' ? 'Scrolls through the full screen. Hover to pause. Sample data.' : `${motion.label} Sample data.`}</figcaption>
     </Reveal>
   )
 }
@@ -349,7 +364,7 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
                   </ul>
                   {p.image && (
                     <div className="mt-7">
-                      <Stage image={p.image} />
+                      {'motion' in p && p.motion ? <MotionStage image={p.image} motion={p.motion} /> : <Stage image={p.image} />}
                     </div>
                   )}
                 </li>
