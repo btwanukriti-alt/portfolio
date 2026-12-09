@@ -21,7 +21,8 @@ export const ERP = {
     ['Team', '[[who you worked with: PM, developers, the client contact]]'],
     ['Scope', 'Finance dashboard, four-level drill-down, staff attendance, settlements'],
     ['Timeline', '3 months'],
-    ['Status', '[[design delivered / handed off / in development / live]]'],
+    ['Platform', 'Desktop and laptop first'],
+    ['Status', 'Designed, never shipped: I left the company before it was built'],
   ] as [string, string][],
 
   tldr: [
@@ -39,18 +40,26 @@ export const ERP = {
     {
       title: 'Totals had nothing to be measured against',
       text: 'Five grey tiles showed expected, received, pending, received with fines and fines, each also spelled out in words. There was no target and no percentage, so a big number could be good news or bad news.',
+      label: 'Totals with no target',
+      image: img('issue-totals.webp', 1390, 240, 'Five grey total tiles from the old finance page'),
     },
     {
       title: 'Comparing batches meant doing arithmetic',
       text: 'Each of the nine batch rows listed rupee amounts only. To find the batch furthest behind, you had to divide pending by expected yourself, row by row.',
+      label: 'Rows of rupees only',
+      image: img('issue-rows.webp', 1080, 256, 'Old batch rows listing expected, received, fines and pending in rupees'),
     },
     {
       title: 'The detail lived in a 28-column export',
       text: 'The Head Wise Totals button downloaded a sheet with 4 label columns and 8 fee heads, each split into total, paid and due. That is 28 columns, read on a laptop screen.',
+      label: 'A 28-column export',
+      image: img('issue-export.webp', 1218, 315, 'Part of the old Head Wise Totals export'),
     },
     {
       title: 'Staff and settlements had the same flat shape',
       text: 'Staff attendance was three counts and one long list, where each row was only present or absent. In settlements, every row read "processed" and "Settlement on Time", including rows settled two days after their due date.',
+      label: 'Every row looks the same',
+      image: img('issue-settlements.webp', 1334, 272, 'Old settlement rows that all read processed and Settlement on Time'),
     },
   ],
   before: {
@@ -64,12 +73,20 @@ export const ERP = {
   // ---------- Who it's for ----------
   usersTitle: 'Who opens these screens, and what they need to get done',
   users:
-    '[[Who uses each screen. For example: the trust chairman, the accountant, the principal, HR. Replace with what you actually know about the client\'s roles.]]',
+    'What each person sees depends on their role. Everyone works on a desktop or laptop.',
+  roles: [
+    { name: 'Owners and trustees', sees: 'All five colleges', need: 'Whether the group is on track for the year.' },
+    { name: 'Group finance head', sees: 'All five colleges', need: 'Which college, program or batch is behind, and by how much.' },
+    { name: 'College finance head', sees: 'One college, down to departments and programs', need: 'Which program, batch or fee head in their college needs a follow-up.' },
+  ],
+  priorities: 'The client asked for two things, in this order: transparency across departments, then pending fees and status that are visible enough for problems to surface on their own.',
+  statement: 'Show every finance head, at their own level, where fees are behind and by how much, without opening a spreadsheet.',
+  statementSource: 'Written from the client\'s two priorities',
   // Use cases: the jobs each screen has to do. These are read from what the screens offer, not from
   // research; the owner of each job is a gap until Anu confirms the roles.
   useCases: [
-    { job: 'See whether the group is on track for the year', who: '[[role]]', where: 'Finance dashboard' },
-    { job: 'Find which college, programme and batch is furthest behind on fees', who: '[[role]]', where: 'Drill-down drawers' },
+    { job: 'See whether the group is on track for the year', who: 'Owners, trustees, group finance head', where: 'Finance dashboard' },
+    { job: 'Find which college, program and batch is furthest behind on fees', who: 'Group and college finance heads', where: 'Drill-down drawers' },
     { job: 'Check who is absent, late or on leave today', who: '[[role]]', where: 'Staff attendance' },
     { job: 'Spot a settlement that is late or pending', who: '[[role]]', where: 'Settlements' },
   ],
@@ -129,6 +146,7 @@ export const ERP = {
   pieces: [
     {
       title: 'One screen answers: how much is in, how much is pending, and where',
+      problem: 'Five grey totals with no target, so a big number could be good or bad news.',
       text: 'The dashboard opens on received against expected for all five colleges, with scholarships beside each total. Below sit fees collected each month, pending by college with the highest first, and alerts. The college table at the bottom opens any college.',
       image: fimg('f1-dashboard.webp', 1440, 1996, 'The finance dashboard: summary banner, fees collected each month, alerts, pending by college and the college table'),
     },
@@ -139,31 +157,37 @@ export const ERP = {
     },
     {
       title: 'Open a college without losing the group view behind it',
+      problem: 'Comparing batches meant dividing pending by expected by hand, row by row.',
       text: 'A college opens as a drawer over the dashboard. Every level you pass stays on the left as a labelled spine, so you can step back to any of them. Its banner, its lowest-collection line and its program table use the same layout as the level above.',
       image: fimg('f3-college-drawer.webp', 1440, 1009, 'Aster Engineering College drawer: banner, lowest collection B Tech, and the program table'),
     },
     {
       title: 'Drill into a program and the weakest batch is called out first',
+      problem: 'Nothing pointed at the batch that needed a follow-up.',
       text: 'Opening a program shows its batches in the same drawer. The banner above the table names the batch furthest behind, with its pending amount and collection percent.',
       image: fimg('f4-batch-drawer.webp', 1440, 924, 'B Tech drawer: lowest collection is the 2029 batch, then the four batches'),
     },
     {
       title: 'Same drawer, one tab over: which fee head is falling behind',
+      problem: 'Fee-head detail lived in a 28-column export.',
       text: 'The Fee Breakdown tab turns the 28-column export into five columns at the level you are already looking at: fee head, received, expected, pending and collection percent.',
       image: fimg('f5-fee-breakdown.webp', 1440, 1064, 'B Tech drawer on the Fee Breakdown tab: lowest collection is the transport fee'),
     },
     {
       title: 'Colleges ranked by overdue settlements, so the urgent ones come first',
+      problem: 'Every settlement read "processed" and "Settlement on Time", even late ones.',
       text: 'Settlements groups the bank settlements by college, counts the overdue transactions and tags each college Critical, At risk or On track.',
       image: fimg('f6-settlements.webp', 1440, 964, 'Settlements by college with overdue counts and risk tags'),
     },
     {
       title: 'Pick a settlement from the list and its details stay beside it',
+      problem: 'Checking one settlement meant reading due and settled dates across a long table.',
       text: 'Settlements open as a split view: the list on the left, tagged Pending or Overdue with due dates, and the selected settlement pinned on the right with its due date, a timeline from initiated to settled, and the transactions that add up to its amount.',
       image: fimg('f7b-settlements-split.webp', 1440, 1500, 'Settlements split view: the pending list on the left and the selected settlement on the right, with timeline and four transactions'),
     },
     {
       title: "Today's attendance across five colleges at a glance",
+      problem: 'Attendance was three counts and one long list of present or absent.',
       text: 'Staff overview opens on present, absent, on leave, late check-in and early check-out counts. Attendance by college lists the lowest present rate first, and a needs-attention list sits beside it, above staff by role and the top absentees.',
       image: fimg('s1-staff.webp', 1440, 2415, 'Staff overview: attendance counts, attendance by college lowest first, needs attention, staff by college and role, and top absentees'),
     },
