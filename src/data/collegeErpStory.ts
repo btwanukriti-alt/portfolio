@@ -80,14 +80,14 @@ export const ERP = {
   decisions: [
     {
       title: 'Drill down in drawers, not new pages',
-      text: 'The group dashboard stays behind every level. A college opens as a drawer over it, a program opens inside that drawer, and "All Colleges" stays on the left as a spine you can click back to. Each level repeats the same banner, the same lowest-collection line and the same table, so once you can read one level you can read them all.',
+      text: 'The group dashboard stays behind every level. A college opens as a drawer over it, a program opens inside that drawer, and each level you pass stays on the left as a labelled spine ("All Colleges", then the college) that you can click back to. Each level repeats the same banner, the same lowest-collection line and the same table, so once you can read one level you can read them all.',
       trade: 'Stacked drawers leave less width for the table on a small laptop. [[how the design handles this, or note it as a known limit]]',
       clip: true,
     },
     {
       title: 'Rupees and percent answer different questions, so both stay',
-      text: 'Pending by college ranks colleges by rupees owed, with the percent of expected beside each bar: where the most money is. Collection efficiency ranks them by percent, lowest first: who is furthest behind. A large college can owe the most while a small one is further behind, so the dashboard shows both.',
-      trade: 'Two rankings of the same colleges take more room than one.',
+      text: 'Pending by college ranks colleges by rupees owed: where the most money is. Beside each bar sits the percent of expected still pending: who is furthest behind. A large college can owe the most while a small one is further behind, so one chart shows both.',
+      trade: 'The bars rank by rupees only, so the college furthest behind in percent is not always at the top.',
     },
     {
       title: 'Two drill-down orders, one kept',
@@ -106,8 +106,8 @@ export const ERP = {
     'These frames are from my earlier version of the dashboard and drawers. The reasons are how I read the changes now. [[confirm each reason, or replace it with what actually drove the change: client feedback, a dev constraint, a review]]',
   rejected: [
     {
-      title: 'A month-by-month curve with nothing to compare it to',
-      why: 'The earlier chart rose and fell by month, so it could not say whether collection was on track. The final plots fees received so far against a dashed line for what was expected, and greys out the months not yet due.',
+      title: 'A curve that made unfinished months look like a drop',
+      why: 'The earlier chart drew one line through the months, so a month still in progress read as a fall. The final gives each month its own labelled bar, marks December as month to date with a lighter bar, and leaves January to May as empty slots that are not due yet.',
       image: img('earlier-progress.webp', 655, 355, 'Earlier collection progress chart: a monthly curve with no expected line'),
     },
     {
@@ -115,18 +115,13 @@ export const ERP = {
       why: 'Inside the B.Tech drawer, the earlier banner said the lowest collection was B.Tech. The final names the weakest row one level down: inside B.Tech, the 2029 batch.',
       image: img('earlier-drawer-head.webp', 1120, 420, 'Earlier B.Tech drawer: the lowest-collection line names B.Tech itself'),
     },
-    {
-      title: 'Collection efficiency in no particular order',
-      why: 'The earlier list mixed colleges in no order. The final sorts them lowest first, so the college furthest behind is always the first line.',
-      image: undefined,
-    },
   ],
 
   // ---------- Before / after ----------
   compareTitle: 'The same finance data, before and after',
   compare: {
     before: img('before-finance.webp', 1440, 1000, 'Before: the old finance stats page'),
-    after: fimg('f1-dashboard-top.webp', 1440, 1000, 'After: the finance dashboard with received against expected, fees received so far and pending by college'),
+    after: fimg('f1-dashboard-top.webp', 1440, 1000, 'After: the finance dashboard with received against expected, fees collected each month and alerts'),
   },
 
   // ---------- Final design, piece by piece ----------
@@ -134,8 +129,8 @@ export const ERP = {
   pieces: [
     {
       title: 'One screen answers: how much is in, how much is pending, and where',
-      text: 'The dashboard opens on received against expected for all five colleges, then fees received so far against the expected line, pending by college, and collection efficiency with the lowest college first. The college table at the bottom opens any college.',
-      image: fimg('f1-dashboard.webp', 1440, 2633, 'The finance dashboard: summary banner, fees received so far, alerts, pending by college, collection efficiency, income contribution and the college table'),
+      text: 'The dashboard opens on received against expected for all five colleges, with scholarships beside each total. Below sit fees collected each month, pending by college with the highest first, and alerts. The college table at the bottom opens any college.',
+      image: fimg('f1-dashboard.webp', 1440, 1996, 'The finance dashboard: summary banner, fees collected each month, alerts, pending by college and the college table'),
     },
     {
       title: 'Every college side by side, with scholarships next to the fees',
@@ -144,7 +139,7 @@ export const ERP = {
     },
     {
       title: 'Open a college without losing the group view behind it',
-      text: 'A college opens as a drawer over the dashboard, with "All Colleges" kept as a labelled spine on the left. Its banner, its lowest-collection line and its program table use the same layout as the level above.',
+      text: 'A college opens as a drawer over the dashboard. Every level you pass stays on the left as a labelled spine, so you can step back to any of them. Its banner, its lowest-collection line and its program table use the same layout as the level above.',
       image: fimg('f3-college-drawer.webp', 1440, 1009, 'Aster Engineering College drawer: banner, lowest collection B Tech, and the program table'),
     },
     {
@@ -163,14 +158,14 @@ export const ERP = {
       image: fimg('f6-settlements.webp', 1440, 964, 'Settlements by college with overdue counts and risk tags'),
     },
     {
-      title: 'Each settlement shows its timeline and the payments that make it up',
-      text: 'A settlement opens with its due date next to its settled date, a three-step timeline from initiated to settled, and the transactions that add up to its amount.',
-      image: fimg('f7-settlement-detail.webp', 1440, 1140, 'Settlement detail drawer: dates, status, timeline and four transactions'),
+      title: 'Pick a settlement from the list and its details stay beside it',
+      text: 'Settlements open as a split view: the list on the left, tagged Pending or Overdue with due dates, and the selected settlement pinned on the right with its due date, a timeline from initiated to settled, and the transactions that add up to its amount.',
+      image: fimg('f7b-settlements-split.webp', 1440, 1500, 'Settlements split view: the pending list on the left and the selected settlement on the right, with timeline and four transactions'),
     },
     {
       title: "Today's attendance across five colleges at a glance",
-      text: 'Staff overview opens on present, absent, on leave, late check-in and early check-out counts, then attendance by college, alerts and the top absentees.',
-      image: fimg('s1-staff.webp', 1440, 2415, 'Staff overview: attendance counts, attendance today by college, alerts, staff by college and role, and top absentees'),
+      text: 'Staff overview opens on present, absent, on leave, late check-in and early check-out counts. Attendance by college lists the lowest present rate first, and a needs-attention list sits beside it, above staff by role and the top absentees.',
+      image: fimg('s1-staff.webp', 1440, 2415, 'Staff overview: attendance counts, attendance by college lowest first, needs attention, staff by college and role, and top absentees'),
     },
   ],
 

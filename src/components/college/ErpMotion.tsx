@@ -28,16 +28,16 @@ export function DrawerClip() {
       data-on={on ? '' : undefined}
       className="erp-clip relative isolate aspect-[1440/1000] w-full overflow-hidden rounded-[clamp(14px,1.6vw,24px)] bg-[#F4F6FA] ring-1 ring-[#E4E7EE]"
       role="img"
-      aria-label="Animation: from the finance dashboard, the Aster Engineering College drawer slides in, then the B Tech drawer slides in over it, with All Colleges kept as a spine on the left"
+      aria-label="Animation: from the finance dashboard, the Aster Engineering College drawer slides in, then the B Tech drawer slides in over it, with each level kept as a spine on the left"
     >
       <img className="absolute inset-0 h-full w-full object-cover object-top" src={`${S}/f1-dashboard-top.webp`} alt="" width={1440} height={1000} loading="lazy" decoding="async" />
       <div className="erp-clip-dim absolute inset-0 bg-[#0B1530]/35" />
       <img
-        className="erp-clip-d1 absolute top-[1%] right-[0.5%] h-auto w-[83.5%] rounded-[14px] shadow-[-24px_0_60px_rgba(8,21,58,0.25)]"
+        className="erp-clip-d1 absolute top-[0.4%] right-[3.75%] h-auto w-[87.64%] rounded-[14px] shadow-[-24px_0_60px_rgba(8,21,58,0.25)]"
         src={`${S}/clip-college.webp`}
         alt=""
-        width={1203}
-        height={988}
+        width={1262}
+        height={987}
         loading="lazy"
         decoding="async"
       />
