@@ -6,15 +6,13 @@ import type { StoryImage } from '@/data/collegeErpStory'
 import { SSH } from '@/data/sshClientStory'
 import SiteHeader from '../SiteHeader'
 import Contact from '../Contact'
-import ShowcaseVideo from '../ShowcaseVideo'
 import { Reveal, SplitReveal } from '../Reveal'
 import { ScrollShot, FlowShot, type FlowStep } from '../college/ScreenMotion'
 import ErpSideNav from '../college/ErpSideNav'
 
 // Long-form SSH Client case study, on the same layout as the College ERP one: a title hero with the
-// intro video, a context block with outcome cards and users, the key decisions, the final design piece by piece on
-// tinted backdrops (tall screens scroll, interactions play with a cursor), a dark impact panel with
-// counts from the designs only, and a reflection. Copy is in sshClientStory.ts.
+// add-a-host flow, a context block and users, the key decisions, the final design piece by piece on
+// tinted backdrops (tall screens scroll, interactions play with a cursor), and a reflection. Copy is in sshClientStory.ts.
 
 // [[...]] in the copy is a gap for Anu: shown as a marked placeholder until she fills it in.
 function Text({ children }: { children: string }) {
@@ -46,7 +44,6 @@ const NAV: [string, string][] = [
   ['problem', 'Problem'],
   ['approach', 'Approach'],
   ['final', 'Final design'],
-  ['impact', 'Impact'],
 ]
 
 type PieceMotion = { kind: 'scroll' } | { kind: 'flow'; label: string; steps: FlowStep[] }
@@ -114,14 +111,12 @@ export default function SshClientStory({ project, brand }: { project: Project; b
           {SSH.lede}
         </Reveal>
       </header>
-      {project.showcase && (
-        <Reveal
-          className="relative isolate mx-auto mt-[clamp(40px,7vh,72px)] aspect-video w-full overflow-hidden bg-[var(--c-tint)] portrait:aspect-[9/16] portrait:w-[min(100vw,48.375svh)]"
-          delay={200}
-        >
-          <ShowcaseVideo className="pointer-events-none absolute inset-0 h-full w-full border-0" slug={project.slug} title={`${project.title} showcase`} />
-        </Reveal>
-      )}
+      <Reveal className="mx-auto mt-[clamp(40px,7vh,72px)] w-full max-w-[1200px] px-[var(--gutter)]" delay={200}>
+        <div className={BACKDROP}>
+          <FlowShot steps={SSH.heroFlow.steps} label={SSH.heroFlow.label} />
+        </div>
+        <p className={CAP}>{SSH.heroFlow.label} Sample data.</p>
+      </Reveal>
 
       <main className="mx-auto grid max-w-[1200px] px-[var(--gutter)] pb-[clamp(80px,12vh,140px)] min-[1200px]:grid-cols-[170px_minmax(0,1fr)] min-[1200px]:gap-x-10">
         <aside className="hidden pt-[clamp(72px,11vh,128px)] min-[1200px]:block">
@@ -169,15 +164,6 @@ export default function SshClientStory({ project, brand }: { project: Project; b
               ))}
             </dl>
 
-            <h3 className={`${H3} mt-10`}>Outcomes</h3>
-            <dl className="m-0 mt-5 grid gap-3 min-[701px]:grid-cols-3">
-              {SSH.counts.map(([n, what]) => (
-                <Reveal key={n} className="rounded-[16px] border border-line bg-white p-5">
-                  <dt className="font-title text-[clamp(24px,2.2vw,30px)] leading-none font-bold tracking-[-0.02em] text-ink">{n}</dt>
-                  <dd className="m-0 mt-3 text-[14px] leading-[1.5] text-muted">{what}</dd>
-                </Reveal>
-              ))}
-            </dl>
           </Section>
 
           {/* ---------- Problem ---------- */}
@@ -283,37 +269,6 @@ export default function SshClientStory({ project, brand }: { project: Project; b
             </ol>
           </Section>
 
-          {/* ---------- Impact: dark panel, counts from the designs only ---------- */}
-          <Section id="impact">
-            <h2 className={H2}>{SSH.outcomesTitle}</h2>
-            <p className={`${BODY} mt-6`}>{SSH.outcomesIntro}</p>
-
-            <Reveal className="mt-8 overflow-hidden rounded-[22px] bg-[#14161C] text-white">
-              <div className="p-[clamp(22px,3vw,40px)]">
-                <p className={`${KICK} text-white/55`}>Same task, before and with this app</p>
-                <ul className="m-0 mt-6 grid list-none gap-6 p-0">
-                  {SSH.tasks.map((t) => (
-                    <li key={t.task} className="grid gap-3 min-[801px]:grid-cols-[200px_1fr_1fr] min-[801px]:gap-6">
-                      <p className="m-0 text-[16px] leading-[1.4] font-semibold">{t.task}</p>
-                      <p className="m-0 text-[14px] leading-[1.55] text-white/60">
-                        <span className="mb-1 block text-[11px] font-semibold tracking-[0.1em] text-white/40 uppercase">Before</span>
-                        <Text>{t.before}</Text>
-                      </p>
-                      <p className="m-0 text-[14px] leading-[1.55] text-white/90">
-                        <span className="mb-1 block text-[11px] font-semibold tracking-[0.1em] text-[var(--c-pop)] uppercase">New</span>
-                        <Text>{t.after}</Text>
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-
-            <p className={`${BODY} mt-8`}>
-              <Text>{SSH.feedback}</Text>
-            </p>
-          </Section>
-
           {/* ---------- Reflection ---------- */}
           <Section>
             <h2 className={H2}>What I would do differently</h2>
@@ -321,14 +276,6 @@ export default function SshClientStory({ project, brand }: { project: Project; b
               <li className={BODY}>
                 <Text>{SSH.differently}</Text>
               </li>
-            </ul>
-            <h3 className={`${H3} mt-10`}>What I&apos;d measure next</h3>
-            <ul className="m-0 mt-4 grid gap-2 pl-5">
-              {SSH.measure.map((m) => (
-                <li key={m} className={BODY}>
-                  {m}
-                </li>
-              ))}
             </ul>
           </Section>
 

@@ -27,12 +27,27 @@ const SHOT = {
   sftp: img('p10-sftp.webp', 936, 'SFTP: local files on the left, quick connect and recent hosts on the right'),
   sessions: img('p11-sessions.webp', 936, 'Active sessions grouped by day, with host, device, location and key'),
   newHost: img('p12-newhost.webp', 936, 'New host panel next to the empty hosts list'),
+  hostFilled: img('p14-host-connection.webp', 936, 'New host, Connection tab filled in: address, port, label, tags, group and vault'),
+  hostAuth: img('p15-host-auth.webp', 936, 'New host, Authentication tab: username, password or SSH key'),
+  hostAdvanced: img('p16-host-advanced.webp', 936, 'New host, Advanced tab: agent forwarding, Mosh, startup command, host chaining and proxy'),
+  hostCreated: img('p18-host-created.webp', 936, 'The new host card with stats, terminal, files and Connect'),
+  groupBasic: img('p19-group-basic.webp', 936, 'New group panel, Basic Info tab, next to the list of groups'),
+  groupCloud: img('p20-group-cloud.webp', 936, 'New group, Cloud Sync tab: AWS, DigitalOcean or Azure with region and keys'),
+  groupProtocol: img('p21-group-protocol.webp', 936, 'New group, Protocol tab: shared SSH and Telnet logins'),
 }
 
 export const SSH = {
   chip: 'Product design · [[company or "a developer tools startup"]] · [[dates]]',
   title: 'An SSH client that shows a server’s health before you open a terminal',
   lede: 'I designed a multi-platform SSH client. Next to hosts, keys and files, it shows the health of every server.',
+
+  heroFlow: flow(
+    'Adding a host, then opening its stats.',
+    { image: SHOT.newHost, note: 'Add a host from one side panel', click: { at: [1188, 324], hl: [979, 300, 420, 47] } },
+    { image: SHOT.hostFilled, note: 'Address, port, label, tags and group', click: { at: [1348, 887], hl: [1287, 866, 123, 40] } },
+    { image: SHOT.hostCreated, note: 'The host is ready', click: { at: [269, 379], hl: [255, 365, 30, 30] } },
+    { image: SHOT.overview, note: 'Its health opens first' },
+  ),
 
   facts: [
     ['Role', 'Sole product designer. I designed the whole UI from scratch.'],
@@ -144,34 +159,32 @@ export const SSH = {
       image: SHOT.sessions,
     },
     {
-      title: 'Adding a host',
-      text: 'A side panel keeps the list in view. Connection, authentication, advanced and appearance settings sit in tabs.',
-      image: SHOT.newHost,
+      title: 'Connection settings',
+      problem: 'A host needs more than an address.',
+      text: 'Four tabs keep the form short. Authentication takes a password or an SSH key. Advanced holds agent forwarding, Mosh, a startup command, host chaining and a proxy.',
+      image: SHOT.hostAdvanced,
+      motion: flow(
+        'The New Host tabs, one by one.',
+        { image: SHOT.hostFilled, note: 'Connection: where the server is', point: [977, 279, 424, 466], click: { at: [1143, 236], hl: [1092, 220, 104, 33] } },
+        { image: SHOT.hostAuth, note: 'Authentication: password or SSH key', point: [977, 468, 423, 45], click: { at: [1249, 236], hl: [1199, 220, 100, 33] } },
+        { image: SHOT.hostAdvanced, note: 'Advanced: forwarding, Mosh, jump hosts and proxy', point: [966, 276, 447, 560] },
+      ),
+    },
+    {
+      title: 'Groups with cloud sync',
+      text: 'A group can pull its hosts from AWS, DigitalOcean or Azure. It also sets one SSH and Telnet login for every host inside it.',
+      image: SHOT.groupCloud,
+      motion: flow(
+        'The New Group tabs, one by one.',
+        { image: SHOT.groupBasic, note: 'Basic info: label and parent group', click: { at: [1194, 241], hl: [1126, 224, 137, 34] } },
+        { image: SHOT.groupCloud, note: 'Cloud sync: AWS, DigitalOcean or Azure', point: [1006, 378, 361, 35], click: { at: [1332, 241], hl: [1270, 224, 125, 34] } },
+        { image: SHOT.groupProtocol, note: 'Protocol: one login for the whole group', point: [985, 295, 410, 380] },
+      ),
     },
   ],
 
-  // ---------- Outcomes ----------
-  outcomesTitle: 'Impact',
-  outcomesIntro: 'There is no usage data. These comparisons come from the designs.',
-  tasks: [
-    { task: 'Check if a disk is full', before: 'Connect, then run df -h on each server.', after: 'The overview shows a warning. Storage shows each mount.' },
-    { task: 'Find the busiest process', before: 'Connect, then run top.', after: 'The Activity tab lists processes by CPU.' },
-    { task: 'See who is connected', before: '[[how this was checked before]]', after: 'The sessions page, grouped by day.' },
-  ],
-  counts: [
-    ['2 clicks', 'from the hosts list to any health tab'],
-    ['5 tabs', 'for one server’s health'],
-    ['1 place', 'for keys, certificates, Windows Hello and FIDO2'],
-  ] as [string, string][],
-  feedback: '[[A real quote from the client or team, if you have one]]',
-
   // ---------- Reflection ----------
   differently: '[[One thing you would do differently]]',
-  measure: [
-    'How often people open stats before the terminal',
-    'Time to spot a full disk or a stopped service',
-    'How many teams share command packages',
-  ],
 
   // ---------- Sources ----------
   sourcesTitle: 'Sources',
