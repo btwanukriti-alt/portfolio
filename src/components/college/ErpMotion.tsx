@@ -6,50 +6,155 @@ import type { StoryImage } from '@/data/collegeErpStory'
 
 const S = '/case-studies/college-erp/final'
 
-// The drill-down as a short loop, built from the redesigned screens: the dashboard, then the college
-// drawer, then the programme drawer slide in over it. Pure CSS transforms (keyframes in globals.css),
-// so iOS composites it like a video without decoding one. It only runs while on screen, and with
-// reduced motion it rests on the last state.
+// The drill-down, step by step, built from the redesigned screens (made-up data). A cursor clicks a
+// college row, its drawer slides in from the right; it clicks a program, the program drawer slides in
+// over it and the earlier level stays visible as a spine on the left; then it clicks the Fee Breakdown
+// tab. The clicked row or tab is highlighted each time. Positions are in the 1440×1000 frame of the
+// screens. Runs only while on screen; with reduced motion it shows the last step, still.
+const W = 1440
+const H = 1000
+const pct = (n: number, of: number) => `${(n / of) * 100}%`
+type Rect = [x: number, y: number, w: number, h: number]
+const box = ([x, y, w, h]: Rect) => ({ left: pct(x, W), top: pct(y, H), width: pct(w, W), height: pct(h, H) })
+
+// Each target: where the cursor clicks and the row or tab to highlight.
+const TARGETS: { at: [number, number]; hl: Rect }[] = [
+  { at: [500, 688], hl: [339, 654, 1038, 84] }, // Aster Engineering College row, revenue table
+  { at: [372, 598], hl: [291, 565, 1047, 74] }, // B Tech row, college drawer
+  { at: [1120, 474], hl: [864, 454, 522, 40] }, // Fee Breakdown tab, program drawer
+]
+const STEPS = ['All colleges', 'Click a college', 'Click a program', 'Open Fee Breakdown']
+
+// Phases: 0 idle · 1 move · 2 click · 3 open, repeated for each target, then a hold.
+const TIMES = [0, 500, 1300, 1700, 2900, 3700, 4100, 5300, 6100, 6500, 9300]
+const LOOP = 10300
+
 export function DrawerClip() {
-  const box = useRef<HTMLDivElement>(null)
+  const el = useRef<HTMLDivElement>(null)
   const [on, setOn] = useState(false)
+  const [phase, setPhase] = useState(0)
+  const [still, setStill] = useState(false)
 
   useEffect(() => {
-    const el = box.current
-    if (!el || reducedMotion()) return
-    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting), { threshold: 0.25 })
-    io.observe(el)
+    const node = el.current
+    if (!node) return
+    if (reducedMotion()) {
+      setStill(true)
+      setPhase(9)
+      return
+    }
+    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting), { threshold: 0.3 })
+    io.observe(node)
     return () => io.disconnect()
   }, [])
 
+  useEffect(() => {
+    if (!on || still) return
+    let timers: ReturnType<typeof setTimeout>[] = []
+    const run = () => {
+      timers = TIMES.map((t, i) => setTimeout(() => setPhase(i), t))
+      timers.push(setTimeout(run, LOOP))
+    }
+    run()
+    return () => timers.forEach(clearTimeout)
+  }, [on, still])
+
+  // Which level is open: 0 base, 1 college drawer, 2 program drawer, 3 fee breakdown.
+  const level = phase >= 9 ? 3 : phase >= 6 ? 2 : phase >= 3 ? 1 : 0
+  const target = phase >= 7 ? 2 : phase >= 4 ? 1 : 0
+  const moving = [1, 4, 7].includes(phase)
+  const clicked = [2, 5, 8].includes(phase)
+  const showHl = [2, 5, 8, 9].includes(phase)
+  const hlIndex = phase >= 8 ? 2 : phase >= 5 ? 1 : 0
+  const cursorAt: [number, number] = phase === 0 ? [1180, 880] : phase >= 10 ? TARGETS[2].at : TARGETS[target].at
+  const step = phase >= 8 ? 3 : phase >= 5 ? 2 : phase >= 2 ? 1 : 0
+  const ease = 'cubic-bezier(0.16,1,0.3,1)'
+
   return (
-    <div
-      ref={box}
-      data-on={on ? '' : undefined}
-      className="erp-clip relative isolate aspect-[1440/1000] w-full overflow-hidden rounded-[clamp(14px,1.6vw,24px)] bg-[#F4F6FA] ring-1 ring-[#E4E7EE]"
-      role="img"
-      aria-label="Animation: from the finance dashboard, the Aster Engineering College drawer slides in, then the B Tech drawer slides in over it, with each level kept as a spine on the left"
-    >
-      <img className="absolute inset-0 h-full w-full object-cover object-top" src={`${S}/f1-dashboard-top.webp`} alt="" width={1440} height={1000} loading="lazy" decoding="async" />
-      <div className="erp-clip-dim absolute inset-0 bg-[#0B1530]/35" />
-      <img
-        className="erp-clip-d1 absolute top-[0.4%] right-[3.75%] h-auto w-[87.64%] rounded-[14px] shadow-[-24px_0_60px_rgba(8,21,58,0.25)]"
-        src={`${S}/clip-college.webp`}
-        alt=""
-        width={1262}
-        height={987}
-        loading="lazy"
-        decoding="async"
-      />
-      <img
-        className="erp-clip-d2 absolute top-[1%] right-[0.5%] h-auto w-[83.5%] rounded-[14px] shadow-[-24px_0_60px_rgba(8,21,58,0.3)]"
-        src={`${S}/clip-batch.webp`}
-        alt=""
-        width={1203}
-        height={904}
-        loading="lazy"
-        decoding="async"
-      />
+    <div>
+      <div
+        ref={el}
+        className="relative isolate aspect-[1440/1000] w-full overflow-hidden rounded-[clamp(10px,1.2vw,16px)] bg-[#F4F6FA]"
+        role="img"
+        aria-label="Animation: on the revenue page, a click on Aster Engineering College opens its drawer. A click on B Tech opens the program drawer over it, with the earlier level kept as a spine on the left. A click on the Fee Breakdown tab shows the fee heads."
+      >
+        <img className="absolute inset-0 h-full w-full" src={`${S}/clip-base.webp`} alt="" width={1440} height={1000} loading="lazy" decoding="async" />
+        <div className="absolute inset-0 bg-[#0B1530]/35 transition-opacity duration-500" style={{ opacity: level >= 1 ? 1 : 0 }} />
+
+        <img
+          className="absolute h-auto rounded-[12px] shadow-[-24px_0_60px_rgba(8,21,58,0.28)]"
+          style={{ ...box([124, 4, 1262, 987]), height: 'auto', transform: `translateX(${level >= 1 ? 0 : 110}%)`, transition: `transform 650ms ${ease}` }}
+          src={`${S}/clip-college.webp`}
+          alt=""
+          width={1262}
+          height={987}
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          className="absolute h-auto rounded-[12px] shadow-[-24px_0_60px_rgba(8,21,58,0.32)]"
+          style={{ ...box([232, 8, 1203, 904]), height: 'auto', transform: `translateX(${level >= 2 ? 0 : 110}%)`, transition: `transform 650ms ${ease}` }}
+          src={`${S}/clip-batch.webp`}
+          alt=""
+          width={1203}
+          height={904}
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          className="absolute h-auto rounded-[12px]"
+          style={{ ...box([216, 14, 1212, 986]), height: 'auto', opacity: level >= 3 ? 1 : 0, transition: 'opacity 450ms ease' }}
+          src={`${S}/clip-fee.webp`}
+          alt=""
+          width={1212}
+          height={986}
+          loading="lazy"
+          decoding="async"
+        />
+
+        {/* Highlight on the clicked row or tab */}
+        {!still && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute rounded-[10px] bg-[#4F86E8]/15 ring-2 ring-[#4F86E8] transition-opacity duration-300"
+            style={{ ...box(TARGETS[hlIndex].hl), opacity: showHl ? 1 : 0 }}
+          />
+        )}
+
+        {/* Cursor */}
+        {!still && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute z-10 block w-[2.2%] min-w-[14px]"
+            style={{
+              left: pct(cursorAt[0], W),
+              top: pct(cursorAt[1], H),
+              transition: moving || phase === 0 ? `left 750ms ${ease}, top 750ms ${ease}` : 'none',
+            }}
+          >
+            <span
+              className="absolute top-0 left-0 size-[260%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#4F86E8]/35 transition-[transform,opacity] duration-500"
+              style={{ transform: `translate(-50%,-50%) scale(${clicked ? 1 : 0.2})`, opacity: clicked ? 1 : 0 }}
+            />
+            <svg viewBox="0 0 24 24" className="relative block h-auto w-full drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]" style={{ transform: `scale(${clicked ? 0.85 : 1})`, transition: 'transform 150ms ease' }}>
+              <path d="M3 2l16 9.5-7 1.6-3.6 6.9z" fill="#111" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
+            </svg>
+          </span>
+        )}
+      </div>
+
+      <ol className="m-0 mt-4 grid list-none grid-cols-2 gap-2 p-0 min-[701px]:grid-cols-4">
+        {STEPS.map((s, i) => (
+          <li
+            key={s}
+            className={`rounded-full px-3 py-2 text-center text-[13px] leading-[1.2] font-medium transition-colors duration-300 ${
+              still || i === step ? 'bg-white text-[var(--c-accent)]' : 'bg-white/10 text-white/70'
+            }`}
+          >
+            {i + 1}. {s}
+          </li>
+        ))}
+      </ol>
     </div>
   )
 }

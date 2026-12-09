@@ -17,8 +17,7 @@ export const ERP = {
   lede: 'I redesigned the finance, staff and settlement screens of a college ERP. The goal was to show where fees are behind, not only how much.',
 
   facts: [
-    ['Role', 'Sole designer'],
-    ['Team', '[[who you worked with: PM, developers, the client contact]]'],
+    ['Role', 'Sole product designer'],
     ['Scope', 'Finance, staff and settlements'],
     ['Timeline', '3 months'],
     ['Platform', 'Desktop and laptop'],
