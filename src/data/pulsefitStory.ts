@@ -119,16 +119,6 @@ export const PULSEFIT = {
     },
   ],
 
-  // ---------- Before / after ----------
-  compareTitle: 'First version and final',
-  compare: {
-    before: fimg('before-lead.webp', 1440, 1000, 'First version of the lead dashboard'),
-    after: fimg('after-lead-v3.webp', 1440, 1000, 'Final lead dashboard'),
-    beforeLabel: 'First version',
-    afterLabel: 'Final',
-    aria: 'Compare the first lead dashboard with the final one',
-  },
-
   // ---------- Final design, piece by piece ----------
   finalTitle: 'Final design, piece by piece',
   pieces: [

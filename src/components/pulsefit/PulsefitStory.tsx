@@ -8,8 +8,7 @@ import SiteHeader from '../SiteHeader'
 import Contact from '../Contact'
 import ShowcaseVideo from '../ShowcaseVideo'
 import { Reveal, SplitReveal } from '../Reveal'
-import { BeforeAfter } from '../college/ErpMotion'
-import { ScrollShot, FlowShot, type FlowStep } from '../college/ScreenMotion'
+import { FlowShot, type FlowStep } from '../college/ScreenMotion'
 import ErpSideNav from '../college/ErpSideNav'
 
 // Long-form Pulsefit (gym CRM) case study, built on the College ERP layout: a hero with the intro
@@ -79,14 +78,29 @@ function Stage({ image, caption }: { image: StoryImage; caption?: string }) {
 
 type PieceMotion = { kind: 'scroll' } | { kind: 'flow'; label: string; steps: FlowStep[] }
 
-// A final screen that moves: a scrolling window for tall screens, a cursor for an interaction.
+// A tall screen in a window the viewer scrolls themselves, with a visible scrollbar.
+// data-lenis-prevent lets the wheel scroll the window instead of the page.
+function ScrollFrame({ image }: { image: StoryImage }) {
+  return (
+    <div
+      data-lenis-prevent
+      tabIndex={0}
+      aria-label={`${image.alt}. Scroll to see the full screen.`}
+      className="relative aspect-[1440/900] w-full overflow-y-auto overscroll-contain rounded-[clamp(8px,1vw,14px)] bg-[#F4F6FA] shadow-[0_20px_60px_rgba(4,10,30,0.35)] [scrollbar-color:rgba(255,255,255,0.85)_rgba(255,255,255,0.15)] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#98A2B3] [&::-webkit-scrollbar-track]:bg-transparent"
+    >
+      <img className="block h-auto w-full" src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
+    </div>
+  )
+}
+
+// A final screen: a window the viewer scrolls for tall screens, a cursor for an interaction.
 function MotionStage({ image, motion }: { image: StoryImage; motion: PieceMotion }) {
   return (
     <Reveal as="figure" className="m-0">
       <div className="rounded-[clamp(14px,1.6vw,22px)] bg-[linear-gradient(160deg,var(--c-accent),var(--c-deep))] p-[clamp(10px,2.6vw,36px)]">
-        {motion.kind === 'scroll' ? <ScrollShot image={image} /> : <FlowShot steps={motion.steps} label={motion.label} />}
+        {motion.kind === 'scroll' ? <ScrollFrame image={image} /> : <FlowShot steps={motion.steps} label={motion.label} />}
       </div>
-      <figcaption className={CAP}>{motion.kind === 'scroll' ? 'Scrolls through the full screen. Hover to pause. Sample data.' : `${motion.label} Sample data.`}</figcaption>
+      <figcaption className={CAP}>{motion.kind === 'scroll' ? 'Scroll inside the screen to see all of it. Sample data.' : `${motion.label} Sample data.`}</figcaption>
     </Reveal>
   )
 }
@@ -321,13 +335,9 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
           <Section id="final">
             <h2 className={H2}>{ERP.finalTitle}</h2>
 
-            <h3 className={`${H3} mt-10`}>{ERP.compareTitle}</h3>
-            <Reveal className="mt-5">
-              <BeforeAfter before={ERP.compare.before} after={ERP.compare.after} beforeLabel={ERP.compare.beforeLabel} afterLabel={ERP.compare.afterLabel} aria={ERP.compare.aria} />
-            </Reveal>
-            <p className={CAP}>Drag to compare. Sample data.</p>
 
-            <ol className="m-0 mt-[clamp(56px,8vh,96px)] grid list-none gap-[clamp(64px,10vh,112px)] p-0">
+
+            <ol className="m-0 mt-10 grid list-none gap-[clamp(64px,10vh,112px)] p-0">
               {ERP.pieces.map((p, i) => (
                 <li key={p.title}>
                   <h3 className={H3}>
