@@ -277,7 +277,7 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
                       <div className="rounded-[clamp(14px,1.6vw,22px)] bg-[linear-gradient(160deg,var(--c-accent),var(--c-deep))] p-[clamp(10px,2.6vw,36px)]">
                         <DrawerClip />
                       </div>
-                      <p className={CAP}>Click a college, then a program, then Fee Breakdown. Sample data.</p>
+                      <p className={CAP}>Click a college, then a program, then a department. Sample data.</p>
                     </div>
                   )}
                 </li>

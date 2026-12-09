@@ -8,8 +8,8 @@ const S = '/case-studies/college-erp/final'
 
 // The drill-down, step by step, built from the redesigned screens (made-up data). A cursor clicks a
 // college row, its drawer slides in from the right; it clicks a program, the program drawer slides in
-// over it and the college name stays visible as a spine on the left; then it clicks the Fee Breakdown
-// tab. The clicked row or tab is highlighted each time. Positions are in the 1440×1000 frame of the
+// over it and the college name stays visible as a spine on the left; then it opens a department
+// the same way. The clicked row is highlighted each time. Positions are in the 1440×1000 frame of the
 // screens. Runs only while on screen; with reduced motion it shows the last step, still.
 const W = 1440
 const H = 1000
@@ -21,9 +21,9 @@ const box = ([x, y, w, h]: Rect) => ({ left: pct(x, W), top: pct(y, H), width: p
 const TARGETS: { at: [number, number]; hl: Rect }[] = [
   { at: [500, 688], hl: [339, 654, 1038, 84] }, // Aster Engineering College row, revenue table
   { at: [372, 598], hl: [291, 565, 1047, 74] }, // B Tech row, college drawer
-  { at: [1120, 474], hl: [864, 454, 522, 40] }, // Fee Breakdown tab, program drawer
+  { at: [470, 684], hl: [340, 653, 1047, 74] }, // Computer Science row, program drawer
 ]
-const STEPS = ['Revenue by college', 'Click a college', 'Click a program', 'Open Fee Breakdown']
+const STEPS = ['Revenue by college', 'Click a college', 'Click a program', 'Click a department']
 
 // Phases: 0 idle · 1 move · 2 click · 3 open, repeated for each target, then a hold.
 const TIMES = [0, 500, 1300, 1700, 2900, 3700, 4100, 5300, 6100, 6500, 9300]
@@ -59,12 +59,12 @@ export function DrawerClip() {
     return () => timers.forEach(clearTimeout)
   }, [on, still])
 
-  // Which level is open: 0 base, 1 college drawer, 2 program drawer, 3 fee breakdown.
+  // Which level is open: 0 base, 1 college drawer, 2 program drawer, 3 department drawer.
   const level = phase >= 9 ? 3 : phase >= 6 ? 2 : phase >= 3 ? 1 : 0
   const target = phase >= 7 ? 2 : phase >= 4 ? 1 : 0
   const moving = [1, 4, 7].includes(phase)
   const clicked = [2, 5, 8].includes(phase)
-  const showHl = [2, 5, 8, 9].includes(phase)
+  const showHl = [2, 5, 8].includes(phase)
   const hlIndex = phase >= 8 ? 2 : phase >= 5 ? 1 : 0
   const cursorAt: [number, number] = phase === 0 ? [1180, 880] : phase >= 10 ? TARGETS[2].at : TARGETS[target].at
   const step = phase >= 8 ? 3 : phase >= 5 ? 2 : phase >= 2 ? 1 : 0
@@ -76,7 +76,7 @@ export function DrawerClip() {
         ref={el}
         className="relative isolate aspect-[1440/1000] w-full overflow-hidden rounded-[clamp(10px,1.2vw,16px)] bg-[#F4F6FA]"
         role="img"
-        aria-label="Animation: on the revenue page, a click on Aster Engineering College opens its drawer. A click on B Tech opens the program drawer over it, with the college name kept as a spine on the left. A click on the Fee Breakdown tab shows the fee heads."
+        aria-label="Animation: on the revenue page, a click on Aster Engineering College opens its drawer. A click on B Tech opens the program drawer by department, with the college name kept as a spine on the left. A click on Computer Science opens its batches, with B Tech as the next spine."
       >
         <img className="absolute inset-0 h-full w-full" src={`${S}/clip-base.webp`} alt="" width={1440} height={1000} loading="lazy" decoding="async" />
         <div className="absolute inset-0 bg-[#0B1530]/35 transition-opacity duration-500" style={{ opacity: level >= 1 ? 1 : 0 }} />
@@ -92,24 +92,24 @@ export function DrawerClip() {
           loading="lazy"
           decoding="async"
         />
-        {/* Program drawer: the college it came from stays as a named spine on its left. */}
+        {/* Program drawer (B Tech, by department): the college it came from stays as a named spine. */}
         <div
           className="absolute"
-          style={{ ...box([232, 8, 1203, 986]), transform: `translateX(${level >= 2 ? 0 : 110}%)`, transition: `transform 650ms ${ease}` }}
+          style={{ ...box([232, 8, 1203, 904]), transform: `translateX(${level >= 2 ? 0 : 110}%)`, transition: `transform 650ms ${ease}` }}
         >
           <div className="absolute inset-0 overflow-hidden rounded-[12px] bg-white shadow-[-24px_0_60px_rgba(8,21,58,0.32)]">
             <img className="absolute left-0 top-0 h-full" style={{ width: `${(59 / 1203) * 100}%` }} src={`${S}/clip-spine-college.webp`} alt="" width={59} height={987} loading="lazy" decoding="async" />
-            <img className="absolute top-0 h-auto" style={{ left: `${(59 / 1203) * 100}%`, width: `${(1144 / 1203) * 100}%` }} src={`${S}/clip-batch-c.webp`} alt="" width={1144} height={904} loading="lazy" decoding="async" />
-            <img
-              className="absolute top-0 h-auto"
-              style={{ left: `${(59 / 1203) * 100}%`, width: `${(1144 / 1203) * 100}%`, opacity: level >= 3 ? 1 : 0, transition: 'opacity 450ms ease' }}
-              src={`${S}/clip-fee-c.webp`}
-              alt=""
-              width={1144}
-              height={986}
-              loading="lazy"
-              decoding="async"
-            />
+            <img className="absolute top-0 h-auto" style={{ left: `${(59 / 1203) * 100}%`, width: `${(1144 / 1203) * 100}%` }} src={`${S}/clip-dept-c.webp`} alt="" width={1144} height={904} loading="lazy" decoding="async" />
+          </div>
+        </div>
+        {/* Department drawer (Computer Science, by batch): B Tech becomes the next spine. */}
+        <div
+          className="absolute"
+          style={{ ...box([291, 14, 1144, 860]), transform: `translateX(${level >= 3 ? 0 : 110}%)`, transition: `transform 650ms ${ease}` }}
+        >
+          <div className="absolute inset-0 overflow-hidden rounded-[12px] bg-white shadow-[-24px_0_60px_rgba(8,21,58,0.32)]">
+            <img className="absolute left-0 top-0 h-full" style={{ width: `${(59 / 1203) * 100}%` }} src={`${S}/clip-spine-btech.webp`} alt="" width={59} height={904} loading="lazy" decoding="async" />
+            <img className="absolute top-0 h-auto" style={{ left: `${(59 / 1203) * 100}%`, width: `${(1144 / 1203) * 100}%` }} src={`${S}/clip-cs-c.webp`} alt="" width={1144} height={904} loading="lazy" decoding="async" />
           </div>
         </div>
 
