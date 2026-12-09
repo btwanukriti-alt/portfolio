@@ -158,10 +158,9 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
             <h2 className={H2}>First, a little context</h2>
 
             <h3 className={`${H3} mt-10`}>About the client</h3>
-            <p className={`${BODY} mt-3`}>{ERP.oldIntro.split('. ')[0]}. {ERP.priorities}</p>
-
-            <h3 className={`${H3} mt-8`}>Overview</h3>
-            <p className={`${BODY} mt-3`}>{ERP.lede}</p>
+            <p className={`${BODY} mt-3`}>
+              {ERP.client} {ERP.priorities}
+            </p>
 
             <div className="mt-8 grid gap-8 min-[701px]:grid-cols-2">
               <div>
@@ -189,7 +188,7 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
               ))}
             </dl>
 
-            <h3 className={`${H3} mt-10`}>Outcomes, counted from the designs</h3>
+            <h3 className={`${H3} mt-10`}>Outcomes</h3>
             <dl className="m-0 mt-5 grid gap-3 min-[701px]:grid-cols-3">
               {ERP.counts.map(([n, what]) => (
                 <Reveal key={n} className="rounded-[16px] border border-line bg-white p-5">
@@ -266,9 +265,6 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
           {/* ---------- Approach: principles and the drill-down loop ---------- */}
           <Section id="approach">
             <h2 className={H2}>{ERP.decisionsTitle}</h2>
-            <Reveal as="p" className="m-0 mt-6 border-l-[3px] border-[var(--c-accent)] pl-5 font-title text-[clamp(20px,2vw,26px)] leading-[1.35] font-semibold tracking-[-0.015em] text-[var(--c-accent)]">
-              {ERP.insight}
-            </Reveal>
             <ol className="m-0 mt-10 grid list-none gap-10 p-0">
               {ERP.decisions.map((d, i) => (
                 <li key={d.title}>
@@ -280,7 +276,7 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
                         <Text>{d.text}</Text>
                       </p>
                       <p className="m-0 mt-3 text-[15px] leading-[1.55] text-muted">
-                        <span className="font-semibold text-ink">What it trades off: </span>
+                        <span className="font-semibold text-ink">Trade-off: </span>
                         <Text>{d.trade}</Text>
                       </p>
                     </div>
@@ -290,7 +286,7 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
                       <div className="rounded-[clamp(14px,1.6vw,22px)] bg-[linear-gradient(160deg,var(--c-accent),var(--c-deep))] p-[clamp(10px,2.6vw,36px)]">
                         <DrawerClip />
                       </div>
-                      <p className={CAP}>The dashboard, then a college, then one of its programs. Every figure is sample data.</p>
+                      <p className={CAP}>Dashboard, then a college, then a program. Sample data.</p>
                     </div>
                   )}
                 </li>
@@ -332,13 +328,13 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
 
           {/* ---------- Final design ---------- */}
           <Section id="final">
-            <h2 className={H2}>Breaking down the final design, piece by piece</h2>
+            <h2 className={H2}>{ERP.finalTitle}</h2>
 
             <h3 className={`${H3} mt-10`}>{ERP.compareTitle}</h3>
             <Reveal className="mt-5">
               <BeforeAfter before={ERP.compare.before} after={ERP.compare.after} />
             </Reveal>
-            <p className={CAP}>Drag across the picture or use the slider. Every figure is sample data.</p>
+            <p className={CAP}>Drag to compare. Sample data.</p>
 
             <ol className="m-0 mt-[clamp(56px,8vh,96px)] grid list-none gap-[clamp(64px,10vh,112px)] p-0">
               {ERP.pieces.map((p, i) => (
@@ -377,20 +373,7 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
 
             <Reveal className="mt-8 overflow-hidden rounded-[22px] bg-[#14161C] text-white">
               <div className="p-[clamp(22px,3vw,40px)]">
-                <p className={`${KICK} text-white/55`}>Counted from the designs</p>
-                <dl className="m-0 mt-6 grid gap-6 min-[701px]:grid-cols-3 min-[701px]:gap-0 min-[701px]:divide-x min-[701px]:divide-white/15">
-                  {ERP.counts.map(([n, what]) => (
-                    <div key={n} className="min-[701px]:px-6 min-[701px]:first:pl-0">
-                      <dt className="font-title text-[clamp(28px,2.8vw,40px)] leading-none font-bold tracking-[-0.02em]">{n}</dt>
-                      <dd className="m-0 mt-3 text-[14px] leading-[1.55] text-white/65">
-                        <Text>{what}</Text>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-              <div className="border-t border-white/10 p-[clamp(22px,3vw,40px)]">
-                <p className={`${KICK} text-white/55`}>The same tasks, old screens vs new</p>
+                <p className={`${KICK} text-white/55`}>Same task, old vs new</p>
                 <ul className="m-0 mt-6 grid list-none gap-6 p-0">
                   {ERP.tasks.map((t) => (
                     <li key={t.task} className="grid gap-3 min-[801px]:grid-cols-[200px_1fr_1fr] min-[801px]:gap-6">
@@ -416,7 +399,7 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
 
           {/* ---------- Reflection ---------- */}
           <Section>
-            <h2 className={H2}>What I would do differently next time</h2>
+            <h2 className={H2}>What I would do differently</h2>
             <ul className="m-0 mt-6 grid gap-3 pl-5">
               <li className={BODY}>
                 <Text>{ERP.differently}</Text>
