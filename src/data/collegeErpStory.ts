@@ -171,6 +171,31 @@ export const ERP = {
       text: 'It starts with today\'s counts. Colleges with the lowest attendance come first.',
       image: fimg('s1-staff.webp', 1440, 2415, 'Staff overview with attendance counts, attendance by college and top absentees'),
     },
+    {
+      title: 'Staff details',
+      text: 'It shows staff by type and by college. Roles, experience and publications sit below.',
+      image: fimg('e1-staff-details.webp', 1440, 1830, 'Staff details: totals by type, staff by college, roles, experience and publications'),
+    },
+    {
+      title: 'Staff directory',
+      text: 'Pick a college, then a department. It works like the finance drawers.',
+      image: fimg('e2-directory.webp', 1440, 799, 'Staff directory: colleges on the left, departments with staff counts on the right'),
+    },
+    {
+      title: 'Staff cards',
+      text: 'Each card shows the role, contact details and IDs. Filters stay at the top.',
+      image: fimg('e3-staff-cards.webp', 1440, 1489, 'Staff cards for the Computer Science department'),
+    },
+    {
+      title: 'Employee profile',
+      text: 'Tabs split the profile into identity, background, research, workshops and achievements. ID numbers are masked.',
+      image: fimg('e4-profile-identity.webp', 1440, 789, 'Employee profile, Identity tab, with the PAN number masked'),
+    },
+    {
+      title: 'Background and credentials',
+      text: 'Work history and education sit side by side. PhD and eligibility details follow.',
+      image: fimg('e5-profile-background.webp', 1440, 1107, 'Employee profile, Background tab: work experience, education, PhD and eligibility'),
+    },
   ],
 
   // ---------- Outcomes ----------
