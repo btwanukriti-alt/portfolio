@@ -12,8 +12,7 @@ import { ScrollShot, FlowShot, type FlowStep } from '../college/ScreenMotion'
 import ErpSideNav from '../college/ErpSideNav'
 
 // Long-form SSH Client case study, on the same layout as the College ERP one: a title hero with the
-// intro video, a context block with outcome cards, users and a feature comparison with Termius in
-// place of old screens, the key decisions with a click-through, the final design piece by piece on
+// intro video, a context block with outcome cards and users, the key decisions, the final design piece by piece on
 // tinted backdrops (tall screens scroll, interactions play with a cursor), a dark impact panel with
 // counts from the designs only, and a reflection. Copy is in sshClientStory.ts.
 
@@ -86,20 +85,6 @@ function Section({ id, children, className = '' }: { id?: string; children: Reac
     <section id={id} className={`scroll-mt-[110px] pt-[clamp(72px,11vh,128px)] ${className}`}>
       {children}
     </section>
-  )
-}
-
-function Mark({ yes }: { yes: boolean }) {
-  return yes ? (
-    <span className="font-semibold text-[#1F8A5B]">
-      <span aria-hidden="true">✓</span>
-      <span className="sr-only">Yes</span>
-    </span>
-  ) : (
-    <span className="text-[#B8BCC6]">
-      <span aria-hidden="true">–</span>
-      <span className="sr-only">No</span>
-    </span>
   )
 }
 
@@ -222,42 +207,6 @@ export default function SshClientStory({ project, brand }: { project: Project; b
               ))}
             </ul>
 
-            <h3 className={`${H3} mt-14`}>{SSH.compareTitle}</h3>
-            <p className={`${BODY} mt-3`}>{SSH.compareIntro}</p>
-            <Reveal className="mt-6 overflow-x-auto rounded-[18px] border border-line bg-white">
-              <table className="w-full border-collapse text-left text-[15px] leading-[1.45]">
-                <thead>
-                  <tr className="border-b border-line">
-                    <th scope="col" className="px-5 py-4 font-semibold text-ink">
-                      Feature
-                    </th>
-                    <th scope="col" className="w-[110px] px-5 py-4 text-center font-semibold text-muted">
-                      Termius
-                    </th>
-                    <th scope="col" className="w-[110px] px-5 py-4 text-center font-semibold text-[var(--c-accent)]">
-                      This app
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {SSH.compare.map(([feature, a, b]) => (
-                    <tr key={feature} className={`border-b border-line last:border-b-0 ${b && !a ? 'bg-[var(--c-soft)]' : ''}`}>
-                      <th scope="row" className="px-5 py-3 font-normal text-ink">
-                        {feature}
-                      </th>
-                      <td className="px-5 py-3 text-center">
-                        <Mark yes={a} />
-                      </td>
-                      <td className="px-5 py-3 text-center">
-                        <Mark yes={b} />
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </Reveal>
-            <p className={CAP}>Highlighted rows are only in this app. {SSH.compareSource}</p>
-
             <Reveal className="mt-14 grid items-start gap-5 min-[701px]:grid-cols-[auto_1fr]">
               <span aria-hidden="true" className="hidden size-16 place-items-center rounded-full bg-[var(--c-accent)] text-[26px] text-white min-[701px]:grid">
                 ◎
@@ -300,14 +249,6 @@ export default function SshClientStory({ project, brand }: { project: Project; b
                       </p>
                     </div>
                   </div>
-                  {'flow' in d && d.flow && (
-                    <div className="mt-8">
-                      <div className={BACKDROP}>
-                        <FlowShot steps={SSH.decisionFlow.steps} label={SSH.decisionFlow.label} />
-                      </div>
-                      <p className={CAP}>{SSH.decisionFlow.label} Sample data.</p>
-                    </div>
-                  )}
                 </li>
               ))}
             </ol>
