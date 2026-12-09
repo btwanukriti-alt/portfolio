@@ -163,7 +163,19 @@ export function DrawerClip() {
 // Old finance page vs the new dashboard, one over the other. Drag across the picture (touch-action
 // pan-y keeps vertical scrolling native on phones) or use the slider under it, which is also the
 // keyboard control.
-export function BeforeAfter({ before, after }: { before: StoryImage; after: StoryImage }) {
+export function BeforeAfter({
+  before,
+  after,
+  beforeLabel = 'Before',
+  afterLabel = 'After',
+  aria = 'Compare the old finance page with the new dashboard',
+}: {
+  before: StoryImage
+  after: StoryImage
+  beforeLabel?: string
+  afterLabel?: string
+  aria?: string
+}) {
   const [pos, setPos] = useState(50)
   const dragging = useRef(false)
   const move = (e: PointerEvent<HTMLDivElement>) => {
@@ -199,8 +211,8 @@ export function BeforeAfter({ before, after }: { before: StoryImage; after: Stor
         <span className="pointer-events-none absolute inset-y-0 w-[2px] -translate-x-1/2 bg-[var(--c-accent)]" style={{ left: `${pos}%` }}>
           <span className="absolute top-1/2 left-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[var(--c-accent)] text-[15px] text-white shadow-lg">↔</span>
         </span>
-        <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-[#3B3B40] px-3 py-1.5 text-[12px] leading-none font-semibold tracking-[0.08em] text-white uppercase">Before</span>
-        <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-[var(--c-accent)] px-3 py-1.5 text-[12px] leading-none font-semibold tracking-[0.08em] text-white uppercase">After</span>
+        <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-[#3B3B40] px-3 py-1.5 text-[12px] leading-none font-semibold tracking-[0.08em] text-white uppercase">{beforeLabel}</span>
+        <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-[var(--c-accent)] px-3 py-1.5 text-[12px] leading-none font-semibold tracking-[0.08em] text-white uppercase">{afterLabel}</span>
       </div>
       <input
         type="range"
@@ -208,7 +220,7 @@ export function BeforeAfter({ before, after }: { before: StoryImage; after: Stor
         max={100}
         value={Math.round(pos)}
         onChange={(e) => setPos(Number(e.target.value))}
-        aria-label="Compare the old finance page with the new dashboard"
+        aria-label={aria}
         className="mt-4 block w-full accent-[var(--c-accent)]"
       />
     </div>
