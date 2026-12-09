@@ -12,25 +12,25 @@ const fimg = (file: string, width: number, height: number, alt: string): StoryIm
 // Click targets are in the screen's own 1440-wide pixels, with the screen at its top.
 type Rect = [number, number, number, number]
 type Click = { at: [number, number]; hl: Rect }
-const scroll = { kind: 'scroll' as const }
-const scrollForm = { kind: 'scroll' as const, pins: { footer: 74 } }
+const scroll = { kind: 'scroll' as const, pins: { nav: 258, navBottom: 0 } }
+const scrollForm = { kind: 'scroll' as const, pins: { nav: 258, navBottom: 0, footer: 76 } }
 const flow = (label: string, ...steps: { image: StoryImage; click?: Click }[]) => ({ kind: 'flow' as const, label, steps })
 
 const SHOT = {
-  leads: fimg('v3-all-leads.webp', 1440, 1019, 'All leads table with the selected lead open in a side panel'),
-  newLead: fimg('v3-new-lead.webp', 1440, 1548, 'New lead on one page: contact, interest, owner and follow-up, with a live preview'),
-  plans: fimg('v3-plans.webp', 1440, 1058, 'Plans as cards grouped by memberships, personal training and classes'),
-  createPlan: fimg('v3-create-plan.webp', 1440, 1485, 'Create plan on one page, with a live plan card and what the member pays'),
-  staff: fimg('v3-staff.webp', 1440, 977, 'Staff table with role, shift, assigned work, attendance and who is on shift'),
-  addStaff: fimg('v3-add-staff.webp', 1440, 1527, 'Add staff: details, role and shift, and access by area'),
-  equipment: fimg('v3-equipment.webp', 1440, 1060, 'Equipment inventory with zone, service dates and status'),
-  repair: fimg('v3-log-repair.webp', 1440, 1410, 'Log repair: find the machine, pick the problem and severity, assign the fix'),
-  workouts: fimg('v3-workouts.webp', 1440, 955, 'Workout templates as cards, with recently assigned members'),
-  builder: fimg('v3-workout-builder.webp', 1440, 1315, 'Workout builder: training days, exercises per day and an exercise library'),
+  leads: fimg('v4-leads-table.webp', 1440, 900, 'Leads table with status tabs, a bulk action bar and actions on each row'),
+  newLead: fimg('v4-create-lead.webp', 1440, 1250, 'Create lead on one page, with a step panel to jump between sections'),
+  plans: fimg('v4-plans.webp', 1440, 1259, 'Plan cards with a category tag, price, GST and members on each plan'),
+  createPlan: fimg('v4-create-plan.webp', 1440, 1628, 'Create plan on one page, with what the member pays on the first bill'),
+  staff: fimg('v4-staff.webp', 1440, 1113, 'Staff table with type, contact and today\'s shift'),
+  addStaff: fimg('v4-add-staff.webp', 1440, 1668, 'Add staff on one page: details, address, role, shift and app access'),
+  equipment: fimg('v4-equipment.webp', 1440, 1064, 'Equipment inventory with the condition of each model and an overdue alert'),
+  repair: fimg('v4-log-repair.webp', 1440, 1108, 'Log repair: pick the machine and units, then the date, owner and reminders'),
+  workouts: fimg('v4-workouts.webp', 1440, 900, 'Workout plans as cards with level, goal, schedule, trainer and members'),
+  builder: fimg('v4-workout-builder.webp', 1440, 1717, 'Workout builder with a tab for each day and sets for each exercise'),
 }
 
-// Click targets for the main button in each page header (same spot on every list screen).
-const btnAt = (x: number, w: number): Click => ({ at: [x + w / 2, 58], hl: [x, 38, w, 40] })
+// Click target for the main button in a page header (screen pixels, button top at y=110).
+const btnAt = (x: number, w: number, y = 110, h = 42): Click => ({ at: [x + w / 2, y + h / 2], hl: [x, y, w, h] })
 
 export const PULSEFIT = {
   chip: 'Internship · Pulsefit · [[dates]]',
@@ -83,19 +83,19 @@ export const PULSEFIT = {
   decisionsTitle: 'Key decisions',
   decisions: [
     {
-      title: 'Tasks next to the numbers',
-      text: 'Each dashboard puts the people who need action beside the totals. On leads, three old lists became one card with tabs, and every row ends in Call or Follow up.',
-      trade: 'Charts move lower on the page.',
+      title: 'Keep my layout, fix what was weak',
+      text: 'The redesign keeps my sidebar, task columns, KPI cards, funnel and plan cards. I fixed the numbers, the spacing and the screens where the flow was slow.',
+      trade: 'Some screens look close to my first version. That is on purpose.',
+    },
+    {
+      title: 'Act from the row',
+      text: 'Every task list and table ends each row in its next step, like Call, Renew or Follow up. Tables get a bulk bar when rows are selected.',
+      trade: 'Rows get wider, so less important columns moved into the detail view.',
     },
     {
       title: 'One page for every form',
-      text: 'Forms were steppers. Now each form is one page with numbered sections, a live summary on the right and a sticky footer to save.',
-      trade: 'Pages get longer, so the summary stays in view while you scroll.',
-    },
-    {
-      title: 'One system for every module',
-      text: 'Every screen uses the same sidebar, header, table, card, chips and colours. Lists open details in a side panel instead of a new page.',
-      trade: 'Workouts keep their own builder layout, with an exercise library beside the plan.',
+      text: 'Forms were steppers. Now each form is one page. The step panel stays on the left to jump between sections, and the footer keeps the total and the save button in view.',
+      trade: 'Pages get longer, so the step panel shows what is done.',
     },
   ],
 
@@ -124,60 +124,60 @@ export const PULSEFIT = {
   finalTitle: 'Final design, piece by piece',
   pieces: [
     {
-      title: 'Leads overview',
+      title: 'Leads dashboard',
       problem: 'Leads went cold.',
-      text: 'The day opens on 15 leads that need action, split into stale, missed follow-ups and missing details. Below sit one funnel, leads by source and team performance.',
-      image: fimg('v3-leads-overview.webp', 1440, 1690, 'Leads overview with KPIs, a needs-action card, open leads, funnel, sources and team'),
+      text: 'The page opens on three task columns: stale leads, missed follow-ups and leads with missing details. Each row has its action. Below sit the KPIs, the funnel, lead sources, weekly flow and the team.',
+      image: fimg('v4-leads-dashboard.webp', 1440, 2344, 'Leads dashboard with task columns, KPIs, funnel, sources, weekly flow and team performance'),
       motion: scroll,
     },
     {
-      title: 'All leads and new lead',
-      text: 'Clicking a lead opens it in a side panel with actions, details and activity. New lead is one page with a live preview of the lead.',
+      title: 'Leads table and create lead',
+      text: 'Tabs split open, converted and lost leads. Status and owner change right in the row. Create lead is one page with three sections.',
       image: SHOT.leads,
-      motion: flow('A click on New lead opens the form.', { image: SHOT.leads, click: btnAt(1294, 114) }, { image: SHOT.newLead }),
+      motion: flow('A click on New Lead opens the form.', { image: SHOT.leads, click: btnAt(1288, 120, 108, 42) }, { image: SHOT.newLead }),
     },
     {
-      title: 'Members overview',
+      title: 'Members dashboard',
       problem: 'Members left quietly.',
-      text: 'Totals for active, joined and left sit on top. Member status shows who is expiring, overdue or frozen, and the needs-attention list has Renew or Send reminder on each row.',
-      image: fimg('v3-members-overview.webp', 1440, 1318, 'Members overview with trend, status, members by plan and a needs-attention list'),
+      text: 'Tasks come first: expiring plans, incomplete profiles, attendance drops and frozen members, each with its action. Check-ins by hour, the member trend and members by plan sit below.',
+      image: fimg('v4-members-dashboard.webp', 1440, 2449, 'Members dashboard with task lists, check-ins by hour, KPIs and charts'),
       motion: scroll,
     },
     {
       title: 'Add member',
-      text: 'Details, plan and payment sit on one page. The bill on the right updates as you pick the plan, discount and joining fee.',
-      image: fimg('v3-add-member.webp', 1440, 1534, 'Add member on one page with a live bill summary'),
+      text: 'Details, plan and payment sit on one page. The bill updates as you pick the plan, the discount and the joining fee.',
+      image: fimg('v4-add-member.webp', 1440, 1932, 'Add member on one page with plan cards and a live bill summary'),
       motion: scrollForm,
     },
     {
       title: 'Plans',
       problem: 'Each task lived in a different place.',
-      text: 'Plans are cards grouped by type, each with its price, what it includes and how many members use it. Create plan shows the card members will see while you type.',
+      text: 'Each plan card shows its price, GST, extension, pause and members. Filters split plans by category. Create plan shows what the member pays on the first bill.',
       image: SHOT.plans,
-      motion: flow('A click on Create plan opens the form.', { image: SHOT.plans, click: btnAt(1278, 130) }, { image: SHOT.createPlan }),
+      motion: flow('A click on Add Plan opens the form.', { image: SHOT.plans, click: btnAt(1293, 115) }, { image: SHOT.createPlan }),
     },
     {
       title: 'Staff',
-      text: 'One table shows role, shift, assigned work, attendance and who is on shift now. Add staff sets the role, shift and access by area.',
+      text: 'The table shows each person with their type, contact and shift today. Add staff sets the role, shift and what they can open in the app.',
       image: SHOT.staff,
-      motion: flow('A click on Add staff opens the form.', { image: SHOT.staff, click: btnAt(1294, 114) }, { image: SHOT.addStaff }),
+      motion: flow('A click on Add Staff opens the form.', { image: SHOT.staff, click: btnAt(1291, 117) }, { image: SHOT.addStaff }),
     },
     {
       title: 'Equipment and repairs',
-      text: 'The inventory shows each machine with its zone, service dates and status. Log repair finds the machine by name and asks for the problem and how serious it is.',
+      text: 'Inventory and repairs share one screen. Each model shows how many units work, and overdue repairs show at the top. Log repair picks the machine and the units affected.',
       image: SHOT.equipment,
-      motion: flow('A click on Log repair opens the form.', { image: SHOT.equipment, click: btnAt(1308, 100) }, { image: SHOT.repair }),
+      motion: flow('A click on Log Repair opens the form.', { image: SHOT.equipment, click: btnAt(1107, 127) }, { image: SHOT.repair }),
     },
     {
       title: 'Workouts',
-      text: 'Templates are cards with goal, level, training days and members. The builder has a tab for each day and an exercise library beside it.',
+      text: 'Workout plans are cards with level, goal, schedule, trainer and members. The builder has a tab for each day, and each exercise lists its sets.',
       image: SHOT.workouts,
-      motion: flow('A click on New workout plan opens the builder.', { image: SHOT.workouts, click: btnAt(1235, 173) }, { image: SHOT.builder }),
+      motion: flow('A click on Add Workout Plan opens the builder.', { image: SHOT.workouts, click: btnAt(1229, 179) }, { image: SHOT.builder }),
     },
     {
       title: 'Email',
-      text: 'Campaigns sit in one table with audience, status and open rate. The selected campaign shows its preview, and automatic reminders sit below.',
-      image: fimg('v3-email.webp', 1440, 1043, 'Email campaigns with a selected campaign preview and automatic reminders'),
+      text: 'Ten automatic emails are grouped by who gets them. Each shows when it is sent, and emails with high unsubscribes are marked red.',
+      image: fimg('v4-email.webp', 1440, 1382, 'Email campaigns grouped by leads, members and plans, with open and click rates'),
       motion: scroll,
     },
   ],
@@ -194,7 +194,7 @@ export const PULSEFIT = {
     {
       task: 'Log a repair',
       before: 'Type the category, model and quantity.',
-      after: 'Search the machine. Pick the problem and how serious it is.',
+      after: 'Pick the machine and the units affected.',
     },
     {
       task: 'Add a member',
@@ -209,7 +209,7 @@ export const PULSEFIT = {
   ],
   counts: [
     ['7 modules', 'share one sidebar, table and form pattern'],
-    ['14 screens', 'redesigned in one style'],
+    ['14 screens', 'polished in one style'],
     ['1 dataset', 'so numbers match on every screen'],
   ] as [string, string][],
   feedback: '[[A real quote from the founders or team, if you have one]]',
@@ -225,7 +225,7 @@ export const PULSEFIT = {
   // ---------- Sources ----------
   sourcesTitle: 'Sources',
   sources: [
-    'My first MVP design for Pulsefit, and the redesign built from it.',
+    'My first MVP design for Pulsefit, and the polished version built from it.',
     'Sample data on every screen. All names and numbers are made up.',
     '[[the brief, and any notes from the team]]',
     'No user research or usage data.',
