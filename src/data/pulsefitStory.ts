@@ -13,6 +13,7 @@ const fimg = (file: string, width: number, height: number, alt: string): StoryIm
 type Rect = [number, number, number, number]
 type Click = { at: [number, number]; hl: Rect }
 const scroll = { kind: 'scroll' as const }
+const scrollForm = { kind: 'scroll' as const, pins: { footer: 74 } }
 const flow = (label: string, ...steps: { image: StoryImage; click?: Click }[]) => ({ kind: 'flow' as const, label, steps })
 
 const SHOT = {
@@ -146,7 +147,7 @@ export const PULSEFIT = {
       title: 'Add member',
       text: 'Details, plan and payment sit on one page. The bill on the right updates as you pick the plan, discount and joining fee.',
       image: fimg('v3-add-member.webp', 1440, 1534, 'Add member on one page with a live bill summary'),
-      motion: scroll,
+      motion: scrollForm,
     },
     {
       title: 'Plans',
