@@ -5,6 +5,7 @@ import type { Brand } from '@/data/galleries'
 import { ERP, type StoryImage } from '@/data/collegeErpStory'
 import SiteHeader from '../SiteHeader'
 import Contact from '../Contact'
+import ShowcaseVideo from '../ShowcaseVideo'
 import { Reveal, SplitReveal } from '../Reveal'
 import { BeforeAfter, DrawerClip } from './ErpMotion'
 import ErpSideNav from './ErpSideNav'
@@ -112,25 +113,25 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
     <div className="min-h-screen overflow-x-clip bg-paper" style={vars}>
       <SiteHeader />
 
-      {/* ---------- Hero: colour band, one-sentence title, the product framed under it ---------- */}
-      <header className="relative">
-        <div className="bg-[radial-gradient(120%_90%_at_50%_0%,var(--c-pop)_0%,var(--c-accent)_45%,var(--c-deep)_100%)] px-[var(--gutter)] pt-[clamp(132px,18vh,180px)] pb-[clamp(150px,20vw,300px)] text-center">
-          <Reveal as="p" className={`${KICK} text-white/75`}>
-            <Text>{ERP.chip}</Text>
-          </Reveal>
-          <SplitReveal as="h1" className="m-0 mx-auto mt-5 max-w-[19ch] font-title text-[clamp(34px,4.6vw,64px)] leading-[1.06] font-bold tracking-[-0.035em] text-white text-balance" text={ERP.title} />
-          <Reveal as="p" className="m-0 mx-auto mt-5 max-w-[56ch] text-[clamp(17px,1.4vw,20px)] leading-[1.5] text-white/80" delay={150}>
-            {ERP.lede}
-          </Reveal>
-        </div>
-        {/* A still of the final dashboard, not the showcase video: the video still shows the older screens and
-            figures, and every screen on this page must carry made-up data. */}
-        <Reveal className="relative mx-auto -mt-[clamp(120px,17vw,260px)] w-[min(1120px,calc(100%-2*var(--gutter)))]" delay={200}>
-          <div className="rounded-[clamp(14px,1.6vw,22px)] bg-white/15 p-[clamp(5px,0.6vw,8px)] shadow-[0_30px_80px_rgba(4,10,30,0.35)] ring-1 ring-white/30 backdrop-blur-sm">
-            <Img image={ERP.compare.after} eager className="rounded-[clamp(10px,1.1vw,16px)]" />
-          </div>
+      {/* ---------- Hero: title on the page, then the intro video from the work card ---------- */}
+      <header className="px-[var(--gutter)] pt-[clamp(132px,18vh,180px)] text-center">
+        <Reveal as="p" className={`${KICK} text-muted`}>
+          <Text>{ERP.chip}</Text>
+        </Reveal>
+        <SplitReveal as="h1" className="m-0 mx-auto mt-5 max-w-[19ch] font-title text-[clamp(34px,4.6vw,64px)] leading-[1.06] font-bold tracking-[-0.035em] text-ink text-balance" text={ERP.title} />
+        <Reveal as="p" className="m-0 mx-auto mt-5 max-w-[56ch] text-[clamp(17px,1.4vw,20px)] leading-[1.5] text-muted" delay={150}>
+          {ERP.lede}
         </Reveal>
       </header>
+      {/* For now the hero shows the existing intro video (older screens). Anu will replace it later. */}
+      {project.showcase && (
+        <Reveal
+          className="relative isolate mx-auto mt-[clamp(40px,7vh,72px)] aspect-video w-full overflow-hidden bg-[var(--c-tint)] portrait:aspect-[9/16] portrait:w-[min(100vw,48.375svh)]"
+          delay={200}
+        >
+          <ShowcaseVideo className="pointer-events-none absolute inset-0 h-full w-full border-0" slug={project.slug} title={`${project.title} showcase`} />
+        </Reveal>
+      )}
 
       <main className="mx-auto grid max-w-[1200px] px-[var(--gutter)] pb-[clamp(80px,12vh,140px)] min-[1200px]:grid-cols-[170px_minmax(0,1fr)] min-[1200px]:gap-x-10">
         <aside className="hidden pt-[clamp(72px,11vh,128px)] min-[1200px]:block">

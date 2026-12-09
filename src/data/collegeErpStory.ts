@@ -22,7 +22,7 @@ export const ERP = {
     ['Scope', 'Finance, staff and settlements'],
     ['Timeline', '3 months'],
     ['Platform', 'Desktop and laptop'],
-    ['Status', 'Designed. Not built, because I left the company.'],
+    ['Status', 'Design phase complete'],
   ] as [string, string][],
 
   // ---------- Context ----------
