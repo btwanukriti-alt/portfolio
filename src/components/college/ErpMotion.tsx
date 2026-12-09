@@ -8,7 +8,7 @@ const S = '/case-studies/college-erp/final'
 
 // The drill-down, step by step, built from the redesigned screens (made-up data). A cursor clicks a
 // college row, its drawer slides in from the right; it clicks a program, the program drawer slides in
-// over it and the earlier level stays visible as a spine on the left; then it clicks the Fee Breakdown
+// over it and the college name stays visible as a spine on the left; then it clicks the Fee Breakdown
 // tab. The clicked row or tab is highlighted each time. Positions are in the 1440×1000 frame of the
 // screens. Runs only while on screen; with reduced motion it shows the last step, still.
 const W = 1440
@@ -23,7 +23,7 @@ const TARGETS: { at: [number, number]; hl: Rect }[] = [
   { at: [372, 598], hl: [291, 565, 1047, 74] }, // B Tech row, college drawer
   { at: [1120, 474], hl: [864, 454, 522, 40] }, // Fee Breakdown tab, program drawer
 ]
-const STEPS = ['All colleges', 'Click a college', 'Click a program', 'Open Fee Breakdown']
+const STEPS = ['Revenue by college', 'Click a college', 'Click a program', 'Open Fee Breakdown']
 
 // Phases: 0 idle · 1 move · 2 click · 3 open, repeated for each target, then a hold.
 const TIMES = [0, 500, 1300, 1700, 2900, 3700, 4100, 5300, 6100, 6500, 9300]
@@ -76,41 +76,42 @@ export function DrawerClip() {
         ref={el}
         className="relative isolate aspect-[1440/1000] w-full overflow-hidden rounded-[clamp(10px,1.2vw,16px)] bg-[#F4F6FA]"
         role="img"
-        aria-label="Animation: on the revenue page, a click on Aster Engineering College opens its drawer. A click on B Tech opens the program drawer over it, with the earlier level kept as a spine on the left. A click on the Fee Breakdown tab shows the fee heads."
+        aria-label="Animation: on the revenue page, a click on Aster Engineering College opens its drawer. A click on B Tech opens the program drawer over it, with the college name kept as a spine on the left. A click on the Fee Breakdown tab shows the fee heads."
       >
         <img className="absolute inset-0 h-full w-full" src={`${S}/clip-base.webp`} alt="" width={1440} height={1000} loading="lazy" decoding="async" />
         <div className="absolute inset-0 bg-[#0B1530]/35 transition-opacity duration-500" style={{ opacity: level >= 1 ? 1 : 0 }} />
 
+        {/* College drawer: its programs. No spine, so nothing above the college shows. */}
         <img
-          className="absolute h-auto rounded-[12px] shadow-[-24px_0_60px_rgba(8,21,58,0.28)]"
-          style={{ ...box([124, 4, 1262, 987]), height: 'auto', transform: `translateX(${level >= 1 ? 0 : 110}%)`, transition: `transform 650ms ${ease}` }}
-          src={`${S}/clip-college.webp`}
+          className="absolute h-auto rounded-l-[10px] rounded-r-[12px] shadow-[-24px_0_60px_rgba(8,21,58,0.28)]"
+          style={{ ...box([242, 4, 1144, 987]), height: 'auto', transform: `translateX(${level >= 1 ? 0 : 110}%)`, transition: `transform 650ms ${ease}` }}
+          src={`${S}/clip-college-c.webp`}
           alt=""
-          width={1262}
+          width={1144}
           height={987}
           loading="lazy"
           decoding="async"
         />
-        <img
-          className="absolute h-auto rounded-[12px] shadow-[-24px_0_60px_rgba(8,21,58,0.32)]"
-          style={{ ...box([232, 8, 1203, 904]), height: 'auto', transform: `translateX(${level >= 2 ? 0 : 110}%)`, transition: `transform 650ms ${ease}` }}
-          src={`${S}/clip-batch.webp`}
-          alt=""
-          width={1203}
-          height={904}
-          loading="lazy"
-          decoding="async"
-        />
-        <img
-          className="absolute h-auto rounded-[12px]"
-          style={{ ...box([216, 14, 1212, 986]), height: 'auto', opacity: level >= 3 ? 1 : 0, transition: 'opacity 450ms ease' }}
-          src={`${S}/clip-fee.webp`}
-          alt=""
-          width={1212}
-          height={986}
-          loading="lazy"
-          decoding="async"
-        />
+        {/* Program drawer: the college it came from stays as a named spine on its left. */}
+        <div
+          className="absolute"
+          style={{ ...box([232, 8, 1203, 986]), transform: `translateX(${level >= 2 ? 0 : 110}%)`, transition: `transform 650ms ${ease}` }}
+        >
+          <div className="absolute inset-0 overflow-hidden rounded-[12px] bg-white shadow-[-24px_0_60px_rgba(8,21,58,0.32)]">
+            <img className="absolute left-0 top-0 h-full" style={{ width: `${(59 / 1203) * 100}%` }} src={`${S}/clip-spine-college.webp`} alt="" width={59} height={987} loading="lazy" decoding="async" />
+            <img className="absolute top-0 h-auto" style={{ left: `${(59 / 1203) * 100}%`, width: `${(1144 / 1203) * 100}%` }} src={`${S}/clip-batch-c.webp`} alt="" width={1144} height={904} loading="lazy" decoding="async" />
+            <img
+              className="absolute top-0 h-auto"
+              style={{ left: `${(59 / 1203) * 100}%`, width: `${(1144 / 1203) * 100}%`, opacity: level >= 3 ? 1 : 0, transition: 'opacity 450ms ease' }}
+              src={`${S}/clip-fee-c.webp`}
+              alt=""
+              width={1144}
+              height={986}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
 
         {/* Highlight on the clicked row or tab */}
         {!still && (
