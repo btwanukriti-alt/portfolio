@@ -188,8 +188,8 @@ export const PULSEFIT = {
     },
     {
       title: 'Marketing website',
-      text: 'The website says what Pulsefit does in one line and shows the real product. Prices are in rupees with GST. Every button leads to a free trial or a demo.',
-      image: fimg('v4-website.webp', 1440, 5831, 'Pulsefit homepage with the product, features, setup steps, reviews, pricing in rupees and FAQs'),
+      text: 'The hero is my original. Below it, the features, setup steps, reviews and FAQs are new. Prices are in rupees with GST. Every button leads to a free trial or a demo.',
+      image: fimg('v4-website.webp', 1440, 5440, 'Pulsefit homepage with the product, features, setup steps, reviews, pricing in rupees and FAQs'),
       motion: { kind: 'scroll' as const, pins: { nav: 0, navBottom: 0 } },
     },
   ],
