@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import CaseStudy from '@/components/CaseStudy'
 import GalleryCaseStudy from '@/components/GalleryCaseStudy'
 import CollegeErpStory from '@/components/college/CollegeErpStory'
+import PulsefitStory from '@/components/pulsefit/PulsefitStory'
 import { CASE_STUDIES } from '@/data/caseStudies'
 import { GALLERIES } from '@/data/galleries'
 import { PROJECTS, projectBySlug } from '@/data/projects'
@@ -32,6 +33,8 @@ export default async function Page({ params }: PageProps<'/work/[slug]'>) {
   if (!project) notFound()
   // College ERP has the long-form case study; its gallery config still supplies the colours.
   if (slug === 'college-erp') return <CollegeErpStory project={project} brand={GALLERIES['college-erp'].brand} />
+  // Pulsefit has the same long-form layout.
+  if (slug === 'gym-crm') return <PulsefitStory project={project} brand={GALLERIES['gym-crm'].brand} />
   // Projects with a mockup gallery use the visual-first layout; the rest keep the slide carousel.
   const gallery = GALLERIES[slug]
   const study = gallery && CASE_STUDIES.find((s) => s.key === gallery.studyKey)
