@@ -39,7 +39,7 @@ export const PULSEFIT = {
 
   facts: [
     ['Role', 'Sole product designer'],
-    ['Scope', 'Leads, members, plans, staff, equipment, workouts and email'],
+    ['Scope', 'Leads, members, plans, staff, tasks, equipment, workouts, email and the website'],
     ['Timeline', '3 months'],
     ['Platform', 'Desktop and laptop'],
     ['Status', 'MVP design complete'],
@@ -163,6 +163,12 @@ export const PULSEFIT = {
       motion: flow('A click on Add Staff opens the form.', { image: SHOT.staff, click: btnAt(1291, 117) }, { image: SHOT.addStaff }),
     },
     {
+      title: 'Tasks',
+      text: 'Every follow-up, renewal, payment and repair is a task with an owner and a due date. Overdue tasks sit at the top, and each row has its next action.',
+      image: fimg('v4-tasks.webp', 1440, 1292, 'Tasks grouped by overdue, due today, upcoming and done, each with an owner, due date and action'),
+      motion: scroll,
+    },
+    {
       title: 'Equipment and repairs',
       text: 'Inventory and repairs share one screen. Each model shows how many units work, and overdue repairs show at the top. Log repair picks the machine and the units affected.',
       image: SHOT.equipment,
@@ -179,6 +185,12 @@ export const PULSEFIT = {
       text: 'Ten automatic emails are grouped by who gets them. Each shows when it is sent, and emails with high unsubscribes are marked red.',
       image: fimg('v4-email.webp', 1440, 1382, 'Email campaigns grouped by leads, members and plans, with open and click rates'),
       motion: scroll,
+    },
+    {
+      title: 'Marketing website',
+      text: 'The website says what Pulsefit does in one line and shows the real product. Prices are in rupees with GST. Every button leads to a free trial or a demo.',
+      image: fimg('v4-website.webp', 1440, 5831, 'Pulsefit homepage with the product, features, setup steps, reviews, pricing in rupees and FAQs'),
+      motion: { kind: 'scroll' as const, pins: { nav: 0, navBottom: 0 } },
     },
   ],
 
@@ -208,8 +220,8 @@ export const PULSEFIT = {
     },
   ],
   counts: [
-    ['7 modules', 'share one sidebar, table and form pattern'],
-    ['14 screens', 'polished in one style'],
+    ['8 modules', 'share one sidebar, table and form pattern'],
+    ['15 screens', 'and a website, in one style'],
     ['1 dataset', 'so numbers match on every screen'],
   ] as [string, string][],
   feedback: '[[A real quote from the founders or team, if you have one]]',

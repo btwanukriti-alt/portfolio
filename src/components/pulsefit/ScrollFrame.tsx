@@ -70,12 +70,14 @@ export default function ScrollFrame({ image, pins = {} }: { image: StoryImage; p
       </div>
 
       {/* Pinned sidebar: top part (logo and menu) and bottom part (card and user). */}
+      {nav > 0 && (
       <div aria-hidden className="pointer-events-none absolute top-0 bottom-0 left-0" style={{ width: pct(nav) }}>
         <div className="absolute inset-0" style={bg('left top', `${((W / nav) * 100).toFixed(3)}% auto`)} />
         {navBottom > 0 && (
           <div className="absolute inset-x-0 bottom-0" style={{ aspectRatio: `${nav} / ${navBottom}`, ...bg('left bottom', `${((W / nav) * 100).toFixed(3)}% auto`) }} />
         )}
       </div>
+      )}
 
       {/* Pinned sticky footer, for forms. */}
       {footer > 0 && (
