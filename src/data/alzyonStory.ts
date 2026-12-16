@@ -18,6 +18,7 @@ const SHOT = {
   build: img('a04-build.webp', 900, 'Quant Lab build: a typed idea turned into a strategy definition card'),
   backtest: img('a05-backtest.webp', 901, 'Backtest results: key numbers, equity curve and results for each market regime'),
   library: img('a06-library.webp', 901, 'Strategy library: saved strategies as cards, filtered by market regime'),
+  compareLoading: img('a07b-compare-loading.webp', 901, 'Compare loading while the results are prepared'),
   compare: img('a07-compare.webp', 900, 'Compare: strategies side by side in a table, an equity chart and a parameter diff'),
   overnight: img('a08-overnight-setup.webp', 901, 'Overnight Discoveries setup: pick coins and a timeframe, then start'),
   overnightRunning: img('a09-overnight-running.webp', 405, 'Overnight Discoveries while it runs', 930),
@@ -33,15 +34,28 @@ export const ALZ = {
   title: 'A trading terminal with an AI lab for testing strategy ideas',
   lede: 'I designed a trading terminal for experienced crypto traders. Next to the chart, an AI lab helps them test, save and compare strategy ideas.',
 
-  heroWalk: {
+  coreWalk: {
     label: 'From a typed idea to a strategy comparison.',
     steps: [
-      { image: SHOT.build, note: 'Type a strategy idea in plain words', focus: [480, 205, 620, 60] },
-      { image: SHOT.build, note: 'It becomes a strategy card you can review', focus: [530, 360, 850, 350], click: [1333, 676] },
-      { image: SHOT.backtest, note: 'Backtest results arrive in the same place', focus: [492, 188, 893, 140] },
-      { image: SHOT.backtest, note: 'Results split by market regime', focus: [492, 640, 893, 135] },
-      { image: SHOT.library, note: 'Every strategy is saved in the library', focus: [500, 300, 893, 470], click: [1330, 146] },
-      { image: SHOT.compare, note: 'Pick a few and compare them side by side', focus: [500, 192, 890, 240] },
+      { image: SHOT.build, moves: [
+        { at: [622, 231], note: 'The idea is typed in plain words' },
+        { at: [780, 436], note: 'It is read back as a strategy card' },
+        { at: [1331, 676], note: 'Run the backtest', click: true },
+      ] },
+      { image: SHOT.backtest, moves: [
+        { at: [797, 232], note: 'Total return, drawdown and Sharpe come first' },
+        { at: [831, 712], note: 'Results per market regime' },
+        { at: [197, 342], note: 'Open the library', click: true },
+      ] },
+      { image: SHOT.library, moves: [
+        { at: [935, 440], note: 'Each card keeps its latest backtest' },
+        { at: [1330, 146], note: 'Compare strategies', click: true },
+      ] },
+      { image: SHOT.compareLoading, moves: [{ at: [1000, 420], note: 'Lining up the results' }] },
+      { image: SHOT.compare, moves: [
+        { at: [997, 327], note: 'Numbers side by side' },
+        { at: [780, 578], note: 'Equity curves on one chart' },
+      ] },
     ] as WalkStep[],
   },
 
@@ -112,10 +126,13 @@ export const ALZ = {
       text: 'The chart, market regime, watchlist and live trades share one screen.',
       image: SHOT.terminal,
       walk: [
-        { image: SHOT.terminal, note: 'Price, change and 24h range up top', focus: [112, 100, 940, 70] },
-        { image: SHOT.terminal, note: 'Candles or footprint, one toggle away', focus: [112, 176, 912, 577] },
-        { image: SHOT.terminal, note: 'Market regime: the state of the market now', focus: [1048, 332, 358, 167] },
-        { image: SHOT.terminal, note: 'Watchlist and live trades', focus: [1048, 510, 358, 390] },
+        { image: SHOT.terminal, moves: [
+          { at: [325, 200], note: 'Switch the timeframe', click: true },
+          { at: [727, 200], note: 'Add indicators' },
+          { at: [915, 200], note: 'Candles or footprint, one toggle', click: true },
+          { at: [1230, 410], note: 'Market regime: the state of the market now' },
+          { at: [1381, 537], note: 'Add a coin to the watchlist', click: true },
+        ] },
       ] as WalkStep[],
     },
     {
@@ -123,8 +140,10 @@ export const ALZ = {
       text: 'Each candle splits into price levels, with what was bought and sold at each one.',
       image: SHOT.footprint,
       walk: [
-        { image: SHOT.footprint, note: 'Every candle split into price levels', focus: [20, 130, 1380, 480] },
-        { image: SHOT.footprint, note: 'The readout shows buys and sells for the hovered level', focus: [10, 20, 820, 95] },
+        { image: SHOT.footprint, moves: [
+          { at: [660, 296], note: 'Hover a price level', click: true },
+          { at: [420, 60], note: 'The readout shows its buys, sells and delta' },
+        ] },
       ] as WalkStep[],
     },
     {
@@ -133,9 +152,12 @@ export const ALZ = {
       text: 'Ask in words. The lab writes and runs the code, then answers with a chart, key numbers and a short summary.',
       image: SHOT.research,
       walk: [
-        { image: SHOT.working, note: 'The agent shows each step while it works', focus: [492, 676, 881, 60] },
-        { image: SHOT.research, note: 'A chart and the two numbers that matter', focus: [531, 373, 853, 160] },
-        { image: SHOT.research, note: 'A plain summary, with its limits', focus: [531, 540, 853, 70] },
+        { image: SHOT.working, moves: [{ at: [707, 708], note: 'The agent shows each step while it works' }] },
+        { image: SHOT.research, moves: [
+          { at: [1257, 451], note: 'The two numbers that matter' },
+          { at: [775, 572], note: 'A plain summary, with its limits' },
+          { at: [775, 700], note: 'The data behind it' },
+        ] },
       ] as WalkStep[],
     },
     {
@@ -143,9 +165,12 @@ export const ALZ = {
       text: 'The terms the lab understood are highlighted. The card lists entry, exits, sizing and regime, with Copy, Edit and Run.',
       image: SHOT.build,
       walk: [
-        { image: SHOT.build, note: 'Understood terms are highlighted', focus: [480, 205, 620, 60] },
-        { image: SHOT.build, note: 'Entry, exits, sizing and regime on one card', focus: [530, 360, 850, 350] },
-        { image: SHOT.build, note: 'Prefer fields? Switch to the form', focus: [1180, 120, 220, 60] },
+        { image: SHOT.build, moves: [
+          { at: [622, 231], note: 'Understood terms are marked in the prompt' },
+          { at: [780, 436], note: 'Entry, exits, sizing and regime on one card' },
+          { at: [1339, 153], note: 'Prefer fields? Switch to the form', click: true },
+          { at: [1261, 676], note: 'Edit the card', click: true },
+        ] },
       ] as WalkStep[],
     },
     {
@@ -154,9 +179,11 @@ export const ALZ = {
       text: 'Key numbers first, then the equity curve and drawdown, then results for each market regime.',
       image: SHOT.backtest,
       walk: [
-        { image: SHOT.backtest, note: 'Key numbers first', focus: [492, 188, 893, 140] },
-        { image: SHOT.backtest, note: 'Equity curve and drawdown', focus: [492, 347, 893, 270] },
-        { image: SHOT.backtest, note: 'How it does in each regime', focus: [492, 640, 893, 135] },
+        { image: SHOT.backtest, moves: [
+          { at: [797, 232], note: 'Key numbers first' },
+          { at: [886, 467], note: 'Equity curve and drawdown' },
+          { at: [831, 712], note: 'How it does in each regime' },
+        ] },
       ] as WalkStep[],
     },
     {
@@ -164,9 +191,14 @@ export const ALZ = {
       text: 'Saved strategies as cards, filtered by the same four regimes. Paper Trade and Fork sit on each card.',
       image: SHOT.library,
       walk: [
-        { image: SHOT.library, note: 'Filter by market regime', focus: [500, 190, 900, 80] },
-        { image: SHOT.library, note: 'Each card: regime, direction and latest backtest', focus: [500, 318, 300, 200] },
-        { image: SHOT.library, note: 'Compare picks side by side', focus: [1150, 110, 260, 70], click: [1330, 146] },
+        { image: SHOT.library, moves: [
+          { at: [625, 212], note: 'Filter by market regime', click: true },
+          { at: [935, 440], note: 'Each card shows its latest backtest' },
+          { at: [668, 484], note: 'Paper trade a strategy', click: true },
+          { at: [1330, 146], note: 'Compare a few', click: true },
+        ] },
+        { image: SHOT.compareLoading, moves: [{ at: [1000, 420], note: 'Lining up the results' }] },
+        { image: SHOT.compare, moves: [{ at: [997, 327], note: 'Side by side' }] },
       ] as WalkStep[],
     },
     {
@@ -174,9 +206,11 @@ export const ALZ = {
       text: 'One table, one equity chart and one parameter diff. Each strategy keeps its colour across all three.',
       image: SHOT.compare,
       walk: [
-        { image: SHOT.compare, note: 'The numbers, side by side', focus: [500, 192, 890, 240] },
-        { image: SHOT.compare, note: 'Equity curves on one chart', focus: [500, 456, 890, 280] },
-        { image: SHOT.compare, note: 'Which settings differ', focus: [500, 760, 890, 140] },
+        { image: SHOT.compare, moves: [
+          { at: [997, 327], note: 'The numbers, side by side' },
+          { at: [780, 578], note: 'Equity curves on one chart' },
+          { at: [886, 858], note: 'Which settings differ' },
+        ] },
       ] as WalkStep[],
     },
     {
@@ -185,8 +219,12 @@ export const ALZ = {
       text: 'Pick at least five coins and a timeframe. Overnight, the lab tests many candidates and keeps only those that pass every check.',
       image: SHOT.overnight,
       walk: [
-        { image: SHOT.overnight, note: 'Pick coins and a timeframe', focus: [492, 188, 893, 90], click: [1318, 296] },
-        { image: SHOT.overnight, note: 'Set it up, it runs overnight, a shortlist by morning', focus: [560, 390, 760, 300] },
+        { image: SHOT.overnight, moves: [
+          { at: [908, 236], note: 'Pick at least five coins', click: true },
+          { at: [1274, 236], note: 'Choose intraday or swing', click: true },
+          { at: [1318, 296], note: 'Start the overnight run', click: true },
+          { at: [940, 600], note: 'A shortlist is ready by morning' },
+        ] },
       ] as WalkStep[],
       extra: [SHOT.overnightRunning, SHOT.overnightResults],
     },
@@ -195,8 +233,12 @@ export const ALZ = {
       text: 'Alerts watch price, footprint, indicators, point of control or the regime, and can combine conditions.',
       image: SHOT.alerts,
       walk: [
-        { image: SHOT.alerts, note: 'Every alert in one list', focus: [175, 260, 1180, 90] },
-        { image: SHOT.alerts, note: 'Combine conditions, and see which are met', focus: [175, 360, 1180, 380] },
+        { image: SHOT.alerts, moves: [
+          { at: [595, 389], note: 'Open an alert to see its conditions', click: true },
+          { at: [1047, 563], note: 'See which conditions are met' },
+          { at: [1316, 402], note: 'Pause or resume it', click: true },
+          { at: [399, 160], note: 'Completed alerts sit in their own tab', click: true },
+        ] },
       ] as WalkStep[],
     },
   ],

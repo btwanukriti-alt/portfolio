@@ -8,6 +8,7 @@ import SiteHeader from '../SiteHeader'
 import Contact from '../Contact'
 import { Reveal, SplitReveal } from '../Reveal'
 import Walkthrough, { type WalkStep } from './Walkthrough'
+import ShowcaseVideo from '../ShowcaseVideo'
 import ErpSideNav from '../college/ErpSideNav'
 
 // Long-form Alzyon case study, on the same layout as the CLIhub and College ERP ones: a title hero with the
@@ -46,8 +47,8 @@ const NAV: [string, string][] = [
   ['final', 'Final design'],
 ]
 
-// A final screen on a tinted brand backdrop. With walkthrough steps it plays as a demo: the camera
-// eases in on each part, the rest dims, and a caption names what it shows.
+// A final screen on a tinted brand backdrop. With walkthrough steps it plays as a demo: a cursor
+// moves to each control, presses it, and the screen responds, with a caption for each action.
 function Stage({ image, walk, label }: { image: StoryImage; walk?: WalkStep[]; label?: string }) {
   return (
     <Reveal as="figure" className="m-0">
@@ -95,20 +96,22 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
     <div className="min-h-screen overflow-x-clip bg-paper" style={vars}>
       <SiteHeader />
 
-      {/* ---------- Hero: a dark band in the product's own colours, with the walkthrough ---------- */}
-      <header className="relative mx-[clamp(8px,1.6vw,24px)] mt-[84px] overflow-hidden rounded-[clamp(20px,2.4vw,32px)] bg-[radial-gradient(120%_80%_at_50%_0%,#1B3FB8_0%,#0A1660_38%,#00022B_75%)] px-[var(--gutter)] pt-[clamp(56px,9vh,104px)] pb-[clamp(48px,8vh,88px)] text-center text-white">
-        <Reveal as="p" className={`${KICK} text-white/60`}>
+      {/* ---------- Hero: title on the page, then the existing intro video (to be reworked later) ---------- */}
+      <header className="px-[var(--gutter)] pt-[clamp(132px,18vh,180px)] text-center">
+        <Reveal as="p" className={`${KICK} text-muted`}>
           <Text>{SSH.chip}</Text>
         </Reveal>
-        <SplitReveal as="h1" className="m-0 mx-auto mt-5 max-w-[20ch] font-title text-[clamp(34px,4.6vw,64px)] leading-[1.06] font-bold tracking-[-0.035em] text-white text-balance" text={SSH.title} />
-        <Reveal as="p" className="m-0 mx-auto mt-5 max-w-[56ch] text-[clamp(17px,1.4vw,20px)] leading-[1.5] text-white/70" delay={150}>
+        <SplitReveal as="h1" className="m-0 mx-auto mt-5 max-w-[20ch] font-title text-[clamp(34px,4.6vw,64px)] leading-[1.06] font-bold tracking-[-0.035em] text-ink text-balance" text={SSH.title} />
+        <Reveal as="p" className="m-0 mx-auto mt-5 max-w-[56ch] text-[clamp(17px,1.4vw,20px)] leading-[1.5] text-muted" delay={150}>
           {SSH.lede}
         </Reveal>
-        <Reveal className="mx-auto mt-[clamp(40px,7vh,72px)] w-full max-w-[1160px] text-left" delay={200}>
-          <Walkthrough steps={SSH.heroWalk.steps} label={SSH.heroWalk.label} dark />
-          <p className="m-0 mt-3 text-[14px] leading-[1.5] text-white/50">{SSH.heroWalk.label} Sample data.</p>
-        </Reveal>
       </header>
+      <Reveal
+        className="relative isolate mx-auto mt-[clamp(40px,7vh,72px)] aspect-video w-full overflow-hidden bg-[var(--c-tint)] portrait:aspect-[9/16] portrait:w-[min(100vw,48.375svh)]"
+        delay={200}
+      >
+        <ShowcaseVideo className="pointer-events-none absolute inset-0 h-full w-full border-0" slug="jaadu" title={`${project.title} showcase`} />
+      </Reveal>
 
       <main className="mx-auto grid max-w-[1200px] px-[var(--gutter)] pb-[clamp(80px,12vh,140px)] min-[1200px]:grid-cols-[170px_minmax(0,1fr)] min-[1200px]:gap-x-10">
         <aside className="hidden pt-[clamp(72px,11vh,128px)] min-[1200px]:block">
@@ -235,6 +238,11 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
           {/* ---------- Final design ---------- */}
           <Section id="final">
             <h2 className={H2}>{SSH.finalTitle}</h2>
+            <h3 className={`${H3} mt-10`}>The core flow</h3>
+            <p className={`${BODY} mt-3`}>An idea becomes a strategy card, then a backtest, then a saved strategy that can be compared with others.</p>
+            <div className="mt-7">
+              <Stage image={SSH.coreWalk.steps[0].image} walk={SSH.coreWalk.steps} label={SSH.coreWalk.label} />
+            </div>
             <ol className="m-0 mt-[clamp(40px,6vh,72px)] grid list-none gap-[clamp(64px,10vh,112px)] p-0">
               {SSH.pieces.map((p, i) => (
                 <li key={p.title}>
