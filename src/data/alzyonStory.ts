@@ -1,10 +1,10 @@
 // Copy for the long-form Alzyon case study (src/components/alzyon/AlzyonStory.tsx).
 // Text in [[double brackets]] is a gap for Anu to fill: the page shows it as a marked placeholder,
 // so nothing unconfirmed reads as fact. Every figure on the screens is made-up sample data.
-// The product name is Alzyon. Never show the old working name anywhere on this page.
+// The product name in all text is Alzyon. The screens keep Anu's original logo (her call, 2026-12-16).
 
 import type { StoryImage } from './collegeErpStory'
-import type { WalkStep } from '@/components/alzyon/Walkthrough'
+import type { Act } from '@/components/alzyon/Interaction'
 
 const F = '/case-studies/alzyon/final'
 // Focus areas and clicks are in each screen's own 1440-wide pixels.
@@ -27,6 +27,29 @@ const SHOT = {
   footprint: img('a12-footprint.webp', 1076, 'Footprint chart: each candle split into price levels with buys and sells', 2240),
 }
 
+// Quant Lab research, played on the real screens: click the input, type, send, watch the steps, read the answer.
+const RESEARCH_PLAY: Act[] = [
+  { k: 'show', image: img('a02a-research-empty.webp', 901, 'Quant Lab research, empty'), note: 'A trader opens Quant Lab with a question about the market.', hold: 900 },
+  { k: 'click', cam: [470, 640, 1440, 900], at: [760, 836], focus: [492, 809, 1385, 857], note: 'They click the input.' },
+  { k: 'type', box: [496, 815, 1338, 851], text: 'Distribution of funding rate before 5%+ drops on BTC 4h, last year.', enable: [1345, 817, 1377, 849], note: 'They ask in plain words. The send button turns on.' },
+  { k: 'click', at: [1362, 836], note: 'They send it.', hold: 400 },
+  { k: 'show', cam: null, image: SHOT.working, note: 'The question moves into the thread and the agent starts.', hold: 700 },
+  {
+    k: 'steps',
+    cam: [470, 600, 1440, 900],
+    note: 'Each step lights up as it runs: fetch the data, shape it, run the code, draw the chart.',
+    items: [
+      { box: [660, 697, 756, 721], text: 'Fetching Data' },
+      { box: [833, 697, 889, 721], text: 'Shaping' },
+      { box: [924, 697, 1041, 721], text: 'Running Sandbox' },
+      { box: [1075, 697, 1144, 721], text: 'Rendering' },
+    ],
+  },
+  { k: 'show', cam: null, image: SHOT.research, wipe: [485, 195, 1425, 862], note: 'The answer fills in: a chart, two key numbers and the raw table.', hold: 1600 },
+  { k: 'hover', cam: [480, 360, 1420, 640], at: [960, 572], box: [543, 546, 1373, 594], note: 'One line says what the numbers mean, and how far to trust them.', hold: 2600 },
+  { k: 'hover', cam: [470, 170, 1430, 470], at: [700, 226], box: [492, 208, 833, 242], note: 'Follow-up questions sit one click away.', hold: 2200 },
+]
+
 export const ALZ = {
   name: 'Alzyon',
   byline: 'Trading terminal by Alzyon Tech Solutions Pvt. Ltd.',
@@ -34,30 +57,6 @@ export const ALZ = {
   title: 'A trading terminal with an AI lab for testing strategy ideas',
   lede: 'I designed a trading terminal for experienced crypto traders. Next to the chart, an AI lab helps them test, save and compare strategy ideas.',
 
-  coreWalk: {
-    label: 'From a typed idea to a strategy comparison.',
-    steps: [
-      { image: SHOT.build, moves: [
-        { at: [622, 231], note: 'The idea is typed in plain words' },
-        { at: [780, 436], note: 'It is read back as a strategy card' },
-        { at: [1331, 676], note: 'Run the backtest', click: true },
-      ] },
-      { image: SHOT.backtest, moves: [
-        { at: [797, 232], note: 'Total return, drawdown and Sharpe come first' },
-        { at: [831, 712], note: 'Results per market regime' },
-        { at: [197, 342], note: 'Open the library', click: true },
-      ] },
-      { image: SHOT.library, moves: [
-        { at: [935, 440], note: 'Each card keeps its latest backtest' },
-        { at: [1330, 146], note: 'Compare strategies', click: true },
-      ] },
-      { image: SHOT.compareLoading, moves: [{ at: [1000, 420], note: 'Lining up the results' }] },
-      { image: SHOT.compare, moves: [
-        { at: [997, 327], note: 'Numbers side by side' },
-        { at: [780, 578], note: 'Equity curves on one chart' },
-      ] },
-    ] as WalkStep[],
-  },
 
   facts: [
     ['Role', 'Sole product designer. I designed every screen and the design system.'],
@@ -96,24 +95,36 @@ export const ALZ = {
   decisionsTitle: 'Key decisions',
   decisions: [
     {
-      title: 'The market regime sits next to the chart',
-      text: 'A gauge shows whether the market is sideways, breaking out, reversing or volatile. The same four regimes filter the library and split backtest results.',
-      trade: 'The gauge takes space from the order book. Trades move below the watchlist.',
+      title: 'Show the market regime next to the chart',
+      problem: 'A strategy that works in a breakout can lose money in a sideways market. Traders judged the market type by eye.',
+      did: 'I put a regime gauge beside the chart. It shows the most likely regime and the odds of the other three.',
+      why: 'Markets are rarely only one thing. Showing all four odds tells the trader how sure the read is.',
+      trade: 'The gauge takes space from the order book, so trades move below the watchlist.',
+      image: img('d1-regime.webp', 409, 'Terminal header with the regime gauge: 55% sideways, with odds for breakout, volatile and reversal', 852),
     },
     {
-      title: 'Type an idea, get a strategy card',
-      text: 'A trader types a rule in plain words. The lab turns it into a card with entry, exits, sizing and regime. A form is there for people who prefer fields.',
-      trade: 'Typed ideas can be read wrong, so the card is always shown for review before a run.',
+      title: 'Turn a typed idea into a card the trader checks before running',
+      problem: 'Testing an idea meant writing a script or filling in a long form.',
+      did: 'The trader types the rule in plain words. The lab turns it into a strategy card with entry, exits, sizing and regime. The card has Edit and Run.',
+      why: 'A typed rule can be read wrong. The card shows exactly what will run, so mistakes are caught before a backtest.',
+      trade: 'There is one extra step before a run. A Form tab stays for traders who prefer fields.',
+      image: img('d2-card.webp', 510, 'A typed rule with its terms highlighted, compiled into a strategy definition card with Copy, Edit and Run', 902),
     },
     {
-      title: 'Show the agent’s work',
-      text: 'While the lab works, it shows each step: fetching data, shaping it, running the code and drawing the result. Every answer has a plain summary.',
-      trade: 'Each answer takes a little longer to read. A note below the input says to verify before trading.',
+      title: 'Show the agent’s steps while it works',
+      problem: 'An AI answer with no visible process is hard to trust when money is at stake.',
+      did: 'While the lab works, a bar shows each step: fetching data, shaping it, running the code and drawing the result.',
+      why: 'The trader sees what the agent is doing and where it is. A note under the input says to verify before trading.',
+      trade: 'The wait is visible, so the steps need to move often to feel quick.',
+      image: img('d3-steps.webp', 213, 'Agent steps bar (fetching data, shaping, running sandbox, rendering) above the input, with a note to verify before trading', 902),
     },
     {
-      title: 'Strategies end in a comparison',
-      text: 'Every strategy is saved as a card in the library. Traders pick a few and compare their numbers, equity curves and settings side by side.',
-      trade: '[[why compare is limited to four strategies]]',
+      title: 'Judge every strategy by regime, not only overall',
+      problem: 'One overall return hides where a strategy loses.',
+      did: 'Backtest results are split into the same four regimes as the gauge. The library filters by them too.',
+      why: 'The trader can pick a strategy that fits the market the gauge shows today.',
+      trade: 'Each regime has fewer trades than the whole test, so each number is less certain.',
+      image: img('d4-split.webp', 132, 'Backtest results split into sideways, breakout, reversal and volatile', 902),
     },
   ],
 
@@ -125,121 +136,51 @@ export const ALZ = {
       problem: 'Too many tools.',
       text: 'The chart, market regime, watchlist and live trades share one screen.',
       image: SHOT.terminal,
-      walk: [
-        { image: SHOT.terminal, moves: [
-          { at: [325, 200], note: 'Switch the timeframe', click: true },
-          { at: [727, 200], note: 'Add indicators' },
-          { at: [915, 200], note: 'Candles or footprint, one toggle', click: true },
-          { at: [1230, 410], note: 'Market regime: the state of the market now' },
-          { at: [1381, 537], note: 'Add a coin to the watchlist', click: true },
-        ] },
-      ] as WalkStep[],
     },
     {
       title: 'Footprint chart',
       text: 'Each candle splits into price levels, with what was bought and sold at each one.',
       image: SHOT.footprint,
-      walk: [
-        { image: SHOT.footprint, moves: [
-          { at: [660, 296], note: 'Hover a price level', click: true },
-          { at: [420, 60], note: 'The readout shows its buys, sells and delta' },
-        ] },
-      ] as WalkStep[],
     },
     {
       title: 'Quant Lab research',
       problem: 'Testing needed code.',
       text: 'Ask in words. The lab writes and runs the code, then answers with a chart, key numbers and a short summary.',
       image: SHOT.research,
-      walk: [
-        { image: SHOT.working, moves: [{ at: [707, 708], note: 'The agent shows each step while it works' }] },
-        { image: SHOT.research, moves: [
-          { at: [1257, 451], note: 'The two numbers that matter' },
-          { at: [775, 572], note: 'A plain summary, with its limits' },
-          { at: [775, 700], note: 'The data behind it' },
-        ] },
-      ] as WalkStep[],
+      play: RESEARCH_PLAY,
     },
     {
       title: 'Build a strategy by typing',
       text: 'The terms the lab understood are highlighted. The card lists entry, exits, sizing and regime, with Copy, Edit and Run.',
       image: SHOT.build,
-      walk: [
-        { image: SHOT.build, moves: [
-          { at: [622, 231], note: 'Understood terms are marked in the prompt' },
-          { at: [780, 436], note: 'Entry, exits, sizing and regime on one card' },
-          { at: [1339, 153], note: 'Prefer fields? Switch to the form', click: true },
-          { at: [1261, 676], note: 'Edit the card', click: true },
-        ] },
-      ] as WalkStep[],
     },
     {
       title: 'Backtest results by regime',
       problem: 'Results ignored the market.',
       text: 'Key numbers first, then the equity curve and drawdown, then results for each market regime.',
       image: SHOT.backtest,
-      walk: [
-        { image: SHOT.backtest, moves: [
-          { at: [797, 232], note: 'Key numbers first' },
-          { at: [886, 467], note: 'Equity curve and drawdown' },
-          { at: [831, 712], note: 'How it does in each regime' },
-        ] },
-      ] as WalkStep[],
     },
     {
       title: 'Strategy library',
       text: 'Saved strategies as cards, filtered by the same four regimes. Paper Trade and Fork sit on each card.',
       image: SHOT.library,
-      walk: [
-        { image: SHOT.library, moves: [
-          { at: [625, 212], note: 'Filter by market regime', click: true },
-          { at: [935, 440], note: 'Each card shows its latest backtest' },
-          { at: [668, 484], note: 'Paper trade a strategy', click: true },
-          { at: [1330, 146], note: 'Compare a few', click: true },
-        ] },
-        { image: SHOT.compareLoading, moves: [{ at: [1000, 420], note: 'Lining up the results' }] },
-        { image: SHOT.compare, moves: [{ at: [997, 327], note: 'Side by side' }] },
-      ] as WalkStep[],
     },
     {
       title: 'Compare strategies',
       text: 'One table, one equity chart and one parameter diff. Each strategy keeps its colour across all three.',
       image: SHOT.compare,
-      walk: [
-        { image: SHOT.compare, moves: [
-          { at: [997, 327], note: 'The numbers, side by side' },
-          { at: [780, 578], note: 'Equity curves on one chart' },
-          { at: [886, 858], note: 'Which settings differ' },
-        ] },
-      ] as WalkStep[],
     },
     {
       title: 'Overnight Discoveries',
       problem: 'New ideas took time.',
       text: 'Pick at least five coins and a timeframe. Overnight, the lab tests many candidates and keeps only those that pass every check.',
       image: SHOT.overnight,
-      walk: [
-        { image: SHOT.overnight, moves: [
-          { at: [908, 236], note: 'Pick at least five coins', click: true },
-          { at: [1274, 236], note: 'Choose intraday or swing', click: true },
-          { at: [1318, 296], note: 'Start the overnight run', click: true },
-          { at: [940, 600], note: 'A shortlist is ready by morning' },
-        ] },
-      ] as WalkStep[],
       extra: [SHOT.overnightRunning, SHOT.overnightResults],
     },
     {
       title: 'Alerts',
       text: 'Alerts watch price, footprint, indicators, point of control or the regime, and can combine conditions.',
       image: SHOT.alerts,
-      walk: [
-        { image: SHOT.alerts, moves: [
-          { at: [595, 389], note: 'Open an alert to see its conditions', click: true },
-          { at: [1047, 563], note: 'See which conditions are met' },
-          { at: [1316, 402], note: 'Pause or resume it', click: true },
-          { at: [399, 160], note: 'Completed alerts sit in their own tab', click: true },
-        ] },
-      ] as WalkStep[],
     },
   ],
 

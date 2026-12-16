@@ -7,7 +7,7 @@ import { ALZ as SSH } from '@/data/alzyonStory'
 import SiteHeader from '../SiteHeader'
 import Contact from '../Contact'
 import { Reveal, SplitReveal } from '../Reveal'
-import Walkthrough, { type WalkStep } from './Walkthrough'
+import Interaction, { type Act } from './Interaction'
 import ShowcaseVideo from '../ShowcaseVideo'
 import ErpSideNav from '../college/ErpSideNav'
 
@@ -47,14 +47,14 @@ const NAV: [string, string][] = [
   ['final', 'Final design'],
 ]
 
-// A final screen on a tinted brand backdrop. With walkthrough steps it plays as a demo: a cursor
-// moves to each control, presses it, and the screen responds, with a caption for each action.
-function Stage({ image, walk, label }: { image: StoryImage; walk?: WalkStep[]; label?: string }) {
+// A final screen on a tinted brand backdrop. With a play script it shows one real task on the actual
+// screens: typed input, enabled buttons, steps lighting up, the answer filling in, with a caption.
+function Stage({ image, play, label }: { image: StoryImage; play?: Act[]; label?: string }) {
   return (
     <Reveal as="figure" className="m-0">
       <div className={BACKDROP}>
-        {walk ? (
-          <Walkthrough steps={walk} label={label ?? image.alt} />
+        {play ? (
+          <Interaction script={play} label={label ?? image.alt} />
         ) : (
           <img
             className="block h-auto w-full rounded-[clamp(8px,1vw,14px)] shadow-[0_20px_60px_rgba(4,10,30,0.35)]"
@@ -214,23 +214,43 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
           {/* ---------- Approach: key decisions and the click-through ---------- */}
           <Section id="approach">
             <h2 className={H2}>{SSH.decisionsTitle}</h2>
-            <ol className="m-0 mt-10 grid list-none gap-10 p-0">
+            <p className={`${BODY} mt-4 max-w-[640px]`}>Four choices shaped the product. Each one starts from a problem traders had.</p>
+            <ol className="m-0 mt-12 grid list-none gap-[clamp(56px,8vh,96px)] p-0">
               {SSH.decisions.map((d, i) => (
-                <li key={d.title}>
-                  <div className="grid grid-cols-[3rem_1fr] gap-x-2">
-                    <span className="font-title text-[15px] leading-[1.9] font-bold text-[var(--c-accent)] tabular-nums">0{i + 1}</span>
-                    <div>
-                      <h3 className={H3}>{d.title}</h3>
-                      <p className={`${BODY} mt-3`}>
-                        <Text>{d.text}</Text>
-                      </p>
-                      <p className="m-0 mt-3 text-[15px] leading-[1.55] text-muted">
-                        <span className="font-semibold text-ink">Trade-off: </span>
-                        <Text>{d.trade}</Text>
-                      </p>
-                    </div>
+                <Reveal as="li" key={d.title}>
+                  <div>
+                    <span className="font-title text-[15px] font-bold text-[var(--c-accent)] tabular-nums">0{i + 1}</span>
+                    <h3 className={`${H3} mt-2`}>{d.title}</h3>
+                    <dl className="m-0 mt-5 grid gap-x-10 gap-y-5 min-[760px]:grid-cols-2">
+                      {(
+                        [
+                          ['Problem', d.problem],
+                          ['What I did', d.did],
+                          ['Why', d.why],
+                          ['Trade-off', d.trade],
+                        ] as const
+                      ).map(([k, v]) => (
+                        <div key={k}>
+                          <dt className="text-[14px] leading-[1.4] font-semibold text-ink">{k}</dt>
+                          <dd className="m-0 mt-1 text-[16px] leading-[1.6] text-[#3B3B40]">
+                            <Text>{v}</Text>
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
                   </div>
-                </li>
+                  <figure className={`m-0 mt-7 ${BACKDROP}`}>
+                    <img
+                      className="block h-auto w-full rounded-[clamp(8px,1vw,12px)] shadow-[0_20px_60px_rgba(4,10,30,0.35)]"
+                      src={d.image.src}
+                      alt={d.image.alt}
+                      width={d.image.width}
+                      height={d.image.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                </Reveal>
               ))}
             </ol>
           </Section>
@@ -238,12 +258,7 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
           {/* ---------- Final design ---------- */}
           <Section id="final">
             <h2 className={H2}>{SSH.finalTitle}</h2>
-            <h3 className={`${H3} mt-10`}>The core flow</h3>
-            <p className={`${BODY} mt-3`}>An idea becomes a strategy card, then a backtest, then a saved strategy that can be compared with others.</p>
-            <div className="mt-7">
-              <Stage image={SSH.coreWalk.steps[0].image} walk={SSH.coreWalk.steps} label={SSH.coreWalk.label} />
-            </div>
-            <ol className="m-0 mt-[clamp(40px,6vh,72px)] grid list-none gap-[clamp(64px,10vh,112px)] p-0">
+            <ol className="m-0 mt-10 grid list-none gap-[clamp(64px,10vh,112px)] p-0">
               {SSH.pieces.map((p, i) => (
                 <li key={p.title}>
                   <h3 className={H3}>
@@ -262,7 +277,7 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
                     </li>
                   </ul>
                   <div className="mt-7">
-                    <Stage image={p.image} walk={'walk' in p ? p.walk : undefined} label={p.text} />
+                    <Stage image={p.image} play={'play' in p ? p.play : undefined} label={p.text} />
                   </div>
                   {'extra' in p && p.extra && (
                     <div className="mt-6 grid gap-6 min-[701px]:grid-cols-2">
