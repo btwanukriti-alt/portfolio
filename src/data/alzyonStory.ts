@@ -4,15 +4,12 @@
 // The product name is Alzyon. Never show the old working name anywhere on this page.
 
 import type { StoryImage } from './collegeErpStory'
+import type { WalkStep } from '@/components/alzyon/Walkthrough'
 
 const F = '/case-studies/alzyon/final'
+// Focus areas and clicks are in each screen's own 1440-wide pixels.
 const img = (file: string, height: number, alt: string, width = 1440): StoryImage => ({ src: `${F}/${file}`, width, height, alt })
 
-// Click targets are in the screen's own 1440-wide pixels, with the screen at its top.
-type Rect = [number, number, number, number]
-type Click = { at: [number, number]; hl: Rect }
-type Step = { image: StoryImage; click?: Click; note?: string; point?: Rect }
-const flow = (label: string, ...steps: Step[]) => ({ kind: 'flow' as const, label, steps })
 
 const SHOT = {
   terminal: img('a01-terminal.webp', 900, 'Trading terminal: chart, market regime gauge, watchlist and live trades'),
@@ -36,13 +33,17 @@ export const ALZ = {
   title: 'A trading terminal with an AI lab for testing strategy ideas',
   lede: 'I designed a trading terminal for experienced crypto traders. Next to the chart, an AI lab helps them test, save and compare strategy ideas.',
 
-  heroFlow: flow(
-    'From a typed idea to a strategy comparison.',
-    { image: SHOT.build, note: 'Type an idea. It becomes a strategy card.', point: [535, 364, 845, 340], click: { at: [1333, 676], hl: [1303, 662, 60, 27] } },
-    { image: SHOT.backtest, note: 'Backtest it in the same place', point: [492, 190, 893, 136], click: { at: [197, 342], hl: [134, 323, 285, 37] } },
-    { image: SHOT.library, note: 'Every strategy is saved in the library', click: { at: [1330, 146], hl: [1277, 128, 107, 35] } },
-    { image: SHOT.compare, note: 'Compare strategies side by side', point: [500, 194, 890, 236] },
-  ),
+  heroWalk: {
+    label: 'From a typed idea to a strategy comparison.',
+    steps: [
+      { image: SHOT.build, note: 'Type a strategy idea in plain words', focus: [480, 205, 620, 60] },
+      { image: SHOT.build, note: 'It becomes a strategy card you can review', focus: [530, 360, 850, 350], click: [1333, 676] },
+      { image: SHOT.backtest, note: 'Backtest results arrive in the same place', focus: [492, 188, 893, 140] },
+      { image: SHOT.backtest, note: 'Results split by market regime', focus: [492, 640, 893, 135] },
+      { image: SHOT.library, note: 'Every strategy is saved in the library', focus: [500, 300, 893, 470], click: [1330, 146] },
+      { image: SHOT.compare, note: 'Pick a few and compare them side by side', focus: [500, 192, 890, 240] },
+    ] as WalkStep[],
+  },
 
   facts: [
     ['Role', 'Sole product designer. I designed every screen and the design system.'],
@@ -108,64 +109,95 @@ export const ALZ = {
     {
       title: 'Trading terminal',
       problem: 'Too many tools.',
-      text: 'The chart, market regime, watchlist and live trades share one screen. One toggle switches the chart between candles and footprint.',
+      text: 'The chart, market regime, watchlist and live trades share one screen.',
       image: SHOT.terminal,
-      motion: flow(
-        'A tour of the terminal.',
-        { image: SHOT.terminal, note: 'Candles or footprint, one toggle', point: [789, 184, 172, 34] },
-        { image: SHOT.terminal, note: 'Market regime: the state of the market now', point: [1048, 332, 358, 167] },
-        { image: SHOT.terminal, note: 'Watchlist: your coins', point: [1048, 510, 358, 165] },
-        { image: SHOT.terminal, note: 'Live trades: green is a buy, red is a sell', point: [1048, 690, 358, 210] },
-      ),
+      walk: [
+        { image: SHOT.terminal, note: 'Price, change and 24h range up top', focus: [112, 100, 940, 70] },
+        { image: SHOT.terminal, note: 'Candles or footprint, one toggle away', focus: [112, 176, 912, 577] },
+        { image: SHOT.terminal, note: 'Market regime: the state of the market now', focus: [1048, 332, 358, 167] },
+        { image: SHOT.terminal, note: 'Watchlist and live trades', focus: [1048, 510, 358, 390] },
+      ] as WalkStep[],
     },
     {
       title: 'Footprint chart',
-      text: 'Each candle splits into price levels. Every level shows how much was bought and sold there.',
+      text: 'Each candle splits into price levels, with what was bought and sold at each one.',
       image: SHOT.footprint,
+      walk: [
+        { image: SHOT.footprint, note: 'Every candle split into price levels', focus: [20, 130, 1380, 480] },
+        { image: SHOT.footprint, note: 'The readout shows buys and sells for the hovered level', focus: [10, 20, 820, 95] },
+      ] as WalkStep[],
     },
     {
       title: 'Quant Lab research',
       problem: 'Testing needed code.',
-      text: 'Traders ask a question in words. The lab writes and runs the code, then answers with a chart, two key numbers, a short summary and the data.',
+      text: 'Ask in words. The lab writes and runs the code, then answers with a chart, key numbers and a short summary.',
       image: SHOT.research,
-      motion: flow(
-        'A research question, from working to answer.',
-        { image: SHOT.working, note: 'The agent shows each step', point: [492, 679, 881, 55] },
-        { image: SHOT.research, note: 'Chart, key numbers and a plain summary', point: [530, 372, 853, 230] },
-      ),
+      walk: [
+        { image: SHOT.working, note: 'The agent shows each step while it works', focus: [492, 676, 881, 60] },
+        { image: SHOT.research, note: 'A chart and the two numbers that matter', focus: [531, 373, 853, 160] },
+        { image: SHOT.research, note: 'A plain summary, with its limits', focus: [531, 540, 853, 70] },
+      ] as WalkStep[],
     },
     {
       title: 'Build a strategy by typing',
-      text: 'The terms the lab understood are highlighted in the prompt. The strategy card lists entry, take profit, stop loss, sizing and regime. Copy, Edit and Run sit under it.',
+      text: 'The terms the lab understood are highlighted. The card lists entry, exits, sizing and regime, with Copy, Edit and Run.',
       image: SHOT.build,
+      walk: [
+        { image: SHOT.build, note: 'Understood terms are highlighted', focus: [480, 205, 620, 60] },
+        { image: SHOT.build, note: 'Entry, exits, sizing and regime on one card', focus: [530, 360, 850, 350] },
+        { image: SHOT.build, note: 'Prefer fields? Switch to the form', focus: [1180, 120, 220, 60] },
+      ] as WalkStep[],
     },
     {
       title: 'Backtest results by regime',
       problem: 'Results ignored the market.',
-      text: 'Key numbers sit on top, then the equity curve and drawdown. Below them, results are split by the four market regimes.',
+      text: 'Key numbers first, then the equity curve and drawdown, then results for each market regime.',
       image: SHOT.backtest,
+      walk: [
+        { image: SHOT.backtest, note: 'Key numbers first', focus: [492, 188, 893, 140] },
+        { image: SHOT.backtest, note: 'Equity curve and drawdown', focus: [492, 347, 893, 270] },
+        { image: SHOT.backtest, note: 'How it does in each regime', focus: [492, 640, 893, 135] },
+      ] as WalkStep[],
     },
     {
       title: 'Strategy library',
-      text: 'Saved strategies are cards with their regime, direction and latest backtest. Filters match the four regimes. Paper Trade and Fork sit on each card.',
+      text: 'Saved strategies as cards, filtered by the same four regimes. Paper Trade and Fork sit on each card.',
       image: SHOT.library,
+      walk: [
+        { image: SHOT.library, note: 'Filter by market regime', focus: [500, 190, 900, 80] },
+        { image: SHOT.library, note: 'Each card: regime, direction and latest backtest', focus: [500, 318, 300, 200] },
+        { image: SHOT.library, note: 'Compare picks side by side', focus: [1150, 110, 260, 70], click: [1330, 146] },
+      ] as WalkStep[],
     },
     {
       title: 'Compare strategies',
-      text: 'Picked strategies line up in one table, one equity chart and one parameter diff. Each strategy keeps one colour across all three.',
+      text: 'One table, one equity chart and one parameter diff. Each strategy keeps its colour across all three.',
       image: SHOT.compare,
+      walk: [
+        { image: SHOT.compare, note: 'The numbers, side by side', focus: [500, 192, 890, 240] },
+        { image: SHOT.compare, note: 'Equity curves on one chart', focus: [500, 456, 890, 280] },
+        { image: SHOT.compare, note: 'Which settings differ', focus: [500, 760, 890, 140] },
+      ] as WalkStep[],
     },
     {
       title: 'Overnight Discoveries',
       problem: 'New ideas took time.',
-      text: 'Traders pick at least five coins and a timeframe. Overnight, the lab tests many candidate strategies and keeps only those that pass every check. A shortlist is ready in the morning.',
+      text: 'Pick at least five coins and a timeframe. Overnight, the lab tests many candidates and keeps only those that pass every check.',
       image: SHOT.overnight,
+      walk: [
+        { image: SHOT.overnight, note: 'Pick coins and a timeframe', focus: [492, 188, 893, 90], click: [1318, 296] },
+        { image: SHOT.overnight, note: 'Set it up, it runs overnight, a shortlist by morning', focus: [560, 390, 760, 300] },
+      ] as WalkStep[],
       extra: [SHOT.overnightRunning, SHOT.overnightResults],
     },
     {
       title: 'Alerts',
-      text: 'Alerts can watch price, footprint, indicators, point of control or the market regime. Each alert can combine conditions.',
+      text: 'Alerts watch price, footprint, indicators, point of control or the regime, and can combine conditions.',
       image: SHOT.alerts,
+      walk: [
+        { image: SHOT.alerts, note: 'Every alert in one list', focus: [175, 260, 1180, 90] },
+        { image: SHOT.alerts, note: 'Combine conditions, and see which are met', focus: [175, 360, 1180, 380] },
+      ] as WalkStep[],
     },
   ],
 

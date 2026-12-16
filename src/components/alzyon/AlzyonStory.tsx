@@ -7,7 +7,7 @@ import { ALZ as SSH } from '@/data/alzyonStory'
 import SiteHeader from '../SiteHeader'
 import Contact from '../Contact'
 import { Reveal, SplitReveal } from '../Reveal'
-import { ScrollShot, FlowShot, type FlowStep } from '../college/ScreenMotion'
+import Walkthrough, { type WalkStep } from './Walkthrough'
 import ErpSideNav from '../college/ErpSideNav'
 
 // Long-form Alzyon case study, on the same layout as the CLIhub and College ERP ones: a title hero with the
@@ -46,15 +46,15 @@ const NAV: [string, string][] = [
   ['final', 'Final design'],
 ]
 
-type PieceMotion = { kind: 'scroll' } | { kind: 'flow'; label: string; steps: FlowStep[] }
-
-// A final screen on a tinted brand backdrop. It moves when it has motion: a scrolling window for
-// tall screens, a cursor for an interaction.
-function Stage({ image, motion }: { image: StoryImage; motion?: PieceMotion }) {
+// A final screen on a tinted brand backdrop. With walkthrough steps it plays as a demo: the camera
+// eases in on each part, the rest dims, and a caption names what it shows.
+function Stage({ image, walk, label }: { image: StoryImage; walk?: WalkStep[]; label?: string }) {
   return (
     <Reveal as="figure" className="m-0">
       <div className={BACKDROP}>
-        {!motion ? (
+        {walk ? (
+          <Walkthrough steps={walk} label={label ?? image.alt} />
+        ) : (
           <img
             className="block h-auto w-full rounded-[clamp(8px,1vw,14px)] shadow-[0_20px_60px_rgba(4,10,30,0.35)]"
             src={image.src}
@@ -64,15 +64,9 @@ function Stage({ image, motion }: { image: StoryImage; motion?: PieceMotion }) {
             loading="lazy"
             decoding="async"
           />
-        ) : motion.kind === 'scroll' ? (
-          <ScrollShot image={image} />
-        ) : (
-          <FlowShot steps={motion.steps} label={motion.label} />
         )}
       </div>
-      <figcaption className={CAP}>
-        {!motion ? 'Sample data.' : motion.kind === 'scroll' ? 'Scrolls through the full screen. Hover to pause. Sample data.' : `${motion.label} Sample data.`}
-      </figcaption>
+      <figcaption className={CAP}>Sample data.</figcaption>
     </Reveal>
   )
 }
@@ -101,22 +95,20 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
     <div className="min-h-screen overflow-x-clip bg-paper" style={vars}>
       <SiteHeader />
 
-      {/* ---------- Hero: title on the page, then the intro video from the work card ---------- */}
-      <header className="px-[var(--gutter)] pt-[clamp(132px,18vh,180px)] text-center">
-        <Reveal as="p" className={`${KICK} text-muted`}>
+      {/* ---------- Hero: a dark band in the product's own colours, with the walkthrough ---------- */}
+      <header className="relative mx-[clamp(8px,1.6vw,24px)] mt-[84px] overflow-hidden rounded-[clamp(20px,2.4vw,32px)] bg-[radial-gradient(120%_80%_at_50%_0%,#1B3FB8_0%,#0A1660_38%,#00022B_75%)] px-[var(--gutter)] pt-[clamp(56px,9vh,104px)] pb-[clamp(48px,8vh,88px)] text-center text-white">
+        <Reveal as="p" className={`${KICK} text-white/60`}>
           <Text>{SSH.chip}</Text>
         </Reveal>
-        <SplitReveal as="h1" className="m-0 mx-auto mt-5 max-w-[20ch] font-title text-[clamp(34px,4.6vw,64px)] leading-[1.06] font-bold tracking-[-0.035em] text-ink text-balance" text={SSH.title} />
-        <Reveal as="p" className="m-0 mx-auto mt-5 max-w-[56ch] text-[clamp(17px,1.4vw,20px)] leading-[1.5] text-muted" delay={150}>
+        <SplitReveal as="h1" className="m-0 mx-auto mt-5 max-w-[20ch] font-title text-[clamp(34px,4.6vw,64px)] leading-[1.06] font-bold tracking-[-0.035em] text-white text-balance" text={SSH.title} />
+        <Reveal as="p" className="m-0 mx-auto mt-5 max-w-[56ch] text-[clamp(17px,1.4vw,20px)] leading-[1.5] text-white/70" delay={150}>
           {SSH.lede}
         </Reveal>
+        <Reveal className="mx-auto mt-[clamp(40px,7vh,72px)] w-full max-w-[1160px] text-left" delay={200}>
+          <Walkthrough steps={SSH.heroWalk.steps} label={SSH.heroWalk.label} dark />
+          <p className="m-0 mt-3 text-[14px] leading-[1.5] text-white/50">{SSH.heroWalk.label} Sample data.</p>
+        </Reveal>
       </header>
-      <Reveal className="mx-auto mt-[clamp(40px,7vh,72px)] w-full max-w-[1200px] px-[var(--gutter)]" delay={200}>
-        <div className={BACKDROP}>
-          <FlowShot steps={SSH.heroFlow.steps} label={SSH.heroFlow.label} />
-        </div>
-        <p className={CAP}>{SSH.heroFlow.label} Sample data.</p>
-      </Reveal>
 
       <main className="mx-auto grid max-w-[1200px] px-[var(--gutter)] pb-[clamp(80px,12vh,140px)] min-[1200px]:grid-cols-[170px_minmax(0,1fr)] min-[1200px]:gap-x-10">
         <aside className="hidden pt-[clamp(72px,11vh,128px)] min-[1200px]:block">
@@ -262,7 +254,7 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
                     </li>
                   </ul>
                   <div className="mt-7">
-                    <Stage image={p.image} motion={'motion' in p ? p.motion : undefined} />
+                    <Stage image={p.image} walk={'walk' in p ? p.walk : undefined} label={p.text} />
                   </div>
                   {'extra' in p && p.extra && (
                     <div className="mt-6 grid gap-6 min-[701px]:grid-cols-2">
