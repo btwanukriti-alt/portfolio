@@ -1,6 +1,5 @@
-// Copy for the long-form SSH Client (CLIhub) case study (src/components/ssh/SshClientStory.tsx).
-// Text in [[double brackets]] is a gap for Anu to fill: the page shows it as a marked placeholder,
-// so nothing unconfirmed reads as fact. Every figure on the screens is made-up sample data.
+// Copy for the long-form SSH Client case study (src/components/ssh/SshClientStory.tsx).
+// Every figure on the screens is made-up sample data.
 // Counts (clicks, tabs, types) are counted from the designs, not measured with users.
 
 import type { StoryImage } from './collegeErpStory'
@@ -37,9 +36,9 @@ const SHOT = {
 }
 
 export const SSH = {
-  chip: 'Product design · [[company or "a developer tools startup"]] · [[dates]]',
+  chip: 'Internship · 2025–2026',
   title: 'An SSH client that shows a server’s health before you open a terminal',
-  lede: 'I designed a multi-platform SSH client. Next to hosts, keys and files, it shows the health of every server.',
+  lede: 'I designed an SSH client for desktop. Next to hosts, keys and files, it shows the health of every server.',
 
   heroFlow: flow(
     'Adding a host, then opening its stats.',
@@ -53,20 +52,19 @@ export const SSH = {
     ['Role', 'Sole product designer. I designed the whole UI from scratch.'],
     ['Scope', 'Hosts, server health, terminal, keys, files, ports and sessions'],
     ['Timeline', '3 months'],
-    ['Platform', 'Desktop, laptop and mobile'],
+    ['Platform', 'Desktop and laptop'],
     ['Status', 'Design phase complete'],
   ] as [string, string][],
 
   // ---------- Context ----------
   client: 'The product is an SSH client for people who manage many servers.',
-  priorities: '[[The client’s priorities, in one or two sentences]]',
 
   // ---------- Problem ----------
   oldTitle: 'Connecting was easy. Knowing a server’s state was not.',
   oldIntro: 'Most SSH clients handle hosts, keys and files well. To check a server’s health, you still type commands or open a separate monitoring tool.',
 
   usersTitle: 'Who uses it',
-  users: 'People who look after servers. They work on a desktop or laptop. The app also has a mobile version.',
+  users: 'People who look after servers. They work on a desktop or laptop.',
   roles: [
     { name: 'Developers', sees: 'Their own hosts', need: 'Connect fast and run the same commands again.' },
     { name: 'DevOps and sysadmins', sees: 'Every host', need: 'Find the server that needs attention.' },
@@ -75,7 +73,7 @@ export const SSH = {
   statement: 'Show the state of a server before someone types a command.',
   statementSource: 'The idea behind the product',
 
-  problemsTitle: 'Four gaps the design closes',
+  problemsTitle: 'What was missing',
   problems: [
     { title: 'Health took commands', text: 'To see disk, memory or load, you ran df, free or top on each server.' },
     { title: 'Warnings were easy to miss', text: 'A full disk showed up when something failed, not before.' },
@@ -99,12 +97,12 @@ export const SSH = {
     {
       title: 'Colour only for status',
       text: 'Purple is for actions. Green, amber and red are for health. Usage bars turn amber at 70% and red at 90%.',
-      trade: '[[whether teams can change these limits]]',
+      trade: 'Colour alone is not enough for everyone. So every bar also shows its number.',
     },
     {
       title: 'Commands live in packages',
       text: 'Saved commands are grouped into packages, like devops-kit. The packages sit next to the terminal.',
-      trade: '[[why packages instead of one flat list]]',
+      trade: 'A command takes one more click to reach than in a flat list.',
     },
   ],
   // ---------- Final design, piece by piece ----------
@@ -181,16 +179,5 @@ export const SSH = {
         { image: SHOT.groupProtocol, note: 'Protocol: one login for the whole group', point: [985, 295, 410, 380] },
       ),
     },
-  ],
-
-  // ---------- Reflection ----------
-  differently: '[[One thing you would do differently]]',
-
-  // ---------- Sources ----------
-  sourcesTitle: 'Sources',
-  sources: [
-    'My designs for the app, with made-up sample data.',
-    '[[the brief, and any client notes]]',
-    'No user research or usage data.',
   ],
 }

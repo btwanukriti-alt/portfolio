@@ -12,25 +12,7 @@ import ErpSideNav from '../college/ErpSideNav'
 
 // Long-form SSH Client case study, on the same layout as the College ERP one: a title hero with the
 // add-a-host flow, a context block and users, the key decisions, the final design piece by piece on
-// tinted backdrops (tall screens scroll, interactions play with a cursor), and a reflection. Copy is in sshClientStory.ts.
-
-// [[...]] in the copy is a gap for Anu: shown as a marked placeholder until she fills it in.
-function Text({ children }: { children: string }) {
-  const parts = children.split(/(\[\[.*?\]\])/g)
-  return (
-    <>
-      {parts.map((p, i) =>
-        p.startsWith('[[') ? (
-          <mark key={i} className="rounded-[6px] bg-[#FFF4D6] px-1.5 py-0.5 text-[0.92em] text-[#8A5A00] outline-1 outline-offset-0 outline-dashed outline-[#E0B54A] [box-decoration-break:clone]">
-            {p.slice(2, -2)}
-          </mark>
-        ) : (
-          p
-        ),
-      )}
-    </>
-  )
-}
+// tinted backdrops (tall screens scroll, interactions play with a cursor). Copy is in sshClientStory.ts.
 
 const H2 = 'm-0 font-title text-[clamp(28px,3vw,42px)] leading-[1.1] font-bold tracking-[-0.03em] text-ink text-balance'
 const H3 = 'm-0 font-title text-[clamp(19px,1.5vw,22px)] leading-[1.3] font-semibold tracking-[-0.015em] text-ink'
@@ -103,9 +85,7 @@ export default function SshClientStory({ project, brand }: { project: Project; b
 
       {/* ---------- Hero: title on the page, then the intro video from the work card ---------- */}
       <header className="px-[var(--gutter)] pt-[clamp(132px,18vh,180px)] text-center">
-        <Reveal as="p" className={`${KICK} text-muted`}>
-          <Text>{SSH.chip}</Text>
-        </Reveal>
+        <Reveal as="p" className={`${KICK} text-muted`}>{SSH.chip}</Reveal>
         <SplitReveal as="h1" className="m-0 mx-auto mt-5 max-w-[20ch] font-title text-[clamp(34px,4.6vw,64px)] leading-[1.06] font-bold tracking-[-0.035em] text-ink text-balance" text={SSH.title} />
         <Reveal as="p" className="m-0 mx-auto mt-5 max-w-[56ch] text-[clamp(17px,1.4vw,20px)] leading-[1.5] text-muted" delay={150}>
           {SSH.lede}
@@ -144,22 +124,16 @@ export default function SshClientStory({ project, brand }: { project: Project; b
             <h2 className={H2}>First, a little context</h2>
 
             <h3 className={`${H3} mt-10`}>About the product</h3>
-            <p className={`${BODY} mt-3`}>
-              <Text>{`${SSH.client} ${SSH.priorities}`}</Text>
-            </p>
+            <p className={`${BODY} mt-3`}>{SSH.client}</p>
 
             <h3 className={`${H3} mt-8`}>My role</h3>
-            <p className={`${BODY} mt-3`}>
-              <Text>{fact('Role')}</Text>
-            </p>
+            <p className={`${BODY} mt-3`}>{fact('Role')}</p>
 
             <dl className="m-0 mt-8 grid gap-x-8 gap-y-5 border-y border-line py-6 min-[560px]:grid-cols-2 min-[901px]:grid-cols-4">
               {(['Scope', 'Timeline', 'Platform', 'Status'] as const).map((k) => (
                 <div key={k}>
                   <dt className={`${KICK} text-muted`}>{k}</dt>
-                  <dd className="m-0 mt-2 text-[15px] leading-[1.5] font-medium text-ink">
-                    <Text>{fact(k)}</Text>
-                  </dd>
+                  <dd className="m-0 mt-2 text-[15px] leading-[1.5] font-medium text-ink">{fact(k)}</dd>
                 </div>
               ))}
             </dl>
@@ -199,7 +173,7 @@ export default function SshClientStory({ project, brand }: { project: Project; b
               </span>
               <div className="rounded-[20px] border border-line bg-[#F6F7F9] p-[clamp(20px,2.4vw,32px)]">
                 <p className={`${KICK} text-[var(--c-accent)]`}>Core problem statement</p>
-                <p className="m-0 mt-4 font-title text-[clamp(20px,2vw,26px)] leading-[1.35] font-semibold tracking-[-0.015em] text-ink">“{SSH.statement}”</p>
+                <p className="m-0 mt-4 font-title text-[clamp(20px,2vw,26px)] leading-[1.35] font-semibold tracking-[-0.015em] text-ink">{SSH.statement}</p>
                 <p className="m-0 mt-3 text-[13px] leading-[1.4] text-muted">{SSH.statementSource}</p>
               </div>
             </Reveal>
@@ -226,12 +200,10 @@ export default function SshClientStory({ project, brand }: { project: Project; b
                     <span className="font-title text-[15px] leading-[1.9] font-bold text-[var(--c-accent)] tabular-nums">0{i + 1}</span>
                     <div>
                       <h3 className={H3}>{d.title}</h3>
-                      <p className={`${BODY} mt-3`}>
-                        <Text>{d.text}</Text>
-                      </p>
+                      <p className={`${BODY} mt-3`}>{d.text}</p>
                       <p className="m-0 mt-3 text-[15px] leading-[1.55] text-muted">
                         <span className="font-semibold text-ink">Trade-off: </span>
-                        <Text>{d.trade}</Text>
+                        {d.trade}
                       </p>
                     </div>
                   </div>
@@ -267,28 +239,6 @@ export default function SshClientStory({ project, brand }: { project: Project; b
                 </li>
               ))}
             </ol>
-          </Section>
-
-          {/* ---------- Reflection ---------- */}
-          <Section>
-            <h2 className={H2}>What I would do differently</h2>
-            <ul className="m-0 mt-6 grid gap-3 pl-5">
-              <li className={BODY}>
-                <Text>{SSH.differently}</Text>
-              </li>
-            </ul>
-          </Section>
-
-          {/* ---------- Sources ---------- */}
-          <Section className="mt-14 border-t border-line !pt-10">
-            <h2 className={H3}>{SSH.sourcesTitle}</h2>
-            <ul className="m-0 mt-4 grid gap-2 pl-5">
-              {SSH.sources.map((x) => (
-                <li key={x} className="text-[15px] leading-[1.55] text-muted">
-                  <Text>{x}</Text>
-                </li>
-              ))}
-            </ul>
           </Section>
         </div>
       </main>
