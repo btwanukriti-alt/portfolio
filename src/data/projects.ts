@@ -27,7 +27,7 @@ const caseStudyImage = (slug: string) => `/case-studies/${slug}/hero.jpg`
 // frame of its work-card video, as on the homepage (rendered by showcase-video/).
 export const posterOf = (slug: string) => `/showcase/posters/${slug}-land.jpg`
 // Bump when the videos or stills in public/showcase/ are re-rendered (they're cached for a day).
-export const SHOWCASE_VERSION = 5
+export const SHOWCASE_VERSION = 6
 
 // Figma sources: Fitness Tracker -> "Zync — Case Study", BOSCH card (Pulsefit screens) ->
 // "Pulsefit — Case Study", SSH client -> "SSH client — Case Study", College Management ->
@@ -45,7 +45,7 @@ export const PROJECTS: Project[] = [
       "A college group had no way to see all its colleges at once. The redesign puts them on one dashboard, with access set by role.",
     card: posterOf('college-erp'),
     hero: '/case-studies/college-erp/hero-v2.jpg',
-    showcase: '/showcase/college-erp.html?embed&v=5',
+    showcase: '/showcase/college-erp.html?embed&v=6',
     color: '#FFE4D3',
   },
   {
