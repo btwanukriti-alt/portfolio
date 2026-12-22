@@ -11,7 +11,8 @@ import type { StoryImage } from '@/data/collegeErpStory'
 const VW = 1440
 const VH = 900
 type Rect = [x: number, y: number, w: number, h: number]
-export type FlowStep = { image: StoryImage; click?: { at: [number, number]; hl: Rect } }
+// note: a short caption shown while the step is on screen. point: an area outlined before the click.
+export type FlowStep = { image: StoryImage; click?: { at: [number, number]; hl: Rect }; note?: string; point?: Rect }
 
 const pctW = (n: number) => `${(n / VW) * 100}%`
 const pctH = (n: number) => `${(n / VH) * 100}%`
@@ -109,6 +110,7 @@ export function FlowShot({ steps, label }: { steps: FlowStep[]; label: string })
   const [moving, setMoving] = useState(false)
   const [clicking, setClicking] = useState(false)
   const [hl, setHl] = useState<Rect | null>(null)
+  const [pt, setPt] = useState<Rect | null>(null)
 
   useEffect(() => {
     if (!on || still) return
@@ -122,6 +124,12 @@ export function FlowShot({ steps, label }: { steps: FlowStep[]; label: string })
           setIdx(i)
           setScrolled(false)
           await wait(1100)
+          if (s.point) {
+            setPt(s.point)
+            await wait(2000)
+            setPt(null)
+            await wait(250)
+          }
           if (s.click) {
             setMoving(true)
             setCur(s.click.at)
@@ -189,6 +197,23 @@ export function FlowShot({ steps, label }: { steps: FlowStep[]; label: string })
           />
         )
       })}
+
+      {pt && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute rounded-[12px] ring-[3px] ring-[#F5B83D] shadow-[0_0_0_9999px_rgba(0,0,0,0.28)] transition-opacity duration-300"
+          style={{ left: pctW(pt[0]), top: pctH(pt[1]), width: pctW(pt[2]), height: pctH(pt[3]) }}
+        />
+      )}
+
+      {steps[idx].note && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-[3%] left-1/2 z-20 -translate-x-1/2 rounded-full bg-white/95 px-[1.4%] py-[0.7%] text-[clamp(10px,1.15vw,15px)] leading-[1.3] font-semibold whitespace-nowrap text-[#111] shadow-[0_6px_20px_rgba(0,0,0,0.25)]"
+        >
+          {steps[idx].note}
+        </span>
+      )}
 
       {hl && (
         <span
