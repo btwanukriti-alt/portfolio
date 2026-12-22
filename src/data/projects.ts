@@ -31,7 +31,7 @@ export const SHOWCASE_VERSION = 6
 
 // Figma sources: Fitness Tracker -> "Zync — Case Study", BOSCH card (Pulsefit screens) ->
 // "Pulsefit — Case Study", SSH client -> "SSH client — Case Study", College Management ->
-// "The Solution" (problem/solution pairs). Jaadu 2.0 has no presentation yet.
+// "The Solution" (problem/solution pairs). Alzyon has no presentation yet.
 export const PROJECTS: Project[] = [
   {
     slug: 'college-erp',
@@ -64,9 +64,9 @@ export const PROJECTS: Project[] = [
     color: '#DCCFFF',
   },
   {
-    slug: 'jaadu',
-    title: 'Jaadu 2.0',
-    name: 'AI Trading Terminal',
+    slug: 'alzyon',
+    title: 'Alzyon',
+    name: 'Trading Terminal',
     description:
       "Charts, alerts, backtesting and an AI strategy lab for active traders, in one terminal.",
     role: 'Sole Designer',

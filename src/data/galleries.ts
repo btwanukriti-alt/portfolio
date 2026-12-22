@@ -114,7 +114,7 @@ export const GALLERIES: Record<string, GalleryConfig> = {
       { src: '/case-studies/ssh-client/v2-06-sessions.jpg', width: 2400, height: 942, alt: 'The active sessions table grouped by day', caption: 'See who is connected.' },
     ],
   },
-  jaadu: {
+  alzyon: {
     studyKey: 'jaadu',
     note: 'Screens are exported from the Figma file. Every figure in them is sample data.',
     brand: {
