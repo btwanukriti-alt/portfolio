@@ -41,6 +41,20 @@ function useOnScreen(ref: RefObject<HTMLElement | null>) {
 
 const WINDOW = 'relative aspect-[1440/900] w-full overflow-hidden rounded-[clamp(8px,1vw,14px)] bg-[#F4F6FA] shadow-[0_20px_60px_rgba(4,10,30,0.35)]'
 
+// The app's sidebar, held in place over a scrolling screen: the same image, cut to its left edge.
+function PinnedNav({ image, visible = true }: { image: StoryImage; visible?: boolean }) {
+  if (!image.nav) return null
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute top-0 left-0 block h-full overflow-hidden"
+      style={{ width: pctW(image.nav), opacity: visible ? 1 : 0, transition: 'opacity 500ms ease' }}
+    >
+      <img className="block h-auto max-w-none" style={{ width: `${(VW / image.nav) * 100}%` }} src={image.src} alt="" width={image.width} height={image.height} loading="lazy" decoding="async" />
+    </span>
+  )
+}
+
 // A tall screen in a window: it rests at the top, scrolls down slowly, rests, and scrolls back.
 // Hovering pauses it.
 export function ScrollShot({ image }: { image: StoryImage }) {
@@ -95,6 +109,7 @@ export function ScrollShot({ image }: { image: StoryImage }) {
         decoding="async"
         style={still ? { position: 'relative' } : undefined}
       />
+      {!still && <PinnedNav image={image} />}
     </div>
   )
 }
@@ -197,6 +212,9 @@ export function FlowShot({ steps, label }: { steps: FlowStep[]; label: string })
           />
         )
       })}
+      {steps.map((s, i) => (
+        <PinnedNav key={s.image.src} image={s.image} visible={i === idx} />
+      ))}
 
       {pt && (
         <span

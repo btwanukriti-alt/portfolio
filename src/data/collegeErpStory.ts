@@ -4,11 +4,16 @@
 
 const S = '/case-studies/college-erp/story'
 
-export type StoryImage = { src: string; width: number; height: number; alt: string }
+// nav: how much of the left edge (in 1440-wide pixels) stays fixed while the screen scrolls, for the app's sidebar.
+export type StoryImage = { src: string; width: number; height: number; alt: string; nav?: number }
 const img = (file: string, width: number, height: number, alt: string): StoryImage => ({ src: `${S}/${file}`, width, height, alt })
 
 const F = '/case-studies/college-erp/final'
-const fimg = (file: string, width: number, height: number, alt: string): StoryImage => ({ src: `${F}/${file}`, width, height, alt })
+const fimg = (file: string, width: number, height: number, alt: string, nav?: number): StoryImage => ({ src: `${F}/${file}`, width, height, alt, nav })
+
+// The app's sidebar is 280 wide. Behind an open drawer, only the first 215 show.
+const SIDEBAR = 280
+const BEHIND_DRAWER = 215
 
 // How a piece is shown: a tall screen scrolls in a window; an interaction plays with a cursor.
 // Click targets are in the screen's own 1440-wide pixels, with the screen at its top.
@@ -20,13 +25,13 @@ const flow = (label: string, ...steps: { image: StoryImage; click?: Click }[]) =
 const SHOT = {
   f3: fimg('f3-college-drawer.webp', 1440, 1009, 'Aster Engineering College drawer with its programs'),
   f4: fimg('f4-batch-drawer.webp', 1440, 924, 'B Tech drawer: the banner names the 2029 batch'),
-  f5: fimg('f5-fee-breakdown.webp', 1440, 1064, 'Fee Breakdown tab: the banner names the transport fee'),
+  f5: fimg('f5-fee-breakdown.webp', 1440, 1064, 'Fee Breakdown tab: the banner names the transport fee', BEHIND_DRAWER),
   f6: fimg('f6-settlements.webp', 1440, 964, 'Settlements by college with overdue counts and risk tags'),
-  f7b: fimg('f7b-settlements-split.webp', 1440, 1500, 'Settlements list on the left and the selected settlement on the right'),
+  f7b: fimg('f7b-settlements-split.webp', 1440, 1500, 'Settlements list on the left and the selected settlement on the right', SIDEBAR),
   e2: fimg('e2-directory.webp', 1440, 799, 'Staff directory: colleges on the left, departments with staff counts on the right'),
-  e3: fimg('e3-staff-cards.webp', 1440, 1489, 'Staff cards for the Computer Science department'),
+  e3: fimg('e3-staff-cards.webp', 1440, 1489, 'Staff cards for the Computer Science department', SIDEBAR),
   e4: fimg('e4-profile-identity.webp', 1440, 789, 'Employee profile, Identity tab, with the PAN number masked'),
-  e5: fimg('e5-profile-background.webp', 1440, 1107, 'Employee profile, Background tab: work experience, education, PhD and eligibility'),
+  e5: fimg('e5-profile-background.webp', 1440, 1107, 'Employee profile, Background tab: work experience, education, PhD and eligibility', SIDEBAR),
 }
 
 export const ERP = {
@@ -43,12 +48,12 @@ export const ERP = {
   ] as [string, string][],
 
   // ---------- Context ----------
-  client: 'A group of five colleges runs its fees, staff and settlements on one ERP.',
-  priorities: 'The client had two priorities. First, clear numbers across departments. Second, pending fees and status that are easy to see.',
+  product: 'I worked on this ERP during my internship. It helps a group of colleges manage fees, staff and settlements.',
+  goals: 'The redesign had two goals. First, clear numbers across departments. Second, pending fees and status that are easy to see.',
 
   // ---------- The old way ----------
   oldTitle: 'The old screens showed numbers, but not problems',
-  oldIntro: 'The finance page listed every batch with its expected, received and pending amounts. It did not show which batch needed attention.',
+  oldIntro: 'The finance page listed every batch with its expected, received and pending amounts.',
   problemsTitle: 'Four problems with the old screens',
   problems: [
     {
@@ -89,8 +94,7 @@ export const ERP = {
     { name: 'Group finance head', sees: 'All five colleges', need: 'Which college, program or batch is behind?' },
     { name: 'College finance head', sees: 'One college', need: 'What in my college needs a follow-up?' },
   ],
-  statement: 'Show each finance head where fees are behind, and by how much.',
-  statementSource: 'Based on the client\'s two priorities',
+  statement: 'A finance head can see the total fees collected, but cannot tell which college, program or batch is behind.',
 
   // ---------- Key decisions ----------
   // The first one is the main idea of the project, shown with the drawer loop.
@@ -114,24 +118,6 @@ export const ERP = {
     },
   ],
 
-  // ---------- Rejected ideas ----------
-  // Only changes visible between my earlier frames and the final ones. The earlier frames are cropped
-  // so the client's name doesn't show.
-  rejectedTitle: 'What I changed from my first version',
-  rejectedIntro: 'These are from my earlier version.',
-  rejected: [
-    {
-      title: 'A line chart for monthly collection',
-      why: 'A month in progress looked like a drop. The final uses one bar per month. December is lighter because it is not over yet.',
-      image: img('earlier-progress.webp', 655, 355, 'Earlier collection chart: one line across the months'),
-    },
-    {
-      title: 'A banner that named the wrong level',
-      why: 'In the B.Tech drawer, the banner said B.Tech was lowest. The final names the weakest batch inside B.Tech.',
-      image: img('earlier-drawer-head.webp', 1120, 420, 'Earlier B.Tech drawer: the banner names B.Tech itself'),
-    },
-  ],
-
   // ---------- Before / after ----------
   compareTitle: 'Before and after',
   compare: {
@@ -146,7 +132,7 @@ export const ERP = {
       title: 'Finance dashboard',
       problem: 'Totals had no target.',
       text: 'It shows received against expected for all five colleges. Below are monthly collection, pending by college and alerts.',
-      image: fimg('f1-dashboard.webp', 1440, 1996, 'Finance dashboard with totals, monthly collection, pending by college, alerts and the college table'),
+      image: fimg('f1-dashboard.webp', 1440, 1996, 'Finance dashboard with totals, monthly collection, pending by college, alerts and the college table', SIDEBAR),
       motion: scroll,
     },
     {
@@ -172,7 +158,7 @@ export const ERP = {
       title: 'Staff overview',
       problem: 'Attendance was one long list.',
       text: 'It starts with today\'s counts. Colleges with the lowest attendance come first.',
-      image: fimg('s1-staff.webp', 1440, 2415, 'Staff overview with attendance counts, attendance by college and top absentees'),
+      image: fimg('s1-staff.webp', 1440, 2415, 'Staff overview with attendance counts, attendance by college and top absentees', SIDEBAR),
       motion: scroll,
     },
     {
@@ -190,7 +176,7 @@ export const ERP = {
   ],
 
   // ---------- Outcomes ----------
-  outcomesTitle: 'What changed',
+  outcomesTitle: 'Outcomes',
   outcomesIntro: 'These comparisons are counted from the old and new screens.',
   tasks: [
     {
