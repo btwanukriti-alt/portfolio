@@ -160,8 +160,8 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
             <h3 className={`${H3} mt-8`}>My role</h3>
             <p className={`${BODY} mt-3`}>{fact('Role')}</p>
 
-            <dl className="m-0 mt-8 grid gap-x-8 gap-y-5 border-y border-line py-6 min-[560px]:grid-cols-2 min-[901px]:grid-cols-4">
-              {(['Scope', 'Timeline', 'Platform', 'Status'] as const).map((k) => (
+            <dl className="m-0 mt-8 grid gap-x-8 gap-y-5 border-y border-line py-6 min-[560px]:grid-cols-3">
+              {(['Internship', 'Scope', 'Platform'] as const).map((k) => (
                 <div key={k}>
                   <dt className={`${KICK} text-muted`}>{k}</dt>
                   <dd className="m-0 mt-2 text-[15px] leading-[1.5] font-medium text-ink">{fact(k)}</dd>

@@ -35,16 +35,15 @@ const SHOT = {
 }
 
 export const ERP = {
-  chip: 'Internship · 2025–2026',
+  chip: 'Internship project',
   title: 'From a 28-column spreadsheet to the weakest batch in two clicks',
   lede: 'I redesigned the finance, staff and settlement screens of a college ERP. The goal was to show where fees are behind, not only how much.',
 
   facts: [
     ['Role', 'Sole product designer'],
     ['Scope', 'Finance, staff and settlements'],
-    ['Timeline', '3 months'],
     ['Platform', 'Desktop and laptop'],
-    ['Status', 'Design phase complete'],
+    ['Internship', 'Aug 2025 – Apr 2026'],
   ] as [string, string][],
 
   // ---------- Context ----------
