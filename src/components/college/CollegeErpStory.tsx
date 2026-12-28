@@ -27,7 +27,7 @@ const CAP = 'm-0 mt-3 text-[14px] leading-[1.5] text-muted'
 const NAV: [string, string][] = [
   ['overview', 'Overview'],
   ['problem', 'Problem'],
-  ['approach', 'Approach'],
+  ['approach', 'Design decisions'],
   ['final', 'Final design'],
   ['outcomes', 'Outcomes'],
 ]
@@ -67,7 +67,7 @@ function MotionStage({ image, motion }: { image: StoryImage; motion: PieceMotion
       <div className="rounded-[clamp(14px,1.6vw,22px)] bg-[linear-gradient(160deg,var(--c-accent),var(--c-deep))] p-[clamp(10px,2.6vw,36px)]">
         {motion.kind === 'scroll' ? <ScrollShot image={image} /> : <FlowShot steps={motion.steps} label={motion.label} />}
       </div>
-      <figcaption className={CAP}>{motion.kind === 'scroll' ? 'Scrolls through the full screen. Hover to pause. Sample data.' : `${motion.label} Sample data.`}</figcaption>
+      <figcaption className={CAP}>{motion.kind === 'scroll' ? 'The screen scrolls by itself. Hover to pause it. Sample data.' : `${motion.label} Sample data.`}</figcaption>
     </Reveal>
   )
 }
@@ -150,7 +150,7 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
 
           {/* ---------- First, a little context ---------- */}
           <Section id="overview">
-            <h2 className={H2}>First, a little context</h2>
+            <h2 className={H2}>Project overview</h2>
 
             <h3 className={`${H3} mt-10`}>About the product</h3>
             <p className={`${BODY} mt-3`}>
@@ -206,7 +206,7 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
                 ◎
               </span>
               <div className="rounded-[20px] border border-line bg-[#F6F7F9] p-[clamp(20px,2.4vw,32px)]">
-                <p className={`${KICK} text-[var(--c-accent)]`}>Core problem statement</p>
+                <p className={`${KICK} text-[var(--c-accent)]`}>Problem statement</p>
                 <p className="m-0 mt-4 font-title text-[clamp(20px,2vw,26px)] leading-[1.35] font-semibold tracking-[-0.015em] text-ink">{ERP.statement}</p>
               </div>
             </Reveal>
@@ -266,7 +266,7 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
             <Reveal className="mt-5">
               <BeforeAfter before={ERP.compare.before} after={ERP.compare.after} />
             </Reveal>
-            <p className={CAP}>Drag to compare. Sample data.</p>
+            <p className={CAP}>Drag the slider to compare. Sample data.</p>
 
             <ol className="m-0 mt-[clamp(56px,8vh,96px)] grid list-none gap-[clamp(64px,10vh,112px)] p-0">
               {ERP.pieces.map((p, i) => (
@@ -277,12 +277,12 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
                   <ul className="m-0 mt-5 grid gap-4 pl-5 marker:text-[#B8BCC6]">
                     {'problem' in p && p.problem && (
                       <li>
-                        <p className="m-0 text-[15px] leading-[1.4] font-semibold text-ink">Problem identified</p>
+                        <p className="m-0 text-[15px] leading-[1.4] font-semibold text-ink">Problem</p>
                         <p className="m-0 mt-1 text-[16px] leading-[1.6] text-[#3B3B40]">{p.problem}</p>
                       </li>
                     )}
                     <li>
-                      <p className="m-0 text-[15px] leading-[1.4] font-semibold text-ink">What I did</p>
+                      <p className="m-0 text-[15px] leading-[1.4] font-semibold text-ink">Solution</p>
                       <p className="m-0 mt-1 text-[16px] leading-[1.6] text-[#3B3B40]">{p.text}</p>
                     </li>
                   </ul>
@@ -311,7 +311,7 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
 
             <Reveal className="mt-8 overflow-hidden rounded-[22px] bg-[#14161C] text-white">
               <div className="p-[clamp(22px,3vw,40px)]">
-                <p className={`${KICK} text-white/55`}>Same task, old vs new</p>
+                <p className={`${KICK} text-white/55`}>The same tasks in the old and new design</p>
                 <ul className="m-0 mt-6 grid list-none gap-6 p-0">
                   {ERP.tasks.map((t) => (
                     <li key={t.task} className="grid gap-3 min-[801px]:grid-cols-[200px_1fr_1fr] min-[801px]:gap-6">
@@ -330,7 +330,7 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
               </div>
             </Reveal>
 
-            <h3 className={`${H3} mt-10`}>What I&apos;d measure next</h3>
+            <h3 className={`${H3} mt-10`}>What I would measure next</h3>
             <ul className="m-0 mt-4 grid gap-2 pl-5">
               {ERP.measure.map((m) => (
                 <li key={m} className={BODY}>

@@ -24,7 +24,7 @@ const BACKDROP = 'rounded-[clamp(14px,1.6vw,22px)] bg-[linear-gradient(160deg,va
 const NAV: [string, string][] = [
   ['overview', 'Overview'],
   ['problem', 'Problem'],
-  ['approach', 'Approach'],
+  ['approach', 'Design decisions'],
   ['final', 'Final design'],
 ]
 
@@ -121,7 +121,7 @@ export default function SshClientStory({ project, brand }: { project: Project; b
 
           {/* ---------- First, a little context ---------- */}
           <Section id="overview">
-            <h2 className={H2}>First, a little context</h2>
+            <h2 className={H2}>Project overview</h2>
 
             <h3 className={`${H3} mt-10`}>About the product</h3>
             <p className={`${BODY} mt-3`}>{SSH.client}</p>
@@ -172,9 +172,8 @@ export default function SshClientStory({ project, brand }: { project: Project; b
                 ◎
               </span>
               <div className="rounded-[20px] border border-line bg-[#F6F7F9] p-[clamp(20px,2.4vw,32px)]">
-                <p className={`${KICK} text-[var(--c-accent)]`}>Core problem statement</p>
+                <p className={`${KICK} text-[var(--c-accent)]`}>Problem statement</p>
                 <p className="m-0 mt-4 font-title text-[clamp(20px,2vw,26px)] leading-[1.35] font-semibold tracking-[-0.015em] text-ink">{SSH.statement}</p>
-                <p className="m-0 mt-3 text-[13px] leading-[1.4] text-muted">{SSH.statementSource}</p>
               </div>
             </Reveal>
 
@@ -224,12 +223,12 @@ export default function SshClientStory({ project, brand }: { project: Project; b
                   <ul className="m-0 mt-5 grid gap-4 pl-5 marker:text-[#B8BCC6]">
                     {'problem' in p && p.problem && (
                       <li>
-                        <p className="m-0 text-[15px] leading-[1.4] font-semibold text-ink">Problem identified</p>
+                        <p className="m-0 text-[15px] leading-[1.4] font-semibold text-ink">Problem</p>
                         <p className="m-0 mt-1 text-[16px] leading-[1.6] text-[#3B3B40]">{p.problem}</p>
                       </li>
                     )}
                     <li>
-                      <p className="m-0 text-[15px] leading-[1.4] font-semibold text-ink">What I did</p>
+                      <p className="m-0 text-[15px] leading-[1.4] font-semibold text-ink">Solution</p>
                       <p className="m-0 mt-1 text-[16px] leading-[1.6] text-[#3B3B40]">{p.text}</p>
                     </li>
                   </ul>

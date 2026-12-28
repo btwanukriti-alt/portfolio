@@ -60,7 +60,7 @@ const jaadu = (file: string, height: number, alt: string, caption: string): Gall
 export const GALLERIES: Record<string, GalleryConfig> = {
   zync: {
     studyKey: 'zync',
-    note: 'Screens are refined for this portfolio, and the figures in them are sample data.',
+    note: 'These screens use sample data.',
     brand: {
       accent: '#644ACD',
       deep: '#3E2B94',
@@ -116,7 +116,7 @@ export const GALLERIES: Record<string, GalleryConfig> = {
   },
   jaadu: {
     studyKey: 'jaadu',
-    note: 'Screens are exported from the Figma file. Every figure in them is sample data.',
+    note: 'These screens use sample data.',
     brand: {
       accent: '#2653CF',
       deep: '#00022B',
@@ -137,7 +137,7 @@ export const GALLERIES: Record<string, GalleryConfig> = {
   },
   'gym-crm': {
     studyKey: 'pulsefit-crm',
-    note: 'The software and the website are rebuilt for this portfolio with sample content. Every name and figure in them is sample data.',
+    note: 'I rebuilt these screens for my portfolio. All names and numbers are sample data.',
     brand: {
       accent: '#0063F8',
       deep: '#003A92',
