@@ -34,7 +34,7 @@ const btnAt = (x: number, w: number, y = 110, h = 42): Click => ({ at: [x + w / 
 
 export const PULSEFIT = {
   chip: 'Internship · Pulsefit · [[dates]]',
-  title: 'Helping gyms follow up with every lead and member',
+  title: 'A gym CRM to manage leads, members and staff',
   lede: 'Pulsefit is a CRM for gyms. I designed the MVP. It shows gym staff which leads and members need a follow-up today.',
 
   facts: [
