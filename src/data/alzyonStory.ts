@@ -54,7 +54,7 @@ export const ALZ = {
   name: 'Alzyon',
   byline: 'Trading terminal by Alzyon Tech Solutions Pvt. Ltd.',
   chip: 'Product design · Trading terminal by Alzyon Tech Solutions Pvt. Ltd. · [[dates]]',
-  title: 'Helping crypto traders test ideas with AI',
+  title: 'An AI trading terminal to read the market and test strategies',
   lede: 'Alzyon is a trading terminal for experienced crypto traders. I designed an AI tool inside it, called Quant Lab. Traders use it to test, save and compare strategies.',
 
 
