@@ -48,7 +48,7 @@ const JAADU = 'Hc75tMn9m8J1WDN1fHPiVd'
 export const CASE_STUDIES: CaseStudy[] = [
   {
     key: 'zync',
-    title: 'One app for gym classes, workouts and health',
+    title: 'A gym app for classes, workouts and health tracking',
     hook: 'Zync is a mobile app for gym members. I designed it in two months.',
     label: 'Internship',
     company: 'Pulsefit',
@@ -104,7 +104,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     key: 'pulsefit-crm',
-    title: 'Helping gyms follow up with every lead and member',
+    title: 'A gym CRM to manage leads, members and staff',
     hook: 'Pulsefit is a CRM for gyms. I designed it from scratch.',
     label: 'Internship',
     company: 'Pulsefit',
@@ -285,7 +285,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     key: 'jaadu',
-    title: 'Helping crypto traders test ideas with AI',
+    title: 'An AI trading terminal to read the market and test strategies',
     hook: "Alzyon is a trading terminal for crypto traders. I designed it in two months.",
     label: 'Freelance',
     company: 'Alzyon Tech Solutions',

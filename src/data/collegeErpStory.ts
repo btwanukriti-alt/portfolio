@@ -36,7 +36,7 @@ const SHOT = {
 
 export const ERP = {
   chip: 'Internship project',
-  title: 'Making pending fees easy to find in a college ERP',
+  title: 'An ERP to manage fees and staff across a group of colleges',
   lede: 'I redesigned the finance, staff and settlement screens of a college ERP. The new design shows which college, program or batch is behind on fees.',
 
   facts: [

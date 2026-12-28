@@ -37,7 +37,7 @@ const SHOT = {
 
 export const SSH = {
   chip: 'Internship · 2025–2026',
-  title: 'Designing an SSH client that shows server health',
+  title: 'An SSH client to connect, monitor and manage servers',
   lede: 'An SSH client is an app for connecting to servers. I designed one that also shows the health of each server.',
 
   heroFlow: flow(
