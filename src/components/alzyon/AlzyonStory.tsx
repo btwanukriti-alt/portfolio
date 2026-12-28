@@ -43,7 +43,7 @@ const BACKDROP = 'rounded-[clamp(14px,1.6vw,22px)] bg-[linear-gradient(160deg,va
 const NAV: [string, string][] = [
   ['overview', 'Overview'],
   ['problem', 'Problem'],
-  ['approach', 'Approach'],
+  ['approach', 'Design decisions'],
   ['final', 'Final design'],
 ]
 
@@ -136,7 +136,7 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
 
           {/* ---------- First, a little context ---------- */}
           <Section id="overview">
-            <h2 className={H2}>First, a little context</h2>
+            <h2 className={H2}>Project overview</h2>
 
             <h3 className={`${H3} mt-10`}>About the product</h3>
             <p className={`${BODY} mt-3`}>
@@ -193,7 +193,7 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
                 ◎
               </span>
               <div className="rounded-[20px] border border-line bg-[#F6F7F9] p-[clamp(20px,2.4vw,32px)]">
-                <p className={`${KICK} text-[var(--c-accent)]`}>Core problem statement</p>
+                <p className={`${KICK} text-[var(--c-accent)]`}>Design goal</p>
                 <p className="m-0 mt-4 font-title text-[clamp(20px,2vw,26px)] leading-[1.35] font-semibold tracking-[-0.015em] text-ink">“{SSH.statement}”</p>
                 <p className="m-0 mt-3 text-[13px] leading-[1.4] text-muted">{SSH.statementSource}</p>
               </div>
@@ -214,7 +214,7 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
           {/* ---------- Approach: key decisions and the click-through ---------- */}
           <Section id="approach">
             <h2 className={H2}>{SSH.decisionsTitle}</h2>
-            <p className={`${BODY} mt-4 max-w-[640px]`}>Four choices shaped the product. Each one starts from a problem traders had.</p>
+            <p className={`${BODY} mt-4 max-w-[640px]`}>I made four main design decisions. Each one solves a problem for traders.</p>
             <ol className="m-0 mt-12 grid list-none gap-[clamp(56px,8vh,96px)] p-0">
               {SSH.decisions.map((d, i) => (
                 <Reveal as="li" key={d.title}>
@@ -225,7 +225,7 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
                       {(
                         [
                           ['Problem', d.problem],
-                          ['What I did', d.did],
+                          ['Solution', d.did],
                           ['Why', d.why],
                           ['Trade-off', d.trade],
                         ] as const
@@ -267,12 +267,12 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
                   <ul className="m-0 mt-5 grid gap-4 pl-5 marker:text-[#B8BCC6]">
                     {'problem' in p && p.problem && (
                       <li>
-                        <p className="m-0 text-[15px] leading-[1.4] font-semibold text-ink">Problem identified</p>
+                        <p className="m-0 text-[15px] leading-[1.4] font-semibold text-ink">Problem</p>
                         <p className="m-0 mt-1 text-[16px] leading-[1.6] text-[#3B3B40]">{p.problem}</p>
                       </li>
                     )}
                     <li>
-                      <p className="m-0 text-[15px] leading-[1.4] font-semibold text-ink">What I did</p>
+                      <p className="m-0 text-[15px] leading-[1.4] font-semibold text-ink">Solution</p>
                       <p className="m-0 mt-1 text-[16px] leading-[1.6] text-[#3B3B40]">{p.text}</p>
                     </li>
                   </ul>
