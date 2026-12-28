@@ -45,10 +45,10 @@ const CAP = 'm-0 mt-3 text-[14px] leading-[1.5] text-muted'
 const NAV: [string, string][] = [
   ['overview', 'Overview'],
   ['problem', 'Problem'],
-  ['approach', 'Approach'],
+  ['approach', 'Design decisions'],
   ['iterations', 'Iterations'],
   ['final', 'Final design'],
-  ['impact', 'Impact'],
+  ['impact', 'Outcomes'],
 ]
 
 function Img({ image, className = '', eager = false }: { image: StoryImage; className?: string; eager?: boolean }) {
@@ -86,7 +86,7 @@ function MotionStage({ image, motion }: { image: StoryImage; motion: PieceMotion
       <div className="rounded-[clamp(14px,1.6vw,22px)] bg-[linear-gradient(160deg,var(--c-accent),var(--c-deep))] p-[clamp(10px,2.6vw,36px)]">
         {motion.kind === 'scroll' ? <ScrollFrame image={image} pins={motion.pins} /> : <FlowShot steps={motion.steps} label={motion.label} />}
       </div>
-      <figcaption className={CAP}>{motion.kind === 'scroll' ? 'Scroll or drag the knob to see the full screen. Sample data.' : `${motion.label} Sample data.`}</figcaption>
+      <figcaption className={CAP}>{motion.kind === 'scroll' ? 'Scroll to see the full screen. Sample data.' : `${motion.label} Sample data.`}</figcaption>
     </Reveal>
   )
 }
@@ -171,9 +171,9 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
 
           {/* ---------- First, a little context ---------- */}
           <Section id="overview">
-            <h2 className={H2}>First, a little context</h2>
+            <h2 className={H2}>Project overview</h2>
 
-            <h3 className={`${H3} mt-10`}>About the client</h3>
+            <h3 className={`${H3} mt-10`}>About the product</h3>
             <p className={`${BODY} mt-3`}>
               {ERP.client} {ERP.priorities}
             </p>
@@ -194,7 +194,7 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
               ))}
             </dl>
 
-            <h3 className={`${H3} mt-10`}>Outcomes</h3>
+            <h3 className={`${H3} mt-10`}>Design summary</h3>
             <dl className="m-0 mt-5 grid gap-3 min-[701px]:grid-cols-3">
               {ERP.counts.map(([n, what]) => (
                 <Reveal key={n} className="rounded-[16px] border border-line bg-white p-5">
@@ -241,8 +241,8 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
                 ◎
               </span>
               <div className="rounded-[20px] border border-line bg-[#F6F7F9] p-[clamp(20px,2.4vw,32px)]">
-                <p className={`${KICK} text-[var(--c-accent)]`}>Core problem statement</p>
-                <p className="m-0 mt-4 font-title text-[clamp(20px,2vw,26px)] leading-[1.35] font-semibold tracking-[-0.015em] text-ink">“{ERP.statement}”</p>
+                <p className={`${KICK} text-[var(--c-accent)]`}>Design goal</p>
+                <p className="m-0 mt-4 font-title text-[clamp(20px,2vw,26px)] leading-[1.35] font-semibold tracking-[-0.015em] text-ink">{ERP.statement}</p>
                 <p className="m-0 mt-3 text-[13px] leading-[1.4] text-muted">{ERP.statementSource}</p>
               </div>
             </Reveal>
@@ -302,7 +302,7 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
                     <span aria-hidden="true">❌</span>
                   </h3>
                   <Reveal className="mt-4 rounded-[16px] border border-line bg-white p-5 shadow-[0_10px_30px_rgba(20,30,60,0.06)]">
-                    <p className={`${KICK} text-[var(--c-accent)]`}>Why it changed</p>
+                    <p className={`${KICK} text-[var(--c-accent)]`}>What I changed</p>
                     <p className="m-0 mt-3 text-[15px] leading-[1.6] text-ink">
                       <Text>{r.why}</Text>
                     </p>
@@ -332,12 +332,12 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
                   <ul className="m-0 mt-5 grid gap-4 pl-5 marker:text-[#B8BCC6]">
                     {'problem' in p && p.problem && (
                       <li>
-                        <p className="m-0 text-[15px] leading-[1.4] font-semibold text-ink">Problem identified</p>
+                        <p className="m-0 text-[15px] leading-[1.4] font-semibold text-ink">Problem</p>
                         <p className="m-0 mt-1 text-[16px] leading-[1.6] text-[#3B3B40]">{p.problem}</p>
                       </li>
                     )}
                     <li>
-                      <p className="m-0 text-[15px] leading-[1.4] font-semibold text-ink">What I did</p>
+                      <p className="m-0 text-[15px] leading-[1.4] font-semibold text-ink">Solution</p>
                       <p className="m-0 mt-1 text-[16px] leading-[1.6] text-[#3B3B40]">
                         <Text>{p.text}</Text>
                       </p>
@@ -360,7 +360,7 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
 
             <Reveal className="mt-8 overflow-hidden rounded-[22px] bg-[#14161C] text-white">
               <div className="p-[clamp(22px,3vw,40px)]">
-                <p className={`${KICK} text-white/55`}>Same task, old vs new</p>
+                <p className={`${KICK} text-white/55`}>The same tasks in the first and final design</p>
                 <ul className="m-0 mt-6 grid list-none gap-6 p-0">
                   {ERP.tasks.map((t) => (
                     <li key={t.task} className="grid gap-3 min-[801px]:grid-cols-[200px_1fr_1fr] min-[801px]:gap-6">
@@ -392,7 +392,7 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
                 <Text>{ERP.differently}</Text>
               </li>
             </ul>
-            <h3 className={`${H3} mt-10`}>What I&apos;d measure next</h3>
+            <h3 className={`${H3} mt-10`}>What I would measure next</h3>
             <ul className="m-0 mt-4 grid gap-2 pl-5">
               {ERP.measure.map((m) => (
                 <li key={m} className={BODY}>
