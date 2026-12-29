@@ -63,7 +63,6 @@ export const ALZ = {
     ['Scope', 'Trading terminal, market regime, Quant Lab, strategy library, Overnight Discoveries, alerts and journal'],
     ['Timeline', '[[2 months?]]'],
     ['Platform', 'Desktop and mobile, with tablet layouts'],
-    ['Status', 'Design phase complete'],
   ] as [string, string][],
 
   // ---------- Context ----------
