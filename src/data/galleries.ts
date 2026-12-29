@@ -70,10 +70,10 @@ export const GALLERIES: Record<string, GalleryConfig> = {
       mark: { src: '/brand/zync-mark.png', ratio: 170 / 188 },
     },
     images: [
-      { src: '/case-studies/zync/v2-01-home.jpg', width: 2400, height: 1776, alt: 'The Burned and Consumed calorie cards beside the Home screen on a phone', caption: 'Your day on one screen.' },
-      { src: '/case-studies/zync/v2-02-log.jpg', width: 2400, height: 2526, alt: 'The log tiles, the nutrient bars and the water chart, above the food, sleep and water screens', caption: 'Log food, water and sleep.' },
-      { src: '/case-studies/zync/v2-03-gym.jpg', width: 2400, height: 1230, alt: 'The QR check-in card and a class in its three states: open, full and booked', caption: 'Check in and book a class.' },
-      { src: '/case-studies/zync/v2-04-workout.jpg', width: 2400, height: 1880, alt: 'A plan card, the plan on a phone, and its exercise list with Start workout', caption: 'Follow a workout plan.' },
+      { src: '/case-studies/zync/v2-01-home.jpg', width: 2400, height: 1776, alt: 'The Burned and Consumed calorie cards beside the Home screen on a phone', caption: 'Home: the full day on one screen.' },
+      { src: '/case-studies/zync/v2-02-log.jpg', width: 2400, height: 2526, alt: 'The log tiles, the nutrient bars and the water chart, above the food, sleep and water screens', caption: 'Tracking: one pattern for food, water and sleep.' },
+      { src: '/case-studies/zync/v2-03-gym.jpg', width: 2400, height: 1230, alt: 'The QR check-in card and a class in its three states: open, full and booked', caption: 'Gym: QR check-in and class booking states.' },
+      { src: '/case-studies/zync/v2-04-workout.jpg', width: 2400, height: 1880, alt: 'A plan card, the plan on a phone, and its exercise list with Start workout', caption: 'Training: from plan to first set.' },
     ],
   },
   'college-erp': {

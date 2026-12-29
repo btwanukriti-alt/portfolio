@@ -38,11 +38,11 @@ export const PROJECTS: Project[] = [
     title: 'College Group ERP',
     name: 'College Group ERP',
     description:
-      "An ERP that shows the finance, staff and settlement data of a college group in one place.",
+      'Finance, staff and settlements for a group of colleges, redesigned around what needs attention.',
     role: 'Sole Designer',
     timeline: '3 months',
     problem:
-      "Finance heads could not see which college was behind on fees. I designed one dashboard for all the colleges.",
+      'Finance heads could see totals but not where the shortfall was. I redesigned the ERP so they can trace it from the group down to a single batch.',
     card: posterOf('college-erp'),
     hero: '/case-studies/college-erp/hero-v2.jpg',
     showcase: '/showcase/college-erp.html?embed&v=6',
@@ -53,11 +53,11 @@ export const PROJECTS: Project[] = [
     title: 'Gym Management CRM',
     name: 'Gym Management CRM',
     description:
-      "A CRM that helps gyms manage leads, members and follow-ups.",
+      'A CRM that carries every gym member from first enquiry to renewal.',
     role: 'Sole Designer',
     timeline: '3 months',
     problem:
-      "Gym staff wrote leads on paper, and some leads got lost. I designed a CRM that helps staff follow up with every lead.",
+      'Gyms tracked leads on paper and missed follow-ups. I designed a CRM where every lead and member carries a clear next action.',
     card: posterOf('gym-crm'),
     hero: caseStudyImage('gym-crm'),
     showcase: '/showcase/gym-crm.html?embed&v=3',
@@ -68,11 +68,11 @@ export const PROJECTS: Project[] = [
     title: 'Alzyon',
     name: 'AI Trading Terminal',
     description:
-      "A trading terminal where crypto traders can test their ideas with AI.",
+      'An AI trading terminal that takes crypto traders from market read to tested strategy.',
     role: 'Sole Designer',
     timeline: '2 months',
     problem:
-      "Traders had a lot of data, but testing an idea took time. I designed Quant Lab, where traders can test ideas with AI.",
+      'Testing a trading idea meant writing code. I designed the UX of an AI workspace where traders describe an idea, check it and test it.',
     card: posterOf('jaadu'),
     hero: caseStudyImage('jaadu'),
     showcase: '/showcase/jaadu.html?embed&v=5',
@@ -83,11 +83,11 @@ export const PROJECTS: Project[] = [
     title: 'SSH Client',
     name: 'SSH Client',
     description:
-      "An app to connect to servers, manage files and check stats.",
+      'An SSH client that brings terminal, files and monitoring to every host.',
     role: 'Sole Designer',
     timeline: '3 months',
     problem:
-      "Users needed different tools to run commands, move files and check servers. I designed one SSH client for all three.",
+      'Engineers switched tools to run commands, move files and monitor servers. I designed one client that gives all three equal weight.',
     card: posterOf('ssh-client'),
     hero: caseStudyImage('ssh-client'),
     showcase: '/showcase/ssh-client.html?embed&v=10',
@@ -98,11 +98,11 @@ export const PROJECTS: Project[] = [
     title: 'Zync',
     name: 'Gym Member App',
     description:
-      "A mobile app for gym members to book classes, follow workouts and track health.",
+      'A member app that connects check-ins, classes, training and health.',
     role: 'Sole Designer',
     timeline: '2 months',
     problem:
-      "Gym members used different tools for classes, workouts and health tracking. I designed one app for all three.",
+      'Members managed classes, workouts and health in separate apps. I designed one product that connects them.',
     card: posterOf('zync'),
     hero: caseStudyImage('zync'),
     showcase: '/showcase/zync.html?v=5',

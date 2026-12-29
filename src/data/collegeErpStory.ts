@@ -36,46 +36,46 @@ const SHOT = {
 
 export const ERP = {
   chip: 'Internship project',
-  title: 'An ERP to manage fees and staff across a group of colleges',
-  lede: 'I redesigned the finance, staff and settlement screens of a college ERP. The new design shows which college, program or batch is behind on fees.',
+  title: 'Redesigning a college group ERP around what needs attention',
+  lede: 'The ERP reported every number but never showed which ones mattered. I redesigned finance, staff and settlements so a finance head can trace a group-level shortfall down to the batch behind it.',
 
   facts: [
-    ['Role', 'I was the sole product designer.'],
+    ['Role', 'Sole product designer, responsible for UX, UI and interaction design.'],
     ['Scope', 'Finance, staff and settlements'],
     ['Platform', 'Desktop and laptop'],
     ['Internship', 'Aug 2025 – Apr 2026'],
   ] as [string, string][],
 
   // ---------- Context ----------
-  product: 'This ERP is software for a group of colleges. It manages fees, staff and settlements. I worked on it during my internship.',
-  goals: 'The redesign had two goals. The first goal was to show clear numbers for every department. The second goal was to make pending fees easy to see.',
+  product: 'The product is an ERP that runs finance, staff and settlements for a group of colleges. I worked on it during my internship.',
+  goals: 'The redesign had two priorities: transparency across every department, and pending fees that surface early enough to act on.',
 
   // ---------- The old way ----------
-  oldTitle: 'It was hard to see which college was behind on fees',
-  oldIntro: 'The old finance page listed every batch. Each row showed the expected, received and pending fees.',
-  problemsTitle: 'Four usability problems in the old design',
+  oldTitle: 'The data was complete, but the answer was buried',
+  oldIntro: 'The finance page listed expected, received and pending amounts for every batch. It worked as a record. As a decision tool, it left the analysis to the reader.',
+  problemsTitle: 'Where the old design broke down',
   problems: [
     {
-      title: 'Totals had no target',
-      text: 'The page showed five totals. It did not show a target or a percentage. Users could not tell if a number was good or bad.',
+      title: 'Totals had no benchmark',
+      text: 'Five headline totals appeared without a target or a percentage, so a finance head could not judge whether collection was on track.',
       label: 'Totals with no target',
       image: img('issue-totals.webp', 1390, 240, 'Five grey total tiles from the old finance page'),
     },
     {
-      title: 'Batches were hard to compare',
-      text: 'Each row showed only amounts in rupees. Users had to calculate which batch was behind.',
+      title: 'Comparison was manual',
+      text: 'Rows showed absolute amounts only. Finding the batch that had fallen behind meant doing the maths outside the product.',
       label: 'Rows with only amounts',
       image: img('issue-rows.webp', 1080, 256, 'Old batch rows listing expected, received, fines and pending in rupees'),
     },
     {
-      title: 'Fee details were hard to read',
-      text: 'Fee details were in an Excel file with 28 columns. The file was too wide to read easily on a laptop.',
+      title: 'Fee detail lived outside the product',
+      text: 'The fee breakdown was a 28-column Excel export, too wide to scan on a laptop and disconnected from the dashboard.',
       label: 'An Excel file with 28 columns',
       image: img('issue-export.webp', 1218, 315, 'Part of the old Head Wise Totals export'),
     },
     {
-      title: 'Urgent items did not stand out',
-      text: 'Staff attendance was one long list. Every settlement said "Settlement on Time", even the late ones.',
+      title: 'Exceptions looked like everything else',
+      text: 'Attendance was one long list, and every settlement read "Settlement on Time", including the overdue ones.',
       label: 'Every row looks the same',
       image: img('issue-settlements.webp', 1334, 272, 'Old settlement rows that all read processed and Settlement on Time'),
     },
@@ -83,37 +83,37 @@ export const ERP = {
   before: {
     finance: img('before-finance.webp', 1440, 1000, 'The old finance stats page: five grey totals above nine batch rows'),
   },
-  beforeNote: 'This is the old screen, rebuilt with sample data.',
+  beforeNote: 'The original finance page, rebuilt with sample data.',
 
   // ---------- Who it's for ----------
   usersTitle: 'Users and their needs',
-  users: 'Each user sees data based on their role. They work on a desktop or laptop.',
+  users: 'Access is role-based, so one interface has to serve a trustee reviewing the whole group and a finance head running a single college.',
   roles: [
     { name: 'Owners and trustees', sees: 'All five colleges', need: 'Is the group on track this year?' },
     { name: 'Group finance head', sees: 'All five colleges', need: 'Which college, program or batch is behind?' },
     { name: 'College finance head', sees: 'One college', need: 'What needs a follow-up in my college?' },
   ],
-  statement: 'Finance heads can see the total fees collected. They cannot see which college, program or batch is behind.',
+  statement: 'Finance heads could see how much had been collected, but not where the shortfall sat or who should act on it.',
 
   // ---------- Key decisions ----------
   // The first one is the main idea of the project, shown with the drawer loop.
   decisionsTitle: 'Key design decisions',
   decisions: [
     {
-      title: 'Open details in a drawer, not a new page',
-      text: 'Users click a college to open its details in a side drawer. The dashboard stays behind it. Users can go back to an earlier level in one click. Every level has the same layout.',
-      trade: 'Open drawers take up space on a small laptop. So earlier levels shrink to narrow strips.',
+      title: 'Keep the drill-down in context',
+      text: 'Opening a college slides a drawer over the dashboard instead of loading a new page. Every level uses the same layout, and earlier levels stay one click away. Users keep their place and learn the pattern once.',
+      trade: 'Stacked drawers compete for width on smaller laptops, so earlier levels collapse into narrow strips.',
       clip: true,
     },
     {
-      title: 'Show the amount and the percentage together',
-      text: 'The chart shows the pending amount for each college. The percentage is next to each bar. The amount shows where the most money is pending. The percentage shows which college is furthest behind.',
-      trade: 'The chart is sorted by amount only. It is not sorted by percentage.',
+      title: 'Pair every amount with a rate',
+      text: 'Pending fees are ranked by amount, with the percentage beside each bar. The amount shows where the most money is at stake. The rate shows which college is furthest behind. Either number alone could point to the wrong priority.',
+      trade: 'Ranking by amount favours larger colleges, so a small college with a poor rate relies on its percentage to stand out.',
     },
     {
-      title: 'Design two drill-down flows',
-      text: 'A drill-down takes users from a total to its details. The first flow goes from program to batch. The second flow adds a department step before batch. Batches show which year is behind. Departments show who can follow up.',
-      trade: 'The second flow needs one more click.',
+      title: 'Support two routes to the same answer',
+      text: 'One route goes from program straight to batch. The other adds department in between. Batches reveal which year is behind, while departments reveal who can follow up.',
+      trade: 'The department route costs one more click in exchange for clear ownership.',
     },
   ],
 
@@ -129,15 +129,15 @@ export const ERP = {
   pieces: [
     {
       title: 'Finance dashboard',
-      problem: 'Totals had no target.',
-      text: 'The dashboard compares received fees with expected fees for all five colleges. It also shows monthly collection, pending fees by college and alerts.',
+      problem: 'Totals had no benchmark.',
+      text: 'Collection is measured against target for the group and for each college. Monthly trend, pending fees and alerts sit on the same page, so the first screen answers whether the year is on track.',
       image: fimg('f1-dashboard.webp', 1440, 1996, 'Finance dashboard with totals, monthly collection, pending by college, alerts and the college table', SIDEBAR),
       motion: scroll,
     },
     {
       title: 'College details',
-      problem: 'Batches were hard to compare.',
-      text: 'Each drawer has a banner at the top. The banner names the item that is furthest behind. The Fee Breakdown tab shows fee details in 5 columns instead of 28.',
+      problem: 'Comparison was manual.',
+      text: 'Each drawer opens with a banner naming the item furthest behind, so the insight comes before the table. The Fee Breakdown tab replaces the 28-column export with five columns.',
       image: SHOT.f3,
       motion: flow(
         'A click on B Tech opens its batches. The Fee Breakdown tab shows each type of fee.',
@@ -148,27 +148,27 @@ export const ERP = {
     },
     {
       title: 'Settlements',
-      problem: 'Late settlements looked on time.',
-      text: 'Each college shows its overdue count and a risk tag. The most urgent college comes first. Inside a college, users see the list and the details side by side.',
+      problem: 'Overdue settlements read as on time.',
+      text: 'Colleges are ordered by urgency, with an overdue count and a risk tag. Inside a college, a split view keeps the list visible while a settlement is reviewed.',
       image: SHOT.f6,
       motion: flow('A click on Aster Law College opens its settlements.', { image: SHOT.f6, click: { at: [477, 500], hl: [341, 462, 1038, 76] } }, { image: SHOT.f7b }),
     },
     {
       title: 'Staff overview',
-      problem: 'Attendance was one long list.',
-      text: 'The page starts with the attendance for today. Colleges with the lowest attendance come first.',
+      problem: 'Attendance gave no sense of priority.',
+      text: 'The page leads with attendance for the day and ranks colleges from lowest to highest, so gaps in cover appear first.',
       image: fimg('s1-staff.webp', 1440, 2415, 'Staff overview with attendance counts, attendance by college and top absentees', SIDEBAR),
       motion: scroll,
     },
     {
       title: 'Staff directory',
-      text: 'Users choose a college and then a department. Each staff card shows the role, contact details and IDs.',
+      text: 'The directory follows the structure of the organisation: college, department, then person. Cards carry role, contact details and IDs, enough to act without opening a profile.',
       image: SHOT.e2,
       motion: flow('A click on Computer Science opens its staff cards.', { image: SHOT.e2, click: { at: [783, 346], hl: [666, 311, 336, 72] } }, { image: SHOT.e3 }),
     },
     {
       title: 'Employee profile',
-      text: 'The profile has five tabs: identity, background, research, workshops and achievements. ID numbers are masked for privacy.',
+      text: 'Five tabs separate identity, background, research, workshops and achievements. Government ID numbers are masked by default.',
       image: SHOT.e4,
       motion: flow('A click on the Background tab shows work history and education.', { image: SHOT.e4, click: { at: [590, 270], hl: [480, 252, 200, 40] } }, { image: SHOT.e5 }),
     },
@@ -176,34 +176,34 @@ export const ERP = {
 
   // ---------- Outcomes ----------
   outcomesTitle: 'Outcomes',
-  outcomesIntro: 'I counted the steps for the same tasks in the old and new designs.',
+  outcomesIntro: 'I compared the same tasks step by step in the original and the redesign.',
   tasks: [
     {
-      task: 'Find the batch that is furthest behind',
-      before: 'Calculate it from 9 batch rows.',
-      after: '2 clicks. The drawer names the batch.',
+      task: 'Identify the batch furthest behind',
+      before: 'Calculate it from nine batch rows.',
+      after: 'Two clicks. The drawer names it.',
     },
     {
-      task: 'Find the fee type that is furthest behind',
-      before: 'Download the Excel file and compare 8 fee types.',
-      after: '1 click on the Fee Breakdown tab.',
+      task: 'Identify the weakest fee type',
+      before: 'Export to Excel and compare eight fee types.',
+      after: 'One click to the Fee Breakdown tab.',
     },
     {
-      task: 'Find overdue settlements',
-      before: 'Check the dates on every row.',
-      after: 'The list shows the overdue count for each college.',
+      task: 'Spot overdue settlements',
+      before: 'Check the date on every row.',
+      after: 'Overdue counts appear beside each college.',
     },
   ],
   counts: [
-    ['28 → 5', 'columns for fee details'],
-    ['1 layout', 'for colleges, programs and batches'],
-    ['5 colleges', 'on one screen'],
+    ['28 → 5', 'columns in the fee breakdown'],
+    ['1 layout', 'reused at every drill-down level'],
+    ['5 colleges', 'compared on one screen'],
   ] as [string, string][],
 
   // ---------- Reflection ----------
   measure: [
-    'Time taken to find the batch that is furthest behind',
-    'How often users open the program and batch levels',
-    'Whether users open the item named in the banner first',
+    'Time to identify the batch furthest behind',
+    'How deep users drill, and where they stop',
+    'Whether the banner drives the next click',
   ],
 }

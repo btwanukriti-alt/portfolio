@@ -38,8 +38,8 @@ const SHOT = {
 
 export const SSH = {
   chip: 'Internship · 2025–2026',
-  title: 'Designing an SSH client for everything you do on a server',
-  lede: 'An SSH client is an app for connecting to servers. In this one, users can open the terminal, files or stats of any server from one place.',
+  title: 'Designing an SSH client that unites terminal, files and server monitoring',
+  lede: 'Engineers often run commands in one tool, move files in a second and monitor servers in a third. I designed a desktop SSH client that brings all three to every host.',
 
   heroFlow: flow(
     'Adding a host and connecting to its terminal.',
@@ -50,59 +50,59 @@ export const SSH = {
   ),
 
   facts: [
-    ['Role', 'I was the sole product designer. I designed the full UI from scratch.'],
-    ['Scope', 'Hosts, terminal, files, server stats, keys, ports and sessions'],
+    ['Role', 'Sole product designer. I designed the interface end to end.'],
+    ['Scope', 'Hosts, terminal, files, monitoring, keys, ports and sessions'],
     ['Timeline', '3 months'],
     ['Platform', 'Desktop and laptop'],
     ['Status', 'Design phase complete'],
   ] as [string, string][],
 
   // ---------- Context ----------
-  client: 'This SSH client is for people who manage many servers. In the app, each saved server is called a host.',
+  client: 'The product is a desktop SSH client for engineers and teams who manage many servers. Established SSH clients gave me the conventions engineers already rely on. My work was to shape how hosts, terminal, files and monitoring fit together.',
 
   // ---------- Problem ----------
-  oldTitle: 'Server work needed too many tools',
-  oldIntro: 'Users connect to a server to run commands, move files and check its stats. Each task can need a different tool.',
+  oldTitle: 'Managing a server meant leaving the terminal',
+  oldIntro: 'SSH clients handle the connection well. File transfer and monitoring often happen elsewhere, and every switch costs the engineer their context.',
 
   usersTitle: 'Users and their needs',
-  users: 'These users manage servers. They work on a desktop or laptop.',
+  users: 'Three groups work on the same hosts, each with a different reason to open one.',
   roles: [
-    { name: 'Developers', sees: 'Their own hosts', need: 'Connect quickly and reuse commands.' },
-    { name: 'DevOps and sysadmins', sees: 'Every host', need: 'Find the server that needs attention.' },
-    { name: 'Team leads', sees: 'Sessions and keys', need: 'See who is connected and which key they use.' },
+    { name: 'Developers', sees: 'Their own hosts', need: 'Connect fast and reuse commands.' },
+    { name: 'DevOps and sysadmins', sees: 'Every host', need: 'Spot and fix the server that needs attention.' },
+    { name: 'Team leads', sees: 'Sessions and keys', need: 'Know who is connected, and with which key.' },
   ],
-  statement: 'Users need one place to run commands, manage files and check stats on every server.',
+  statement: 'Engineers need one place to run commands, move files and monitor a server without losing context.',
 
-  problemsTitle: 'Four problems to solve',
+  problemsTitle: 'What made this hard',
   problems: [
-    { title: 'Servers looked the same in a list', text: 'Users had to remember names and addresses to find the right server.' },
-    { title: 'Checking stats needed commands', text: 'Users had to run commands on each server to see its disk, memory or load.' },
-    { title: 'Team commands were not organised', text: 'Commands were saved one by one. Teams had no shared place to keep them.' },
-    { title: 'Access was hard to check', text: 'It was hard to see who was connected, from where and with which key.' },
+    { title: 'Hosts were hard to tell apart', text: 'In a flat list, engineers rely on memory to match a name or an IP address to the right environment.' },
+    { title: 'Monitoring sat behind commands', text: 'Checking disk, memory or load meant running a command on each server and reading raw output.' },
+    { title: 'Team knowledge was scattered', text: 'Commands were saved one by one, with no structure for a team to share and maintain.' },
+    { title: 'Access was difficult to audit', text: 'There was no quick way to see who was connected, from where and with which key.' },
   ],
 
   // ---------- Key decisions ----------
   decisionsTitle: 'Key design decisions',
   decisions: [
     {
-      title: 'Give every host the same three actions',
-      text: 'Every host has three equal buttons: stats, terminal and files. Users choose what to open. The Connect button opens the terminal.',
-      trade: 'The small buttons have icons only. So the host page shows the same actions with labels.',
+      title: 'Give terminal, files and stats equal weight',
+      text: 'Engineers open a host for different reasons, so every host carries the same three actions at the same size. Connect goes straight to the terminal, because that remains the primary task.',
+      trade: 'Icon-only buttons are compact but less explicit, so the host page repeats them with labels.',
     },
     {
-      title: 'Split the stats into five tabs',
-      text: 'Overview shows the main details of the server. Performance shows if it is busy. Storage shows if it is full. Network shows traffic and latency. Activity shows what is running.',
-      trade: 'A warning and its details can be in different tabs. So the disk warning in Overview points to Storage.',
+      title: 'Organise monitoring by question',
+      text: 'Five tabs mirror how an engineer investigates: Overview for current state, Performance for load, Storage for capacity, Network for traffic and latency, Activity for what is running.',
+      trade: 'Splitting the data can separate a warning from its cause, so Overview names the exact disk to check in Storage.',
     },
     {
-      title: 'Use colour to show status',
-      text: 'Purple is for actions. Green, amber and red show status. Usage bars turn amber at 70% and red at 90%.',
-      trade: 'Some users cannot tell these colours apart. So every bar also shows its number.',
+      title: 'Reserve colour for meaning',
+      text: 'Purple is limited to actions. Green, amber and red are limited to status, and usage bars change at 70% and 90%.',
+      trade: 'Colour alone is not accessible, so every bar also carries its value.',
     },
     {
-      title: 'Group commands into packages',
-      text: 'Saved commands are grouped into packages, such as devops-kit. The packages are next to the terminal.',
-      trade: 'Finding a command takes one more click than in a simple list.',
+      title: 'Package commands for teams',
+      text: 'Saved commands live in packages such as devops-kit, docked beside the terminal. A package gives a team one set to maintain, instead of a long personal list.',
+      trade: 'Packages add a click over a flat list, but they hold up better as the library grows.',
     },
   ],
   // ---------- Final design, piece by piece ----------
@@ -110,8 +110,8 @@ export const SSH = {
   pieces: [
     {
       title: 'Hosts',
-      problem: 'Every server looked the same in a list.',
-      text: 'Each host shows its address, group, tags and status. Users can open the stats, terminal or files from the same row.',
+      problem: 'Hosts were hard to tell apart.',
+      text: 'Group, tags and live status make each host recognisable at a glance. Stats, terminal and files open from the same row.',
       image: SHOT.hosts,
       motion: flow(
         'The three actions on every host.',
@@ -125,20 +125,20 @@ export const SSH = {
     },
     {
       title: 'Terminal and saved commands',
-      problem: 'Team commands were not organised.',
-      text: 'Saved commands are next to the terminal. Users can also click Ask AI for help.',
+      problem: 'Team knowledge was scattered.',
+      text: 'Command packages, history and an AI assistant sit beside the session, so engineers can find and run a command without leaving the terminal.',
       image: SHOT.terminal,
     },
     {
       title: 'File explorer',
-      problem: 'Moving files needed another tool.',
-      text: 'Every host has its own file explorer. Users can browse, search and create folders on the server.',
+      problem: 'Browsing files meant switching tools.',
+      text: 'Every host has its own file explorer with a folder tree, search and grid or list views. It uses a pattern engineers know from their desktop.',
       image: SHOT.files,
     },
     {
       title: 'Server stats',
-      problem: 'Checking stats needed commands.',
-      text: 'The stats page has five tabs. Users can check a server without typing a command.',
+      problem: 'Monitoring sat behind commands.',
+      text: 'Load, memory, storage, network and processes are readable without a command. Each tab leads with a summary before the detail.',
       image: SHOT.overview,
       motion: flow(
         'The five tabs of the stats page.',
@@ -151,29 +151,29 @@ export const SSH = {
     },
     {
       title: 'Key manager',
-      text: 'All keys and certificates are in one place. This includes Windows Hello and FIDO2 keys. Each card shows the key type, last use and hosts.',
+      text: 'Keys, certificates, Windows Hello and FIDO2 credentials share one card pattern. Type, last use and linked hosts are visible upfront, which makes unused keys easy to spot.',
       image: SHOT.keys,
     },
     {
       title: 'Port forwarding',
-      text: 'Port forwarding sends traffic through a secure SSH connection. Each card shows the type and the ports. A green dot means it is connected.',
+      text: 'Local, remote and dynamic tunnels share one card format. Source, destination and connection state are visible without opening it.',
       image: SHOT.ports,
     },
     {
       title: 'File transfer (SFTP)',
-      text: 'Local files are on the left. Users connect to a host or S3 storage on the right.',
+      text: 'A dual-pane layout keeps local files on the left and the remote connection on the right. Recent hosts and S3 storage are one click away.',
       image: SHOT.sftp,
     },
     {
       title: 'Active sessions',
-      problem: 'Access was hard to check.',
-      text: 'Sessions are grouped by day. Each row shows the user, host, device, location, time and key.',
+      problem: 'Access was difficult to audit.',
+      text: 'Sessions are grouped by day. Each row records the user, host, device, location, duration and key, so an unfamiliar session is easy to question.',
       image: SHOT.sessions,
     },
     {
       title: 'Connection settings',
-      problem: 'A host needs many settings.',
-      text: 'Four tabs split the form into short parts. Users sign in with a password or an SSH key. The Advanced tab has settings such as a startup command and a proxy.',
+      problem: 'Host setup is dense and technical.',
+      text: 'Progressive disclosure keeps the common path short. Connection and authentication come first, while agent forwarding, proxies and startup commands stay under Advanced.',
       image: SHOT.hostAdvanced,
       motion: flow(
         'The tabs in the New Host form.',
@@ -184,7 +184,7 @@ export const SSH = {
     },
     {
       title: 'Groups with cloud sync',
-      text: 'A group can import its hosts from AWS, DigitalOcean or Azure. Users can also set one SSH or Telnet login for the whole group.',
+      text: 'Groups import hosts from AWS, DigitalOcean or Azure and can pass one SSH or Telnet login to every host inside them. Setup happens once instead of per server.',
       image: SHOT.groupCloud,
       motion: flow(
         'The tabs in the New Group form.',
