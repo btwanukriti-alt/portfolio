@@ -54,7 +54,6 @@ export const SSH = {
     ['Scope', 'Hosts, terminal, files, monitoring, keys, ports and sessions'],
     ['Timeline', '3 months'],
     ['Platform', 'Desktop and laptop'],
-    ['Status', 'Design phase complete'],
   ] as [string, string][],
 
   // ---------- Context ----------
