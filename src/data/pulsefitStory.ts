@@ -42,7 +42,6 @@ export const PULSEFIT = {
     ['Scope', 'Eight product modules and the marketing website'],
     ['Timeline', '3 months'],
     ['Platform', 'Desktop and laptop'],
-    ['Status', 'MVP design complete'],
   ] as [string, string][],
 
   // ---------- Context ----------
