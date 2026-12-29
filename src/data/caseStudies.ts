@@ -169,7 +169,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     key: 'ssh-client',
     title: null,
     nda: true,
-    hook: "An SSH client that shows a server's health before you connect.",
+    hook: "An SSH client with the terminal, files and stats of every server in one place.",
     label: 'Internship',
     company: null,
     dates: null,
@@ -179,9 +179,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     outcome: 'Design delivered.',
     paragraphs: [
       'A multi-platform SSH client for managing servers, with hosts, keys, files, saved commands and sessions in one app. I designed the entire UI from scratch.',
-      'A host opens on its stats, not on a terminal: CPU by hour and per core, memory, storage, network, running processes, and security checks marked INFO or WARN. Keys, files, saved commands, port mapping and sessions share one dark interface of short step-by-step dialogs. An AI helper sits beside the terminal.',
+      'Connect opens the terminal. Every host also has buttons for its files and its stats: CPU by hour and per core, memory, storage, network, running processes, and security checks marked INFO or WARN. Keys, files, saved commands, port mapping and sessions share one dark interface of short step-by-step dialogs. An AI helper sits beside the terminal.',
     ],
-    standout: 'A host opens on its health, not a terminal.',
+    standout: 'Terminal, files and stats are one click away on every host.',
     delivered: [
       'Login and sign-up',
       'Hosts and vaults',
@@ -200,7 +200,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'How often the AI helper is used',
     ],
     visuals: [
-      { n: 1, what: 'Spread: host stats on a laptop, per-core card, title block', source: 'Figma 250:33200', caption: 'A host opens on its stats, not a terminal', status: 'ready' },
+      { n: 1, what: 'Spread: host stats on a laptop, per-core card, title block', source: 'Figma 250:33200', caption: 'Stats for one host', status: 'ready' },
       { n: 2, what: 'Spotlight: storage table with the 95% callout', source: 'Figma 250:33402', caption: 'Disks at 95% turn red, so the risky one is found first', status: 'ready' },
       { n: 3, what: 'Bento: services, logs, processes', source: 'Figma 250:34099', caption: 'Running services and recent logs, read in one place', status: 'ready' },
       { n: 4, what: 'Spread: command packages and terminal', source: 'Figma 250:43102', caption: 'Saved commands and an AI helper stay beside the terminal', status: 'ready' },
@@ -212,7 +212,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { n: 10, what: 'Brand: app icon and palette', source: 'Drawn from the product tokens', caption: 'The app icon and palette', status: 'ready' },
     ],
     homeCard:
-      'A multi-platform SSH client, designed from scratch under NDA. A host opens on its health before the terminal.',
+      'A multi-platform SSH client, designed from scratch under NDA. Every host has its terminal, files and stats one click away.',
     confirm: [
       'Company name, or write "under NDA"',
       'Dates (mock data reads Sep-Oct 2025; About lists Gamalabs 2025: is this that internship?)',

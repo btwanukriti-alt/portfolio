@@ -15,12 +15,13 @@ const flow = (label: string, ...steps: Step[]) => ({ kind: 'flow' as const, labe
 
 const SHOT = {
   hosts: img('p01-hosts.webp', 936, 'Hosts list with group, tags and status for each server'),
-  overview: img('p02-overview.webp', 1454, 'API Gateway overview: host info, health now, metadata and checks'),
+  overview: img('p02-overview.webp', 1454, 'API Gateway overview: host info, current usage, metadata and checks'),
   performance: img('p03-performance.webp', 1400, 'Performance tab: CPU usage over the day, usage per core and RAM'),
   storage: img('p04-storage.webp', 1106, 'Storage tab: totals and each mount point with a usage bar'),
   network: img('p05-network.webp', 1143, 'Network tab: download and upload rates, latency and open ports'),
   activity: img('p06-activity.webp', 1401, 'Activity tab: processes, services and system logs'),
   terminal: img('p07-terminal.webp', 936, 'Terminal with the command packages panel on the right'),
+  files: img('p22-files.webp', 936, 'File explorer of API Gateway: folder list on the left, files on the right'),
   keys: img('p08-keys.webp', 936, 'Key manager with keys, certificates, Windows Hello and FIDO2 keys'),
   ports: img('p09-ports.webp', 936, 'Port forwarding cards with local, remote and dynamic tunnels'),
   sftp: img('p10-sftp.webp', 936, 'SFTP: local files on the left, quick connect and recent hosts on the right'),
@@ -37,20 +38,20 @@ const SHOT = {
 
 export const SSH = {
   chip: 'Internship · 2025–2026',
-  title: 'An SSH client to connect, monitor and manage servers',
-  lede: 'An SSH client is an app for connecting to servers. I designed one that also shows the health of each server.',
+  title: 'Designing an SSH client for everything you do on a server',
+  lede: 'An SSH client is an app for connecting to servers. In this one, users can open the terminal, files or stats of any server from one place.',
 
   heroFlow: flow(
-    'Adding a host and opening its health overview.',
+    'Adding a host and connecting to its terminal.',
     { image: SHOT.newHost, note: 'Add a host from the side panel', click: { at: [1188, 324], hl: [979, 300, 420, 47] } },
     { image: SHOT.hostFilled, note: 'Fill in the address, label, tags and group', click: { at: [1348, 887], hl: [1287, 866, 123, 40] } },
-    { image: SHOT.hostCreated, note: 'The host is ready', click: { at: [269, 379], hl: [255, 365, 30, 30] } },
-    { image: SHOT.overview, note: 'The health overview opens first' },
+    { image: SHOT.hostCreated, note: 'Click Connect', click: { at: [510, 380], hl: [466, 363, 88, 33] } },
+    { image: SHOT.terminal, note: 'The terminal opens' },
   ),
 
   facts: [
     ['Role', 'I was the sole product designer. I designed the full UI from scratch.'],
-    ['Scope', 'Hosts, server health, terminal, keys, files, ports and sessions'],
+    ['Scope', 'Hosts, terminal, files, server stats, keys, ports and sessions'],
     ['Timeline', '3 months'],
     ['Platform', 'Desktop and laptop'],
     ['Status', 'Design phase complete'],
@@ -60,8 +61,8 @@ export const SSH = {
   client: 'This SSH client is for people who manage many servers. In the app, each saved server is called a host.',
 
   // ---------- Problem ----------
-  oldTitle: 'It was hard to check if a server was healthy',
-  oldIntro: 'Most SSH clients make it easy to connect to a server. To check its health, users still type commands or open another tool.',
+  oldTitle: 'Server work needed too many tools',
+  oldIntro: 'Users connect to a server to run commands, move files and check its stats. Each task can need a different tool.',
 
   usersTitle: 'Users and their needs',
   users: 'These users manage servers. They work on a desktop or laptop.',
@@ -70,12 +71,12 @@ export const SSH = {
     { name: 'DevOps and sysadmins', sees: 'Every host', need: 'Find the server that needs attention.' },
     { name: 'Team leads', sees: 'Sessions and keys', need: 'See who is connected and which key they use.' },
   ],
-  statement: 'Users cannot see the health of a server until they type a command.',
+  statement: 'Users need one place to run commands, manage files and check stats on every server.',
 
   problemsTitle: 'Four problems to solve',
   problems: [
-    { title: 'Checking health needed commands', text: 'Users had to run commands on each server to see its disk, memory or load.' },
-    { title: 'Warnings were easy to miss', text: 'Users found out about a full disk only when something failed.' },
+    { title: 'Servers looked the same in a list', text: 'Users had to remember names and addresses to find the right server.' },
+    { title: 'Checking stats needed commands', text: 'Users had to run commands on each server to see its disk, memory or load.' },
     { title: 'Team commands were not organised', text: 'Commands were saved one by one. Teams had no shared place to keep them.' },
     { title: 'Access was hard to check', text: 'It was hard to see who was connected, from where and with which key.' },
   ],
@@ -84,18 +85,18 @@ export const SSH = {
   decisionsTitle: 'Key design decisions',
   decisions: [
     {
-      title: 'Show server health first',
-      text: 'Users click the stats button to open the overview of a host. The terminal is one click away on the same page.',
-      trade: 'Some users only need the terminal. They can open it directly from the hosts list.',
+      title: 'Give every host the same three actions',
+      text: 'Every host has three equal buttons: stats, terminal and files. Users choose what to open. The Connect button opens the terminal.',
+      trade: 'The small buttons have icons only. So the host page shows the same actions with labels.',
     },
     {
-      title: 'Use one tab for each question',
-      text: 'Overview shows if the server is healthy. Performance shows if it is busy. Storage shows if it is full. Network shows traffic and latency. Activity shows what is running.',
+      title: 'Split the stats into five tabs',
+      text: 'Overview shows the main details of the server. Performance shows if it is busy. Storage shows if it is full. Network shows traffic and latency. Activity shows what is running.',
       trade: 'A warning and its details can be in different tabs. So the disk warning in Overview points to Storage.',
     },
     {
       title: 'Use colour to show status',
-      text: 'Purple is for actions. Green, amber and red show health. Usage bars turn amber at 70% and red at 90%.',
+      text: 'Purple is for actions. Green, amber and red show status. Usage bars turn amber at 70% and red at 90%.',
       trade: 'Some users cannot tell these colours apart. So every bar also shows its number.',
     },
     {
@@ -110,22 +111,16 @@ export const SSH = {
     {
       title: 'Hosts',
       problem: 'Every server looked the same in a list.',
-      text: 'Each host shows its address, group, tags and status. Users can open stats, the terminal or files from the same row.',
+      text: 'Each host shows its address, group, tags and status. Users can open the stats, terminal or files from the same row.',
       image: SHOT.hosts,
-    },
-    {
-      title: 'Server health',
-      problem: 'Checking health needed commands.',
-      text: 'One click opens the health of a host. The data is organised into five tabs.',
-      image: SHOT.overview,
       motion: flow(
-        'The user flow from the hosts list to the five health tabs.',
-        { image: SHOT.hosts, note: 'Hosts: open the stats for API Gateway', click: { at: [1148, 321], hl: [214, 287, 1111, 66] } },
-        { image: SHOT.overview, note: 'Overview: is the server healthy?', point: [264, 597, 983, 143], click: { at: [537, 291], hl: [443, 268, 187, 56] } },
-        { image: SHOT.performance, note: 'Performance: CPU, load and memory', point: [299, 540, 916, 73], click: { at: [756, 291], hl: [664, 268, 187, 56] } },
-        { image: SHOT.storage, note: 'Storage: the root disk is 96% full', point: [298, 613, 909, 60], click: { at: [959, 291], hl: [835, 268, 187, 56] } },
-        { image: SHOT.network, note: 'Network: total traffic and latency', point: [941, 428, 315, 89], click: { at: [1170, 268], hl: [1098, 245, 253, 56] } },
-        { image: SHOT.activity, note: 'Activity: processes, services and logs', point: [277, 475, 459, 394] },
+        'The three actions on every host.',
+        { image: SHOT.hosts, note: 'Click the terminal button', click: { at: [1189, 321], hl: [1173, 306, 32, 30] } },
+        { image: SHOT.terminal, note: 'Terminal: run commands' },
+        { image: SHOT.hosts, note: 'Click the files button', click: { at: [1230, 321], hl: [1214, 306, 32, 30] } },
+        { image: SHOT.files, note: 'Files: browse the folders on the server' },
+        { image: SHOT.hosts, note: 'Click the stats button', click: { at: [1149, 321], hl: [1133, 306, 32, 30] } },
+        { image: SHOT.overview, note: 'Stats: see the server details and usage', point: [264, 597, 983, 143] },
       ),
     },
     {
@@ -133,6 +128,26 @@ export const SSH = {
       problem: 'Team commands were not organised.',
       text: 'Saved commands are next to the terminal. Users can also click Ask AI for help.',
       image: SHOT.terminal,
+    },
+    {
+      title: 'File explorer',
+      problem: 'Moving files needed another tool.',
+      text: 'Every host has its own file explorer. Users can browse, search and create folders on the server.',
+      image: SHOT.files,
+    },
+    {
+      title: 'Server stats',
+      problem: 'Checking stats needed commands.',
+      text: 'The stats page has five tabs. Users can check a server without typing a command.',
+      image: SHOT.overview,
+      motion: flow(
+        'The five tabs of the stats page.',
+        { image: SHOT.overview, note: 'Overview: host details and current usage', point: [264, 597, 983, 143], click: { at: [537, 291], hl: [443, 268, 187, 56] } },
+        { image: SHOT.performance, note: 'Performance: CPU, load and memory', point: [299, 540, 916, 73], click: { at: [756, 291], hl: [664, 268, 187, 56] } },
+        { image: SHOT.storage, note: 'Storage: the root disk is 96% full', point: [298, 613, 909, 60], click: { at: [959, 291], hl: [835, 268, 187, 56] } },
+        { image: SHOT.network, note: 'Network: total traffic and latency', point: [941, 428, 315, 89], click: { at: [1170, 268], hl: [1098, 245, 253, 56] } },
+        { image: SHOT.activity, note: 'Activity: processes, services and logs', point: [277, 475, 459, 394] },
+      ),
     },
     {
       title: 'Key manager',

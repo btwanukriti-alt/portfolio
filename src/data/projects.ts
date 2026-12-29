@@ -83,11 +83,11 @@ export const PROJECTS: Project[] = [
     title: 'SSH Client',
     name: 'SSH Client',
     description:
-      "An app for connecting to servers and checking their health.",
+      "An app to connect to servers, manage files and check stats.",
     role: 'Sole Designer',
     timeline: '3 months',
     problem:
-      "Users had to type commands to check a server. I designed an SSH client that shows server health first.",
+      "Users needed different tools to run commands, move files and check servers. I designed one SSH client for all three.",
     card: posterOf('ssh-client'),
     hero: caseStudyImage('ssh-client'),
     showcase: '/showcase/ssh-client.html?embed&v=10',
