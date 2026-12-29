@@ -214,7 +214,7 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
           {/* ---------- Approach: key decisions and the click-through ---------- */}
           <Section id="approach">
             <h2 className={H2}>{SSH.decisionsTitle}</h2>
-            <p className={`${BODY} mt-4 max-w-[640px]`}>I made four main design decisions. Each one solves a problem for traders.</p>
+            <p className={`${BODY} mt-4 max-w-[640px]`}>Four decisions shaped the product. Each one helps traders judge how far to trust a result.</p>
             <ol className="m-0 mt-12 grid list-none gap-[clamp(56px,8vh,96px)] p-0">
               {SSH.decisions.map((d, i) => (
                 <Reveal as="li" key={d.title}>
