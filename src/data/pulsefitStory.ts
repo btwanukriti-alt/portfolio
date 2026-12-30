@@ -14,7 +14,7 @@ type Rect = [number, number, number, number]
 type Click = { at: [number, number]; hl: Rect }
 const scroll = { kind: 'scroll' as const, pins: { nav: 258, navBottom: 0 } }
 const scrollForm = { kind: 'scroll' as const, pins: { nav: 258, navBottom: 0, footer: 76 } }
-const flow = (label: string, ...steps: { image: StoryImage; click?: Click }[]) => ({ kind: 'flow' as const, label, steps })
+const flow = (label: string, ...steps: { image: StoryImage; click?: Click; note?: string; point?: Rect }[]) => ({ kind: 'flow' as const, label, steps })
 
 const SHOT = {
   leads: fimg('v4-leads-table.webp', 1440, 900, 'Leads table with status tabs, a bulk action bar and actions on each row'),
@@ -136,9 +136,14 @@ export const PULSEFIT = {
     },
     {
       title: 'Leads table and create lead',
+      problem: 'Leads were written on paper.',
       text: 'Status tabs separate open, converted and lost leads, and owner and status are editable in place. Creating a lead takes one page with three sections.',
       image: SHOT.leads,
-      motion: flow('A click on New Lead opens the form.', { image: SHOT.leads, click: btnAt(1288, 120, 108, 42) }, { image: SHOT.newLead }),
+      motion: flow(
+        'Working through the leads table, then adding a new lead.',
+        { image: SHOT.leads, note: 'Select a lead to change status, reassign or message', point: [291, 256, 1117, 48], click: btnAt(1288, 120, 108, 42) },
+        { image: SHOT.newLead, note: 'The panel shows which sections are complete', point: [290, 101, 262, 368] },
+      ),
     },
     {
       title: 'Members dashboard',
@@ -149,21 +154,28 @@ export const PULSEFIT = {
     },
     {
       title: 'Add member',
+      problem: 'The price appeared only on the second step.',
       text: 'Details, plan and payment share one page. A live bill recalculates with every change to plan, discount or joining fee, so staff can answer price questions on the spot.',
       image: fimg('v4-add-member.webp', 1440, 1932, 'Add member on one page with plan cards and a live bill summary'),
       motion: scrollForm,
     },
     {
       title: 'Tasks',
+      problem: 'Follow-ups depended on memory.',
       text: 'Follow-ups, renewals, payments and repairs become one task type with an owner and a due date. Overdue work rises to the top, whichever module it came from.',
       image: fimg('v4-tasks.webp', 1440, 1292, 'Tasks grouped by overdue, due today, upcoming and done, each with an owner, due date and action'),
       motion: scroll,
     },
     {
       title: 'Equipment and repairs',
+      problem: 'Logging a repair relied on typing.',
       text: 'Inventory and repairs share a screen because one explains the other. Working and broken units are visible at a glance, with overdue repairs first.',
       image: SHOT.equipment,
-      motion: flow('A click on Log Repair opens the form.', { image: SHOT.equipment, click: btnAt(1107, 127) }, { image: SHOT.repair }),
+      motion: flow(
+        'Spotting an overdue repair, then logging a new one.',
+        { image: SHOT.equipment, note: 'Overdue repairs come first', point: [290, 336, 1118, 55], click: btnAt(1107, 127) },
+        { image: SHOT.repair, note: 'Pick the machine from inventory', point: [570, 143, 838, 300] },
+      ),
     },
   ],
 

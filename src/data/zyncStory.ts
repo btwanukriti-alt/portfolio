@@ -1,4 +1,5 @@
 import type { Check, Role } from '@/components/story/StoryParts'
+import type { PhoneStep } from '@/components/zync/PhonePlay'
 import type { StoryImage } from './collegeErpStory'
 
 // Copy for the long-form Zync case study (src/components/zync/ZyncStory.tsx).
@@ -9,6 +10,9 @@ const U = '/case-studies/zync/ui'
 const part = (file: string, height: number, alt: string): StoryImage => ({ src: `${S}/${file}`, width: 1114, height, alt })
 const phone = (file: string, alt: string): StoryImage => ({ src: `${U}/${file}`, width: 1542, height: 2904, alt })
 const framed = (file: string, alt: string): StoryImage => ({ src: `${S}/${file}`, width: 982, height: 2117, alt })
+
+// Screens for the walkthroughs, rendered by scripts/mockups/zync/v2/states.mjs, which also prints the tap positions.
+const step = (file: string, note: string, alt: string, tap?: [number, number]): PhoneStep => ({ src: `/case-studies/zync/play/${file}.webp`, note, alt, tap })
 
 export const ZYNC = {
   chip: 'Product design · Pulsefit · Feb–Mar 2025',
@@ -21,7 +25,7 @@ export const ZYNC = {
     ['Platform', 'iOS and Android'],
   ] as [string, string][],
   product: 'Zync is the member side of Pulsefit, a gym management platform. Gym teams run leads, plans and classes in Pulsefit. Members check in, book and train in Zync.',
-  role: 'Sole product designer, responsible for brand, visual system and product UX. I proposed extending the app from gym access to daily health tracking.',
+  role: 'Sole product designer, responsible for brand, visual system and product UX. I shaped how gym access and daily health tracking work together in one app.',
 
   problemTitle: 'Gym access alone does not build a habit',
   problemIntro: 'Check-in, booking and workout plans all depend on a visit. On the days between, the app has nothing to offer, so members keep their food, water and sleep somewhere else.',
@@ -59,12 +63,32 @@ export const ZYNC = {
   finalTitle: 'Final design',
   pieces: [
     {
-      title: 'Check-in',
-      text: 'The QR code is one tap from the Gym tab and from Home, because the member is already standing at the desk. Visits this month and upcoming classes sit around it.',
+      title: 'Check in and book a class',
+      text: 'Check-in is one tap from Home, because the member is already standing at the desk. Classes sit in the next tab, and a booking is confirmed on the same card.',
+      play: [
+        step('home', 'Tap Check in on Home', 'Home with the next class and a Check in button', [78.3, 83.3]),
+        step('gym', 'The QR card is ready, with Events one tab away', 'Gym tab: visits this month, Check in now and upcoming classes', [70.8, 16.3]),
+        step('classes', 'Book the class that has places left', 'Events: three classes, one open, one full and one booked', [81.1, 49.5]),
+        step('classes-booked', 'The card confirms the booking in place', 'Kick Box now reads Booked, with 9 spots left'),
+      ],
     },
     {
-      title: 'Workout plans',
+      title: 'Log a glass of water',
+      text: 'Small habits are only logged when it is quick. The Log tab opens over the current screen, shows progress on every tracker, and a glass of water takes three taps.',
+      play: [
+        step('home', 'Tap Log in the tab bar', 'Home with the tab bar', [48.8, 93.3]),
+        step('log', 'Every tracker shows its progress. Tap Water', 'Log sheet with food, water, sleep, workout, steps and weight', [71.8, 48.5]),
+        step('water', 'Tap plus to add one glass', 'Hydration at 1,600 of 3,000 ml', [84.4, 50.1]),
+        step('water-added', 'The ring and the amount left update', 'Hydration at 1,850 of 3,000 ml'),
+      ],
+    },
+    {
+      title: 'Start a workout plan',
       text: 'Duration, session length and level come first, because they decide whether a plan fits. The exercise list follows, and Start workout stays fixed below it.',
+      play: [
+        step('plans', 'Compare plans by length, session and focus', 'Workout tab with suggested plans', [90, 74]),
+        step('plan', 'Read the exercises and start', 'Stretching plan with four exercises and a Start workout button'),
+      ],
     },
     {
       title: 'Visual system',
@@ -102,9 +126,6 @@ export const ZYNC = {
     open: part('cut-class-open.webp', 382, 'Kick Box with 10 spots left and a Book button'),
     full: part('cut-class-full.webp', 382, 'BodyPump, full with 4 waiting, and a waitlist button'),
     booked: part('cut-class-booked.webp', 382, 'TRX Training, marked as booked'),
-    gym: phone('phone-gym.webp', 'Gym tab: visits this month, Check in now and upcoming classes'),
-    workout: phone('phone-workout.webp', 'Stretching plan: duration, session, level and the exercise list'),
-    list: part('cut-workout-list.webp', 1156, 'The exercise list with Start workout fixed below it'),
     logo: { src: `${U}/logo.webp`, width: 4824, height: 2748, alt: 'The Zync mark and wordmark on their construction grid' } as StoryImage,
   },
   palette: [

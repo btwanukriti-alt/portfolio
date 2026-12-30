@@ -258,15 +258,8 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
                     </li>
                   </ul>
                   <div className="mt-7">
-                    <Stage image={p.image} play={'play' in p ? p.play : undefined} label={p.text} />
+                    <Stage image={p.image} play={p.play} label={p.text} />
                   </div>
-                  {'extra' in p && p.extra && (
-                    <div className="mt-6 grid gap-6 min-[701px]:grid-cols-2">
-                      {p.extra.map((x) => (
-                        <Stage key={x.src} image={x} />
-                      ))}
-                    </div>
-                  )}
                 </li>
               ))}
             </ol>

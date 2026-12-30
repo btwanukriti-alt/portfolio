@@ -8,6 +8,7 @@ import SiteHeader from '../SiteHeader'
 import Contact from '../Contact'
 import ShowcaseVideo from '../ShowcaseVideo'
 import { Reveal, SplitReveal } from '../Reveal'
+import PhonePlay from './PhonePlay'
 import ErpSideNav from '../college/ErpSideNav'
 import { BODY, CAP, H2, H3, KICK, Roles, Validate } from '../story/StoryParts'
 
@@ -68,13 +69,8 @@ const DECISION_MEDIA = [
   </div>,
 ]
 
-const PIECE_MEDIA = [
-  <Img key="gym" image={S.gym} className="mx-auto w-full max-w-[360px]" />,
-  <div key="workout" className="grid items-center gap-[clamp(16px,3vw,36px)] min-[641px]:grid-cols-[1.05fr_1fr]">
-    <Img image={S.workout} className="mx-auto w-full max-w-[340px]" />
-    <Img image={S.list} className={CARD} />
-  </div>,
-  <div key="system" className="grid gap-[clamp(20px,3vw,36px)]">
+const SYSTEM = (
+  <div className="grid gap-[clamp(20px,3vw,36px)]">
     <div className="rounded-[clamp(14px,1.8vw,24px)] bg-[#2B1C70] p-[clamp(14px,3vw,36px)]">
       <div className="rounded-[12px] bg-white p-[clamp(8px,2vw,24px)]">
         <Img image={S.logo} className="w-full" />
@@ -89,8 +85,8 @@ const PIECE_MEDIA = [
         </li>
       ))}
     </ul>
-  </div>,
-]
+  </div>
+)
 
 export default function ZyncStory({ project, brand }: { project: Project; brand: Brand }) {
   const vars = { '--c-accent': brand.accent, '--c-deep': brand.deep, '--c-soft': brand.soft, '--c-tint': brand.tint, '--c-pop': brand.pop } as CSSProperties
@@ -189,7 +185,7 @@ export default function ZyncStory({ project, brand }: { project: Project; brand:
                     {i + 1}. {p.title}
                   </h3>
                   <p className={`${BODY} mt-3`}>{p.text}</p>
-                  <Plate caption={i < 2 ? 'Sample data.' : undefined}>{PIECE_MEDIA[i]}</Plate>
+                  {p.play ? <Plate caption="Select a step to jump to it. Sample data."><PhonePlay steps={p.play} /></Plate> : <Plate>{SYSTEM}</Plate>}
                 </li>
               ))}
             </ol>
