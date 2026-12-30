@@ -11,7 +11,7 @@ import { Reveal, SplitReveal } from '../Reveal'
 import { FlowShot, type FlowStep } from '../college/ScreenMotion'
 import ScrollFrame, { type Pins } from './ScrollFrame'
 import ErpSideNav from '../college/ErpSideNav'
-import { Decisions, MoreScreens, Roles, Validate } from '../story/StoryParts'
+import { Decisions, MoreScreens, Roles } from '../story/StoryParts'
 
 // Long-form Pulsefit (gym CRM) case study, built on the College ERP layout: a hero with the intro
 // video, a "little context" block with outcome cards, the problem through role cards and numbered
@@ -49,8 +49,6 @@ const NAV: [string, string][] = [
   ['approach', 'Design decisions'],
   ['iterations', 'Iterations'],
   ['final', 'Final design'],
-  ['impact', 'Outcomes'],
-  ['next', 'What to validate'],
 ]
 
 function Img({ image, className = '', eager = false }: { image: StoryImage; className?: string; eager?: boolean }) {
@@ -178,13 +176,8 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
               {ERP.client} {ERP.priorities}
             </p>
 
-            <h3 className={`${H3} mt-8`}>My role</h3>
-            <p className={`${BODY} mt-3`}>
-              <Text>{fact('Role')}</Text>
-            </p>
-
             <dl className="m-0 mt-8 grid gap-x-8 gap-y-5 border-y border-line py-6 min-[560px]:grid-cols-3">
-              {(['Scope', 'Timeline', 'Platform'] as const).map((k) => (
+              {(['Scope', 'Platform'] as const).map((k) => (
                 <div key={k}>
                   <dt className={`${KICK} text-muted`}>{k}</dt>
                   <dd className="m-0 mt-2 text-[15px] leading-[1.5] font-medium text-ink">
@@ -218,15 +211,7 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
             </p>
             <Roles roles={ERP.roles} />
 
-            <Reveal className="mt-14 grid items-start gap-5 min-[701px]:grid-cols-[auto_1fr]">
-              <span aria-hidden="true" className="hidden size-16 place-items-center rounded-full bg-[var(--c-accent)] text-[26px] text-white min-[701px]:grid">
-                ◎
-              </span>
-              <div className="rounded-[20px] border border-line bg-[#F6F7F9] p-[clamp(20px,2.4vw,32px)]">
-                <p className={`${KICK} text-[var(--c-accent)]`}>Design goal</p>
-                <p className="m-0 mt-4 font-title text-[clamp(20px,2vw,26px)] leading-[1.35] font-semibold tracking-[-0.015em] text-ink">{ERP.statement}</p>
-              </div>
-            </Reveal>
+            <p className={`${BODY} mt-14`}>{ERP.statement}</p>
 
             <h3 className={`${H3} mt-14`}>{ERP.problemsTitle}</h3>
             <ol className="m-0 mt-8 grid list-none gap-5 p-0 min-[701px]:grid-cols-3">
@@ -245,7 +230,8 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
           {/* ---------- Approach: principles and the drill-down loop ---------- */}
           <Section id="approach">
             <h2 className={H2}>{ERP.decisionsTitle}</h2>
-            <Decisions items={ERP.decisions} />
+            <p className={`${BODY} mt-4`}>{ERP.decisionsIntro}</p>
+            <Decisions items={ERP.decisions} plainTrade />
           </Section>
 
           {/* ---------- Iterations ---------- */}
@@ -259,10 +245,8 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
                 <li key={r.title}>
                   <h3 className={`${H3} flex items-start gap-3`}>
                     <span>
-                      <span className="sr-only">Rejected: </span>
                       {r.title}
                     </span>
-                    <span aria-hidden="true">❌</span>
                   </h3>
                   <Reveal className="mt-4 rounded-[16px] border border-line bg-white p-5 shadow-[0_10px_30px_rgba(20,30,60,0.06)]">
                     <p className={`${KICK} text-[var(--c-accent)]`}>What I changed</p>
@@ -283,9 +267,7 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
           {/* ---------- Final design ---------- */}
           <Section id="final">
             <h2 className={H2}>{ERP.finalTitle}</h2>
-
-
-
+            <p className={`${BODY} mt-6`}>{ERP.finalIntro}</p>
             <ol className="m-0 mt-10 grid list-none gap-[clamp(64px,10vh,112px)] p-0">
               {ERP.pieces.map((p, i) => (
                 <li key={p.title}>
@@ -315,40 +297,6 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
               ))}
             </ol>
             <MoreScreens title={ERP.moreTitle} items={ERP.more} />
-          </Section>
-
-          {/* ---------- Impact: dark panel, counts from the designs only ---------- */}
-          <Section id="impact">
-            <h2 className={H2}>{ERP.outcomesTitle}</h2>
-            <p className={`${BODY} mt-6`}>{ERP.outcomesIntro}</p>
-
-            <Reveal className="mt-8 overflow-hidden rounded-[22px] bg-[#14161C] text-white">
-              <div className="p-[clamp(22px,3vw,40px)]">
-                <p className={`${KICK} text-white/55`}>The same tasks in the first and final design</p>
-                <ul className="m-0 mt-6 grid list-none gap-6 p-0">
-                  {ERP.tasks.map((t) => (
-                    <li key={t.task} className="grid gap-3 min-[801px]:grid-cols-[200px_1fr_1fr] min-[801px]:gap-6">
-                      <p className="m-0 text-[16px] leading-[1.4] font-semibold">{t.task}</p>
-                      <p className="m-0 text-[14px] leading-[1.55] text-white/60">
-                        <span className="mb-1 block text-[11px] font-semibold tracking-[0.1em] text-white/40 uppercase">Old</span>
-                        <Text>{t.before}</Text>
-                      </p>
-                      <p className="m-0 text-[14px] leading-[1.55] text-white/90">
-                        <span className="mb-1 block text-[11px] font-semibold tracking-[0.1em] text-[var(--c-pop)] uppercase">New</span>
-                        <Text>{t.after}</Text>
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          </Section>
-
-          {/* ---------- Reflection ---------- */}
-          <Section id="next">
-            <h2 className={H2}>{ERP.validateTitle}</h2>
-            <p className={`${BODY} mt-6`}>{ERP.validateIntro}</p>
-            <Validate rows={ERP.validate} />
           </Section>
         </div>
       </main>

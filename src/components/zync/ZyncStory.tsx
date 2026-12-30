@@ -10,7 +10,7 @@ import ShowcaseVideo from '../ShowcaseVideo'
 import { Reveal, SplitReveal } from '../Reveal'
 import PhonePlay from './PhonePlay'
 import ErpSideNav from '../college/ErpSideNav'
-import { BODY, CAP, H2, H3, KICK, Roles, Validate } from '../story/StoryParts'
+import { BODY, CAP, H2, H3, KICK, Roles } from '../story/StoryParts'
 
 // Long-form Zync case study, on the same layout as the other four: overview, problem, key decisions with the
 // part of the app each one shaped, the final design and what to validate. Phones sit on the soft project
@@ -21,7 +21,6 @@ const NAV: [string, string][] = [
   ['problem', 'Problem'],
   ['approach', 'Design decisions'],
   ['final', 'Final design'],
-  ['next', 'What to validate'],
 ]
 
 function Img({ image, className = '' }: { image: StoryImage; className?: string }) {
@@ -96,7 +95,6 @@ export default function ZyncStory({ project, brand }: { project: Project; brand:
       <SiteHeader />
 
       <header className="px-[var(--gutter)] pt-[clamp(132px,18vh,180px)] text-center">
-        <Reveal as="p" className={`${KICK} text-muted`}>{ZYNC.chip}</Reveal>
         <SplitReveal as="h1" className="m-0 mx-auto mt-5 max-w-[20ch] font-title text-[clamp(34px,4.6vw,64px)] leading-[1.06] font-bold tracking-[-0.035em] text-ink text-balance" text={ZYNC.title} />
         <Reveal as="p" className="m-0 mx-auto mt-5 max-w-[56ch] text-[clamp(17px,1.4vw,20px)] leading-[1.5] text-muted" delay={150}>
           {ZYNC.lede}
@@ -134,8 +132,6 @@ export default function ZyncStory({ project, brand }: { project: Project; brand:
             <h2 className={H2}>Project overview</h2>
             <h3 className={`${H3} mt-10`}>About the product</h3>
             <p className={`${BODY} mt-3`}>{ZYNC.product}</p>
-            <h3 className={`${H3} mt-8`}>My role</h3>
-            <p className={`${BODY} mt-3`}>{ZYNC.role}</p>
             <dl className="m-0 mt-8 grid gap-x-8 gap-y-5 border-y border-line py-6 min-[560px]:grid-cols-3">
               {ZYNC.facts.map(([k, v]) => (
                 <div key={k}>
@@ -144,6 +140,10 @@ export default function ZyncStory({ project, brand }: { project: Project; brand:
                 </div>
               ))}
             </dl>
+
+            <h3 className={`${H3} mt-10`}>{ZYNC.systemTitle}</h3>
+            <p className={`${BODY} mt-3`}>{ZYNC.system}</p>
+            <Plate>{SYSTEM}</Plate>
           </Section>
 
           <Section id="problem">
@@ -152,14 +152,12 @@ export default function ZyncStory({ project, brand }: { project: Project; brand:
             <h3 className={`${H3} mt-12`}>{ZYNC.usersTitle}</h3>
             <p className={`${BODY} mt-3`}>{ZYNC.users}</p>
             <Roles roles={ZYNC.roles} />
-            <Reveal className="mt-14 rounded-[20px] border border-line bg-[#F6F7F9] p-[clamp(20px,2.4vw,32px)]">
-              <p className={`${KICK} text-[var(--c-accent)]`}>Design goal</p>
-              <p className="m-0 mt-4 font-title text-[clamp(20px,2vw,26px)] leading-[1.35] font-semibold tracking-[-0.015em] text-ink">{ZYNC.statement}</p>
-            </Reveal>
+            <p className={`${BODY} mt-14`}>{ZYNC.statement}</p>
           </Section>
 
           <Section id="approach">
             <h2 className={H2}>{ZYNC.decisionsTitle}</h2>
+            <p className={`${BODY} mt-4`}>{ZYNC.decisionsIntro}</p>
             <ol className="m-0 mt-10 grid list-none gap-[clamp(56px,8vh,88px)] p-0">
               {ZYNC.decisions.map((d, i) => (
                 <li key={d.title}>
@@ -167,7 +165,6 @@ export default function ZyncStory({ project, brand }: { project: Project; brand:
                   <h3 className={`${H3} mt-2`}>{d.title}</h3>
                   <p className={`${BODY} mt-3`}>{d.text}</p>
                   <p className="m-0 mt-3 text-[15px] leading-[1.55] text-muted">
-                    <span className="font-semibold text-ink">Trade-off: </span>
                     {d.trade}
                   </p>
                   <Plate caption={d.caption}>{DECISION_MEDIA[i]}</Plate>
@@ -178,6 +175,7 @@ export default function ZyncStory({ project, brand }: { project: Project; brand:
 
           <Section id="final">
             <h2 className={H2}>{ZYNC.finalTitle}</h2>
+            <p className={`${BODY} mt-6`}>{ZYNC.finalIntro}</p>
             <ol className="m-0 mt-10 grid list-none gap-[clamp(64px,10vh,112px)] p-0">
               {ZYNC.pieces.map((p, i) => (
                 <li key={p.title}>
@@ -185,16 +183,10 @@ export default function ZyncStory({ project, brand }: { project: Project; brand:
                     {i + 1}. {p.title}
                   </h3>
                   <p className={`${BODY} mt-3`}>{p.text}</p>
-                  {p.play ? <Plate caption="Select a step to jump to it. Sample data."><PhonePlay steps={p.play} /></Plate> : <Plate>{SYSTEM}</Plate>}
+                  <Plate caption="Select a step to jump to it. Sample data."><PhonePlay steps={p.play} /></Plate>
                 </li>
               ))}
             </ol>
-          </Section>
-
-          <Section id="next">
-            <h2 className={H2}>{ZYNC.validateTitle}</h2>
-            <p className={`${BODY} mt-6`}>{ZYNC.validateIntro}</p>
-            <Validate rows={ZYNC.validate} />
           </Section>
         </div>
       </main>

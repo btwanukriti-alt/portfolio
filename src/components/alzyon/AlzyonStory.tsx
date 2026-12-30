@@ -10,7 +10,7 @@ import { Reveal, SplitReveal } from '../Reveal'
 import Interaction, { type Act } from './Interaction'
 import ShowcaseVideo from '../ShowcaseVideo'
 import ErpSideNav from '../college/ErpSideNav'
-import { MoreScreens, Roles, Validate } from '../story/StoryParts'
+import { MoreScreens, Roles } from '../story/StoryParts'
 
 // Long-form Alzyon case study, on the same layout as the CLIhub and College ERP ones: a title hero with the
 // idea-to-comparison flow, a context block and users, the key decisions, the final design piece by piece on
@@ -46,7 +46,6 @@ const NAV: [string, string][] = [
   ['problem', 'Problem'],
   ['approach', 'Design decisions'],
   ['final', 'Final design'],
-  ['next', 'What to validate'],
 ]
 
 // A final screen on a tinted brand backdrop. With a play script it shows one real task on the actual
@@ -143,13 +142,8 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
               <Text>{`${SSH.client} ${SSH.priorities}`}</Text>
             </p>
 
-            <h3 className={`${H3} mt-8`}>My role</h3>
-            <p className={`${BODY} mt-3`}>
-              <Text>{fact('Role')}</Text>
-            </p>
-
-            <dl className="m-0 mt-8 grid gap-x-8 gap-y-5 border-y border-line py-6 min-[560px]:grid-cols-3">
-              {(['Scope', 'Timeline', 'Platform'] as const).map((k) => (
+            <dl className="m-0 mt-8 grid gap-x-8 gap-y-5 border-y border-line py-6">
+              {(['Scope'] as const).map((k) => (
                 <div key={k}>
                   <dt className={`${KICK} text-muted`}>{k}</dt>
                   <dd className="m-0 mt-2 text-[15px] leading-[1.5] font-medium text-ink">
@@ -264,13 +258,6 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
               ))}
             </ol>
             <MoreScreens title={SSH.moreTitle} items={SSH.more} />
-          </Section>
-
-          {/* ---------- What the design still assumes ---------- */}
-          <Section id="next">
-            <h2 className={H2}>{SSH.validateTitle}</h2>
-            <p className={`${BODY} mt-6`}>{SSH.validateIntro}</p>
-            <Validate rows={SSH.validate} />
           </Section>
         </div>
       </main>

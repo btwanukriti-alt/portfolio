@@ -55,7 +55,7 @@ export function Roles({ roles }: { roles: readonly Role[] }) {
 }
 
 // Each decision: the choice and its reason, the cost, then the part of the interface it shaped.
-export function Decisions({ items, media }: { items: readonly Decision[]; media?: Record<number, ReactNode> }) {
+export function Decisions({ items, media, plainTrade }: { items: readonly Decision[]; media?: Record<number, ReactNode>; plainTrade?: boolean }) {
   return (
     <ol className="m-0 mt-10 grid list-none gap-[clamp(56px,8vh,88px)] p-0">
       {items.map((d, i) => (
@@ -64,7 +64,7 @@ export function Decisions({ items, media }: { items: readonly Decision[]; media?
           <h3 className={`${H3} mt-2`}>{d.title}</h3>
           <p className={`${BODY} mt-3`}>{d.text}</p>
           <p className="m-0 mt-3 text-[15px] leading-[1.55] text-muted">
-            <span className="font-semibold text-ink">Trade-off: </span>
+            {!plainTrade && <span className="font-semibold text-ink">Trade-off: </span>}
             {d.trade}
           </p>
           {media?.[i]}

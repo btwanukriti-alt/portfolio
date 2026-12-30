@@ -2,7 +2,7 @@
 // Same shape as collegeErpStory.ts. Every number on the
 // screens is made-up sample data (Sep 2024). Comparisons come from the designs, not from users.
 
-import type { Check, Decision, MoreScreen } from '@/components/story/StoryParts'
+import type { Decision, MoreScreen } from '@/components/story/StoryParts'
 import type { StoryImage } from './collegeErpStory'
 
 const F = '/case-studies/gym-crm/final'
@@ -13,7 +13,6 @@ const fimg = (file: string, width: number, height: number, alt: string): StoryIm
 type Rect = [number, number, number, number]
 type Click = { at: [number, number]; hl: Rect }
 const scroll = { kind: 'scroll' as const, pins: { nav: 258, navBottom: 0 } }
-const scrollForm = { kind: 'scroll' as const, pins: { nav: 258, navBottom: 0, footer: 76 } }
 const flow = (label: string, ...steps: { image: StoryImage; click?: Click; note?: string; point?: Rect }[]) => ({ kind: 'flow' as const, label, steps })
 
 const SHOT = {
@@ -35,109 +34,109 @@ const btnAt = (x: number, w: number, y = 110, h = 42): Click => ({ at: [x + w / 
 export const PULSEFIT = {
   chip: 'Product design · Pulsefit · 2024–2025',
   title: 'Designing a gym CRM from first enquiry to renewal',
-  lede: 'Pulsefit gives gym teams one system for leads, members and daily operations. As the first designer on the product, I shaped the MVP around one question: who needs attention today?',
+  lede: 'Pulsefit is software for gyms. Owners, managers and front desk staff use it to track leads, members, plans and payments. I was the first designer on it, from 2024 to 2025. The first version answered one question: who needs a call today?',
 
   facts: [
-    ['Role', 'Sole product designer, responsible for brand, design system, UX and UI.'],
-    ['Scope', 'Eight product modules and the marketing website'],
-    ['Timeline', '3 months, refined in 2026'],
-    ['Platform', 'Desktop and laptop'],
+    ['Scope', 'Eight modules: leads, members, plans, staff, communication, equipment, workouts and the dashboard, plus the marketing website.'],
+    ['Platform', 'Desktop and laptop.'],
   ] as [string, string][],
 
   // ---------- Context ----------
-  client: 'Pulsefit is a management platform for gym owners and their teams, covering sales, memberships and daily operations.',
-  priorities: 'I joined as the first designer, with no existing product or design system to build on.',
+  client: 'Pulsefit covers sales, memberships and daily operations in one place. Leads used to be written on paper, so a missed follow-up was invisible until the lead was lost.',
+  priorities: '',
 
   // ---------- The problem ----------
   oldTitle: 'Follow-ups depended on memory',
-  oldIntro: 'Front desk teams handle calls, walk-ins and messages all day. Leads were written on paper, so a missed follow-up was invisible until the lead was lost.',
+  oldIntro: 'Front desk teams handle calls, walk-ins and messages all day. A missed follow-up was invisible until the lead was gone.',
   problemsTitle: 'What the MVP had to solve',
   problems: [
     {
       title: 'Make waiting leads visible',
-      text: 'A lead with no activity should surface by itself, with the number of days it has been waiting.',
+      text: 'A lead with no activity surfaces by itself, with the days it has waited.',
     },
     {
       title: 'Warn before a member leaves',
-      text: 'Expiring plans, unpaid fees and falling attendance have to appear while there is still time to act.',
+      text: 'Expiring plans, unpaid fees and falling attendance appear while there is still time.',
     },
     {
       title: 'Keep daily work in one system',
-      text: 'Plans, staff, equipment and email depend on the same members and schedules, so they share one product.',
+      text: 'Plans, staff, equipment and email run on the same members and schedules.',
     },
   ],
 
   // ---------- Who it's for ----------
   usersTitle: 'Users and their needs',
-  users: 'Three roles share the product, each with a different view of the gym.',
+  users: 'Three roles use it. Each one needs a different answer.',
   roles: [
     { name: 'Gym owner', sees: 'The whole gym', need: 'Is the gym growing this month?' },
     { name: 'Manager', sees: 'Members, staff and equipment', need: 'What needs attention today?' },
     { name: 'Front desk and sales', sees: 'Leads and members', need: 'Who should I call next?' },
   ],
-  statement: 'Show gym teams who needs attention today, and let them act without leaving the page.',
+  statement: 'The goal was one thing: show who needs attention today, and let them act on the same page.',
 
   // ---------- Key decisions ----------
   decisionsTitle: 'Key design decisions',
+  decisionsIntro: 'Three decisions did most of the work.',
   decisions: [
     {
-      title: 'Refine the structure instead of replacing it',
-      text: 'A full redesign would have discarded decisions that already worked. I kept the structure of my first version and focused on inconsistent data, spacing and slow flows.',
-      trade: 'Some screens stay close to the first version, by design.',
-      shots: [{ image: fimg('v4-leads-dashboard.webp', 1440, 2344, 'Lead funnel from 234 new leads to 42 converted, beside conversion by source'), rect: [282, 822, 1136, 376] }],
-      caption: 'The funnel stayed. Its numbers now come from one period and one set of leads. Sample data.',
+      title: 'I kept the structure and fixed the data',
+      text: 'A full redesign would have thrown away what already worked. I kept the structure and fixed the data, the spacing and the slow flows.',
+      trade: 'The cost: some screens stay close to the first version.',
+      shots: [{ image: fimg('v4-members-dashboard.webp', 1440, 2449, 'Members dashboard with task lists, check-ins by hour, KPIs and charts') }],
+      caption: 'Sample data.',
     },
     {
-      title: 'Design dashboards for action, not reporting',
-      text: 'Dashboards usually report a problem and leave the user to find the fix. Here every row ends in its next step, such as Call, Renew or Follow up, and bulk actions handle the rest.',
-      trade: 'Inline actions take up space, so secondary details moved to the details page.',
-      shots: [{ image: fimg('v4-leads-dashboard.webp', 1440, 2344, 'Stale leads, missed follow-ups and low quality leads, each row with its action'), rect: [282, 200, 1136, 384] }],
-      caption: 'Each row says why it is there and what to do next. Sample data.',
+      title: 'Every row ends in a next step',
+      text: 'Most dashboards report a problem and leave you to find the fix. Here every row ends in an action: Call, Renew or Follow up, and bulk actions handle the rest.',
+      trade: 'The cost: inline actions take up space, so secondary details moved to the details page.',
+      shots: [{ image: fimg('v4-tasks.webp', 1440, 1292, 'Tasks grouped by overdue, due today, upcoming and done, each with an owner, due date and action') }],
+      caption: 'Sample data.',
     },
     {
-      title: 'Replace step-by-step forms with one page',
-      text: 'My first version split forms into steps, which hid the price until the second step. Each form is now one page, with a section panel on the left and a save button that stays in view.',
-      trade: 'Pages are longer, so the panel also tracks which sections are complete.',
+      title: 'One page instead of steps',
+      text: 'The forms used to run in steps, which hid the price until the second step. Each form is now one page, with a section panel on the left and the save button in view.',
+      trade: 'The cost: longer pages mean the panel has to track which sections are complete.',
       shots: [{ image: fimg('v4-add-member.webp', 1440, 1932, 'Plan and payment on the Add member page, with a live bill summary'), rect: [560, 1112, 862, 510] }],
       caption: 'The bill recalculates as the plan, discount and joining fee change. Sample data.',
     },
   ] satisfies Decision[],
 
   // ---------- Iterations ----------
-  rejectedTitle: 'What the first version got wrong',
-  rejectedIntro: 'Three issues affected trust and speed the most, so they shaped the second iteration.',
+  rejectedTitle: 'What changed after the first version',
+  rejectedIntro: 'Three things changed after the first version. Each one came from using the product.',
   rejected: [
     {
-      title: 'Two charts told two different stories',
-      why: 'One chart reported a 34% conversion rate, another 5%, and they covered different months. The final dashboard uses one funnel, one period and one number.',
+      title: 'Two charts, two numbers',
+      why: 'One chart reported a 34% conversion rate and another 5%, over different months. The dashboard now runs one funnel, one period and one number.',
       image: fimg('earlier-lead-charts.webp', 1171, 1000, 'First lead dashboard: KPI cards, a line chart, a source chart and a funnel'),
     },
     {
-      title: 'Plan totals did not reconcile',
-      why: 'The chart added up to 1,043 members against 234 active ones. Plan totals now reconcile with the member count.',
+      title: 'Plan totals did not add up',
+      why: 'The plan chart added up to 1,043 members against 234 active. Plan totals now match the member count.',
       image: fimg('earlier-members-charts.webp', 1170, 1000, 'First members overview: KPI cards, a trend line and a members by plans chart'),
     },
     {
-      title: 'Logging a repair relied on typing',
-      why: 'Every repair meant typing the category, model and quantity. Staff now select the machine from inventory, which is faster and keeps records clean.',
+      title: 'Logging a repair meant typing',
+      why: 'Every repair meant typing the category, model and quantity. Staff now pick the machine from inventory.',
       image: fimg('earlier-repair-form.webp', 1440, 1278, 'First repair form with category, model name and quantity fields'),
     },
   ],
 
   // ---------- Final design, piece by piece ----------
   finalTitle: 'Final design',
+  finalIntro: 'The product in three screens.',
   pieces: [
     {
       title: 'Leads dashboard',
       problem: 'Waiting leads were invisible.',
-      text: 'Ageing leads, missed follow-ups and incomplete profiles lead the page. Funnel, sources and team performance follow, so the day starts with action and ends with analysis.',
+      text: 'Ageing leads, missed follow-ups and incomplete profiles lead the page. Funnel, sources and team performance follow.',
       image: fimg('v4-leads-dashboard.webp', 1440, 2344, 'Leads dashboard with task columns, KPIs, funnel, sources, weekly flow and team performance'),
       motion: scroll,
     },
     {
       title: 'Leads table and create lead',
       problem: 'Leads were written on paper.',
-      text: 'Status tabs separate open, converted and lost leads, and owner and status are editable in place. Creating a lead takes one page with three sections.',
+      text: 'Status tabs separate open, converted and lost leads. Owner and status change in place, and a new lead takes one page.',
       image: SHOT.leads,
       motion: flow(
         'Working through the leads table, then adding a new lead.',
@@ -146,30 +145,9 @@ export const PULSEFIT = {
       ),
     },
     {
-      title: 'Members dashboard',
-      problem: 'Members can leave without warning.',
-      text: 'Expiring plans and low attendance come first, while there is still time to act. Check-ins, growth and plan mix give the context below.',
-      image: fimg('v4-members-dashboard.webp', 1440, 2449, 'Members dashboard with task lists, check-ins by hour, KPIs and charts'),
-      motion: scroll,
-    },
-    {
-      title: 'Add member',
-      problem: 'The price appeared only on the second step.',
-      text: 'Details, plan and payment share one page. A live bill recalculates with every change to plan, discount or joining fee, so staff can answer price questions on the spot.',
-      image: fimg('v4-add-member.webp', 1440, 1932, 'Add member on one page with plan cards and a live bill summary'),
-      motion: scrollForm,
-    },
-    {
-      title: 'Tasks',
-      problem: 'Follow-ups depended on memory.',
-      text: 'Follow-ups, renewals, payments and repairs become one task type with an owner and a due date. Overdue work rises to the top, whichever module it came from.',
-      image: fimg('v4-tasks.webp', 1440, 1292, 'Tasks grouped by overdue, due today, upcoming and done, each with an owner, due date and action'),
-      motion: scroll,
-    },
-    {
       title: 'Equipment and repairs',
       problem: 'Logging a repair relied on typing.',
-      text: 'Inventory and repairs share a screen because one explains the other. Working and broken units are visible at a glance, with overdue repairs first.',
+      text: 'Inventory and repairs share a screen, because one explains the other. Overdue repairs come first.',
       image: SHOT.equipment,
       motion: flow(
         'Spotting an overdue repair, then logging a new one.',
@@ -182,61 +160,15 @@ export const PULSEFIT = {
   // Supporting screens, one line each.
   moreTitle: 'Supporting screens',
   more: [
-    { title: 'Plans', text: 'Price, GST and active members sit side by side on each plan.', image: SHOT.plans },
-    { title: 'Staff', text: 'Role, contact and shift share one table. App access is set while adding a person.', image: SHOT.staff },
-    { title: 'Workouts', text: 'Cards carry level, goal and trainer. The builder gives each day its own tab.', image: SHOT.workouts },
+    { title: 'Plans', text: 'Price, GST and active members sit together on each plan.', image: SHOT.plans },
+    { title: 'Staff', text: 'Role, contact and shift share one table, and access is set while adding a person.', image: SHOT.staff },
+    { title: 'Workouts', text: 'Cards carry level, goal and trainer, and the builder gives each day its own tab.', image: SHOT.workouts },
     { title: 'Email', text: 'Automated emails are grouped by audience, with high unsubscribe rates flagged.', image: fimg('v4-email.webp', 1440, 1382, 'Email campaigns grouped by leads, members and plans, with open and click rates') },
+    { title: 'Website', text: 'The marketing website uses the same brand and design system as the product.', image: fimg('v4-website-portfolio.webp', 1440, 4665, 'Pulsefit marketing website') },
   ] satisfies MoreScreen[],
 
-  // ---------- Outcomes ----------
-  outcomesTitle: 'Outcomes',
-  outcomesIntro: 'I compared the same tasks across my first version and the final design.',
-  tasks: [
-    {
-      task: 'Read the conversion rate',
-      before: 'Charts report different numbers.',
-      after: 'One funnel reports one number.',
-    },
-    {
-      task: 'Log a repair',
-      before: 'Type category, model and quantity.',
-      after: 'Select the machine from inventory.',
-    },
-    {
-      task: 'Add a member',
-      before: 'The price appears on the second step.',
-      after: 'The bill updates live on the same page.',
-    },
-    {
-      task: 'Check the members in each plan',
-      before: 'Plan totals exceed the member count.',
-      after: 'Plan totals reconcile with the member count.',
-    },
-  ],
   counts: [
     ['8 modules', 'on one set of navigation, tables and forms'],
-    ['15 screens', 'and a website in one design system'],
-    ['1 set of data', 'reconciled across every screen'],
+    ['1 set of data', 'used on every screen'],
   ] as [string, string][],
-
-  // ---------- What to validate ----------
-  validateTitle: 'What I would validate next',
-  validateIntro: 'Three assumptions carry this design. Each has a signal to watch and a change to make if it does not hold.',
-  validate: [
-    {
-      assumption: 'Inline actions shorten the wait for a follow-up',
-      signal: 'Time from a missed follow-up to first contact.',
-      next: 'Send the reminder to the person who owns the lead, outside the dashboard.',
-    },
-    {
-      assumption: 'One long page is faster than several steps',
-      signal: 'Time to add a member, and the share of profiles that are complete.',
-      next: 'Ask only for what the first bill needs, and collect the rest later.',
-    },
-    {
-      assumption: 'Early warnings lead to more renewals',
-      signal: 'Renewal rate on plans that appeared in the expiring list.',
-      next: 'Change how early the list warns, and test the message that goes with it.',
-    },
-  ] satisfies Check[],
 }
