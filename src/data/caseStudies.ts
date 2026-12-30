@@ -25,7 +25,7 @@ export type CaseStudy = {
   title: string | null
   nda?: boolean
   hook: string
-  label: 'Internship' | 'Freelance' | 'Concept'
+  label: 'Product design' | 'Internship' | 'Freelance' | 'Concept'
   company: string | null
   dates: string | null
   timeline: string
@@ -48,18 +48,18 @@ const JAADU = 'Hc75tMn9m8J1WDN1fHPiVd'
 export const CASE_STUDIES: CaseStudy[] = [
   {
     key: 'zync',
-    title: 'Zync',
-    hook: 'A visual system and every screen of a gym member app, built in two months.',
-    label: 'Internship',
+    title: 'Designing one member app for check-ins, classes, training and health',
+    hook: 'Zync is the member-facing app for a gym management platform. I designed the brand, the visual system and every screen in two months.',
+    label: 'Product design',
     company: 'Pulsefit',
     dates: 'Feb-Mar 2025',
     timeline: '2 months',
-    role: 'Product designer, sole designer. Visual system, logo, every screen, and the calorie and health tracking I proposed.',
+    role: 'Sole product designer, responsible for brand, visual system and product UX.',
     team: 'Two Pulsefit founders (PRD and walkthrough). No developers during the design work.',
     outcome: 'Design delivered to the founders. Development began after handoff.',
     paragraphs: [
-      "Pulsefit sells software that runs a gym. The founders needed a member app to go with it, with check-in, classes and workout plans. They had a PRD, no brand and no screens. I was the only designer. I built the colour and type system and the logo, designed every screen, and added health tracking (calories, water, sleep, food) so a member needs one app, not two.",
-      "Every screen reuses one component set. Home fits eight metrics on one scroll, with the gym's QR in the header, and I tried five layouts to get there. Water, Sleep, Calories and Food follow one pattern, a ring for today and a chart for the week. Class and workout cards show their status at a glance.",
+      "Pulsefit's platform served gym teams and needed a companion app for members. The brief covered check-in, class booking and workout plans. I proposed extending it to health tracking, so calories, water, sleep and food sit alongside training and give members a reason to open the app on rest days.",
+      "Home went through five layouts. The final one puts the day's health data on a single screen. Every tracker follows the same structure: a ring for progress today and a chart for the week. Members learn one pattern and can read all four, and the component set stays small.",
     ],
     standout: 'A ring for today, a chart for the week.',
     delivered: [
@@ -104,20 +104,20 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     key: 'pulsefit-crm',
-    title: 'Pulsefit CRM',
-    hook: 'A gym-management platform where every alert carries its own fix.',
-    label: 'Internship',
+    title: 'Designing a gym CRM from first enquiry to renewal',
+    hook: 'Pulsefit gives gym teams one system for leads, members and daily operations. I was the first designer on the product.',
+    label: 'Product design',
     company: 'Pulsefit',
     dates: null,
     timeline: '3 months',
-    role: 'Product designer, sole designer. Logo, design system, every CRM flow, and the company website built in WordPress.',
+    role: 'Sole product designer, responsible for brand, design system, product UX and the website.',
     team: 'Sole designer. Who defined the feature scope is to be confirmed.',
     outcome: 'Design delivered.',
     paragraphs: [
-      'Pulsefit is gym-management software that puts leads, members, tasks, plans, staff, equipment and email in one place. I was the only designer and started it from zero: the Pulsefit logo, the design system, then two dozen flows, including a task dashboard with list, create and view screens. I also designed the Pulsefit website and built it in WordPress.',
-      'Each dashboard opens on what needs action: stale leads, missed follow-ups, expiring subscriptions, attendance drops. Each row carries its own button (Follow-up, Renew, Unfreeze). Lists share one table pattern, and forms are short steppers, so the same patterns run through every module.',
+      'Pulsefit covers the full operation of a gym: leads, members, plans, staff, equipment and email. I set the foundation first, with the brand and a design system, then designed the flows and screens for each module. I also designed the marketing website and built it in WordPress.',
+      'The central decision was to design dashboards for action, not reporting. Missed follow-ups and expiring plans lead the page, and every row carries its next step, such as Follow up or Renew. Tables and forms share one structure, so staff who know one module can use the rest.',
     ],
-    standout: 'Every alert row ends in its fix.',
+    standout: 'Every alert carries its next action.',
     delivered: [
       'Logo and design system',
       'Leads (dashboard, follow-ups, table)',
@@ -285,18 +285,18 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     key: 'jaadu',
-    title: 'Jaadu 2.0',
-    hook: "A trading terminal that reads the market's regime, and a Quant Lab that turns a night of strategy search into a shortlist.",
+    title: 'Designing the UX of an AI trading terminal, from market read to tested strategy',
+    hook: 'Alzyon helps crypto traders read the market and test strategies with AI. I led the UX across desktop, laptop and mobile.',
     label: 'Freelance',
     company: 'Alzyon Tech Solutions',
     dates: null,
     timeline: '2 months',
-    role: 'Sole designer. Terminal, alerts, journal, AI chat, Quant Lab, design system, desktop, laptop and mobile layouts, marketing website and motion graphics.',
+    role: 'Sole product designer, responsible for UX, UI, the design system and the website.',
     team: 'Sole designer.',
     outcome: 'Design delivered [confirm].',
     paragraphs: [
-      "Jaadu 2.0 is a trading analytics platform. It doesn't place trades. It reads the market and suggests strategies. I was the only designer. I designed the terminal, alerts, trading journal, AI chat and Quant Lab, plus the design system, the desktop, laptop and mobile layouts, and the marketing website with its motion graphics.",
-      'The terminal shows the market\'s regime as one bar under the chart, and a footprint view that splits each candle into price cells. Alerts can fire on price, footprint or POC. Quant Lab is one research workspace with Overnight Discoveries, Library, Paper Trade and Deja Vu. A chart prompt lets a trader ask about a single point on the chart, and it floats on desktop and docks on mobile.',
+      "The client's team defined the trading logic and the feature set. I turned it into a usable product: the terminal, alerts, journal, AI chat and Quant Lab. Established trading terminals shaped the density and layout, and AI assistants such as Claude shaped the conversational flows.",
+      'The main UX problem was trust. Market regime sits beside the chart with its probabilities, and Quant Lab turns a typed idea into an editable strategy before anything runs. Overnight Discoveries searches while the trader is away and returns a shortlist to review in the morning.',
     ],
     standout: 'Quant Lab: you set it up, it works overnight, you wake up to a shortlist.',
     delivered: [

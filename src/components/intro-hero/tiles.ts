@@ -13,20 +13,20 @@ const tile = (n: string, slug: string, label: string): Tile => ({
 })
 
 export const TILES: Tile[] = [
-  tile('s01', 'jaadu', 'Jaadu 2.0'),
+  tile('s01', 'alzyon', 'Alzyon'),
   tile('s02', 'gym-crm', 'Gym Management CRM'),
   tile('s03', 'ssh-client', 'SSH CLIENT'),
   tile('s04', 'zync', 'Fitness Tracker App'),
   tile('s05', 'college-erp', 'College Management'),
-  tile('s06', 'jaadu', 'Jaadu 2.0'),
+  tile('s06', 'alzyon', 'Alzyon'),
   tile('s07', 'gym-crm', 'Gym Management CRM'),
   tile('s08', 'ssh-client', 'SSH CLIENT'),
   tile('s09', 'zync', 'Fitness Tracker App'),
-  tile('s10', 'jaadu', 'Jaadu 2.0'),
+  tile('s10', 'alzyon', 'Alzyon'),
   tile('s11', 'college-erp', 'College Management'),
   tile('s12', 'ssh-client', 'SSH CLIENT'),
   tile('s13', 'gym-crm', 'Gym Management CRM'),
   tile('s14', 'college-erp', 'College Management'),
-  tile('s15', 'jaadu', 'Jaadu 2.0'),
+  tile('s15', 'alzyon', 'Alzyon'),
   tile('s16', 'gym-crm', 'Gym Management CRM'),
 ]

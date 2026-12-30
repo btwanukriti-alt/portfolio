@@ -31,7 +31,7 @@ export const SHOWCASE_VERSION = 6
 
 // Figma sources: Fitness Tracker -> "Zync — Case Study", BOSCH card (Pulsefit screens) ->
 // "Pulsefit — Case Study", SSH client -> "SSH client — Case Study", College Management ->
-// "The Solution" (problem/solution pairs). Jaadu 2.0 has no presentation yet.
+// "The Solution" (problem/solution pairs). Alzyon has no presentation yet.
 export const PROJECTS: Project[] = [
   {
     slug: 'college-erp',
@@ -53,27 +53,27 @@ export const PROJECTS: Project[] = [
     title: 'Gym Management CRM',
     name: 'Gym Management CRM',
     description:
-      "Leads, members, payments and follow-ups for gym owners and staff, in one dashboard.",
+      'A CRM that carries every gym member from first enquiry to renewal.',
     role: 'Sole Designer',
     timeline: '3 months',
     problem:
-      "The front desk handles calls, walk-ins and messages all day. Leads written on paper got lost. I designed a CRM that keeps every lead in view until it becomes a member.",
+      'Gyms tracked leads on paper and missed follow-ups. I designed a CRM where every lead and member carries a clear next action.',
     card: posterOf('gym-crm'),
     hero: caseStudyImage('gym-crm'),
     showcase: '/showcase/gym-crm.html?embed&v=3',
     color: '#DCCFFF',
   },
   {
-    slug: 'jaadu',
-    title: 'Jaadu 2.0',
+    slug: 'alzyon',
+    title: 'Alzyon',
     name: 'AI Trading Terminal',
     description:
-      "Charts, alerts, backtesting and an AI strategy lab for active traders, in one terminal.",
+      'An AI trading terminal that takes crypto traders from market read to tested strategy.',
     role: 'Sole Designer',
     timeline: '2 months',
     problem:
-      "Traders had every number they needed: charts, order flow, footprint, alerts. What they didn't have was an answer to where to trade. The work was to keep the depth active traders rely on, and add QuantLab, which narrows hundreds of strategies to the few that fit the current market.",
-    card: posterOf('jaadu'),
+      'Testing a trading idea meant writing code. I designed the UX of an AI workspace where traders describe an idea, check it and test it.',
+    card: posterOf('alzyon'),
     hero: caseStudyImage('jaadu'),
     showcase: '/showcase/jaadu.html?embed&v=5',
     color: '#CFDDFF',
@@ -98,11 +98,11 @@ export const PROJECTS: Project[] = [
     title: 'Zync',
     name: 'Gym Member App',
     description:
-      "The member app for a gym software company: classes, workouts and health tracking in one place.",
+      'A member app that connects check-ins, classes, training and health.',
     role: 'Sole Designer',
     timeline: '2 months',
     problem:
-      "Gym members signed up, came for a few weeks and stopped. Booking a class, logging a workout and tracking calories each happened somewhere different, and none of it showed progress. The work was to put all three in one app, so members could see their effort add up and had a reason to come back.",
+      'Members managed classes, workouts and health in separate apps. I designed one product that connects them.',
     card: posterOf('zync'),
     hero: caseStudyImage('zync'),
     showcase: '/showcase/zync.html?v=5',

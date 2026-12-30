@@ -60,7 +60,7 @@ const jaadu = (file: string, height: number, alt: string, caption: string): Gall
 export const GALLERIES: Record<string, GalleryConfig> = {
   zync: {
     studyKey: 'zync',
-    note: 'Screens are refined for this portfolio, and the figures in them are sample data.',
+    note: 'These screens use sample data.',
     brand: {
       accent: '#644ACD',
       deep: '#3E2B94',
@@ -70,10 +70,10 @@ export const GALLERIES: Record<string, GalleryConfig> = {
       mark: { src: '/brand/zync-mark.png', ratio: 170 / 188 },
     },
     images: [
-      { src: '/case-studies/zync/v2-01-home.jpg', width: 2400, height: 1776, alt: 'The Burned and Consumed calorie cards beside the Home screen on a phone', caption: 'Your day on one screen.' },
-      { src: '/case-studies/zync/v2-02-log.jpg', width: 2400, height: 2526, alt: 'The log tiles, the nutrient bars and the water chart, above the food, sleep and water screens', caption: 'Log food, water and sleep.' },
-      { src: '/case-studies/zync/v2-03-gym.jpg', width: 2400, height: 1230, alt: 'The QR check-in card and a class in its three states: open, full and booked', caption: 'Check in and book a class.' },
-      { src: '/case-studies/zync/v2-04-workout.jpg', width: 2400, height: 1880, alt: 'A plan card, the plan on a phone, and its exercise list with Start workout', caption: 'Follow a workout plan.' },
+      { src: '/case-studies/zync/v2-01-home.jpg', width: 2400, height: 1776, alt: 'The Burned and Consumed calorie cards beside the Home screen on a phone', caption: 'Home: the full day on one screen.' },
+      { src: '/case-studies/zync/v2-02-log.jpg', width: 2400, height: 2526, alt: 'The log tiles, the nutrient bars and the water chart, above the food, sleep and water screens', caption: 'Tracking: one pattern for food, water and sleep.' },
+      { src: '/case-studies/zync/v2-03-gym.jpg', width: 2400, height: 1230, alt: 'The QR check-in card and a class in its three states: open, full and booked', caption: 'Gym: QR check-in and class booking states.' },
+      { src: '/case-studies/zync/v2-04-workout.jpg', width: 2400, height: 1880, alt: 'A plan card, the plan on a phone, and its exercise list with Start workout', caption: 'Training: from plan to first set.' },
     ],
   },
   'college-erp': {
@@ -114,9 +114,9 @@ export const GALLERIES: Record<string, GalleryConfig> = {
       { src: '/case-studies/ssh-client/v2-06-sessions.jpg', width: 2400, height: 942, alt: 'The active sessions table grouped by day', caption: 'See who is connected.' },
     ],
   },
-  jaadu: {
+  alzyon: {
     studyKey: 'jaadu',
-    note: 'Screens are exported from the Figma file. Every figure in them is sample data.',
+    note: 'These screens use sample data.',
     brand: {
       accent: '#2653CF',
       deep: '#00022B',
@@ -137,7 +137,7 @@ export const GALLERIES: Record<string, GalleryConfig> = {
   },
   'gym-crm': {
     studyKey: 'pulsefit-crm',
-    note: 'The software and the website are rebuilt for this portfolio with sample content. Every name and figure in them is sample data.',
+    note: 'I rebuilt these screens for my portfolio. All names and numbers are sample data.',
     brand: {
       accent: '#0063F8',
       deep: '#003A92',

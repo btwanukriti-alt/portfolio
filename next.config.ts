@@ -15,8 +15,10 @@ const nextConfig: NextConfig = {
       ['bosch-customer-experience', 'gym-crm'],
       ['college-management', 'college-erp'],
       ['fitness-tracker', 'zync'],
-      ['jaadu-2', 'jaadu'],
-    ].map(([from, to]) => ({ source: `/work/${from}`, destination: `/work/${to}`, permanent: true }))
+      // Alzyon's two are temporary, so browsers do not cache them if the page is ever rolled back.
+      ['jaadu-2', 'alzyon'],
+      ['jaadu', 'alzyon'],
+    ].map(([from, to]) => ({ source: `/work/${from}`, destination: `/work/${to}`, permanent: to !== 'alzyon' }))
   },
   async headers() {
     return [
