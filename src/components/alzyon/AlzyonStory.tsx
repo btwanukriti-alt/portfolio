@@ -110,7 +110,7 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
         className="relative isolate mx-auto mt-[clamp(40px,7vh,72px)] aspect-video w-full overflow-hidden bg-[var(--c-tint)] portrait:aspect-[9/16] portrait:w-[min(100vw,48.375svh)]"
         delay={200}
       >
-        <ShowcaseVideo className="pointer-events-none absolute inset-0 h-full w-full border-0" slug="jaadu" title={`${project.title} showcase`} />
+        <ShowcaseVideo className="pointer-events-none absolute inset-0 h-full w-full border-0" slug="alzyon" title={`${project.title} showcase`} />
       </Reveal>
 
       <main className="mx-auto grid max-w-[1200px] px-[var(--gutter)] pb-[clamp(80px,12vh,140px)] min-[1200px]:grid-cols-[170px_minmax(0,1fr)] min-[1200px]:gap-x-10">

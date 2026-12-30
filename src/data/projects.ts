@@ -73,7 +73,7 @@ export const PROJECTS: Project[] = [
     timeline: '2 months',
     problem:
       'Testing a trading idea meant writing code. I designed the UX of an AI workspace where traders describe an idea, check it and test it.',
-    card: posterOf('jaadu'),
+    card: posterOf('alzyon'),
     hero: caseStudyImage('jaadu'),
     showcase: '/showcase/jaadu.html?embed&v=5',
     color: '#CFDDFF',

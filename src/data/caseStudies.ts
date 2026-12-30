@@ -25,7 +25,7 @@ export type CaseStudy = {
   title: string | null
   nda?: boolean
   hook: string
-  label: 'Product design' | 'Freelance' | 'Concept'
+  label: 'Product design' | 'Internship' | 'Freelance' | 'Concept'
   company: string | null
   dates: string | null
   timeline: string

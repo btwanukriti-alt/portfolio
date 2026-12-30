@@ -19,6 +19,8 @@ const all = ['gym-crm', 'college-erp', 'jaadu', 'zync', 'ssh-client'].flatMap((s
 for (const id of ids.length ? ids : all) {
   const composition = await selectComposition({ serveUrl, id, browserExecutable: CHROME })
   const t = Date.now()
+  // The Alzyon composition is still called jaadu; the site uses the new name.
+  const file = id.replace('jaadu', 'alzyon')
   await renderMedia({
     serveUrl,
     composition,
@@ -33,9 +35,9 @@ for (const id of ids.length ? ids : all) {
     scale: 2,
     concurrency: 4,
     browserExecutable: CHROME,
-    outputLocation: `${site}/video/${id}.mp4`,
+    outputLocation: `${site}/video/${file}.mp4`,
   })
   await renderStill({ serveUrl, composition, frame: 0, scale: 2, imageFormat: 'png', browserExecutable: CHROME, output: `out/${id}.png` })
-  await sharp(`out/${id}.png`).jpeg({ quality: 82, mozjpeg: true }).toFile(`${site}/posters/${id}.jpg`)
-  console.log(`${id}: ${Math.round(statSync(`${site}/video/${id}.mp4`).size / 1024)} KB video, ${Math.round(statSync(`${site}/posters/${id}.jpg`).size / 1024)} KB still, ${Math.round((Date.now() - t) / 1000)}s`)
+  await sharp(`out/${id}.png`).jpeg({ quality: 82, mozjpeg: true }).toFile(`${site}/posters/${file}.jpg`)
+  console.log(`${id}: ${Math.round(statSync(`${site}/video/${file}.mp4`).size / 1024)} KB video, ${Math.round(statSync(`${site}/posters/${file}.jpg`).size / 1024)} KB still, ${Math.round((Date.now() - t) / 1000)}s`)
 }
