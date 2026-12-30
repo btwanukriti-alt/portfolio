@@ -15,7 +15,8 @@ const nextConfig: NextConfig = {
       ['bosch-customer-experience', 'gym-crm'],
       ['college-management', 'college-erp'],
       ['fitness-tracker', 'zync'],
-      ['jaadu-2', 'jaadu'],
+      ['jaadu-2', 'alzyon'],
+      ['jaadu', 'alzyon'],
     ].map(([from, to]) => ({ source: `/work/${from}`, destination: `/work/${to}`, permanent: true }))
   },
   async headers() {

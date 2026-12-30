@@ -285,7 +285,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     key: 'jaadu',
-    title: 'Jaadu 2.0',
+    title: 'Alzyon',
     hook: "A trading terminal that reads the market's regime, and a Quant Lab that turns a night of strategy search into a shortlist.",
     label: 'Freelance',
     company: 'Alzyon Tech Solutions',
@@ -295,7 +295,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     team: 'Sole designer.',
     outcome: 'Design delivered [confirm].',
     paragraphs: [
-      "Jaadu 2.0 is a trading analytics platform. It doesn't place trades. It reads the market and suggests strategies. I was the only designer. I designed the terminal, alerts, trading journal, AI chat and Quant Lab, plus the design system, the desktop, laptop and mobile layouts, and the marketing website with its motion graphics.",
+      "Alzyon is a trading analytics platform. It doesn't place trades. It reads the market and suggests strategies. I was the only designer. I designed the terminal, alerts, trading journal, AI chat and Quant Lab, plus the design system, the desktop, laptop and mobile layouts, and the marketing website with its motion graphics.",
       'The terminal shows the market\'s regime as one bar under the chart, and a footprint view that splits each candle into price cells. Alerts can fire on price, footprint or POC. Quant Lab is one research workspace with Overnight Discoveries, Library, Paper Trade and Deja Vu. A chart prompt lets a trader ask about a single point on the chart, and it floats on desktop and docks on mobile.',
     ],
     standout: 'Quant Lab: you set it up, it works overnight, you wake up to a shortlist.',
@@ -331,7 +331,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "A trading terminal that reads the market's regime, and a Quant Lab that turns a night of strategy search into a shortlist. I designed the terminal, alerts, Quant Lab, AI chat, the design system and the layouts from desktop to mobile.",
     confirm: [
       'Real dates, and whether the work was paid and delivered',
-      'Spelling: Jaadu (site) or Jadoo',
+      'Name: Alzyon (Trading terminal by Alzyon Tech Solutions Pvt. Ltd.)',
       'Laptop or tablet: frames are labelled Tablet',
       'Link to the website and motion graphics files (not in this Figma file)',
     ],
