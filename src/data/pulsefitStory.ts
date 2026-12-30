@@ -34,7 +34,7 @@ const btnAt = (x: number, w: number, y = 110, h = 42): Click => ({ at: [x + w / 
 export const PULSEFIT = {
   chip: 'Product design · Pulsefit · 2024–2025',
   title: 'Designing a gym CRM from first enquiry to renewal',
-  lede: 'Pulsefit is software for gyms. Owners, managers and front desk staff use it to track leads, members, plans and payments. I was the first designer on it, from 2024 to 2025. The first version answered one question: who needs a call today?',
+  lede: 'Pulsefit is software for gyms. Owners, managers and front desk staff use it to track leads, members, plans and payments. I was the first designer on it, from 2024 to 2025. It starts with one question: who needs a call today?',
 
   facts: [
     ['Scope', 'Eight modules: leads, members, plans, staff, communication, equipment, workouts and the dashboard, plus the marketing website.'],
@@ -42,12 +42,12 @@ export const PULSEFIT = {
   ] as [string, string][],
 
   // ---------- Context ----------
-  client: 'Pulsefit covers sales, memberships and daily operations in one place. Leads used to be written on paper, so a missed follow-up was invisible until the lead was lost.',
+  client: 'Pulsefit covers sales, memberships and daily operations in one place.',
   priorities: '',
 
   // ---------- The problem ----------
-  oldTitle: 'Follow-ups depended on memory',
-  oldIntro: 'Front desk teams handle calls, walk-ins and messages all day. A missed follow-up was invisible until the lead was gone.',
+  oldTitle: 'Gym data should say what to do next',
+  oldIntro: 'Front desk teams handle calls, walk-ins and messages all day. Pulsefit puts leads, renewals and repairs in one place, with the action beside each alert.',
   problemsTitle: 'What the MVP had to solve',
   problems: [
     {
@@ -75,23 +75,9 @@ export const PULSEFIT = {
   statement: 'The goal was one thing: show who needs attention today, and let them act on the same page.',
 
   // ---------- Key decisions ----------
-  decisionsTitle: 'Key design decisions',
-  decisionsIntro: 'Three decisions did most of the work.',
+  decisionsTitle: 'One call I made',
+  decisionsIntro: '',
   decisions: [
-    {
-      title: 'I kept the structure and fixed the data',
-      text: 'A full redesign would have thrown away what already worked. I kept the structure and fixed the data, the spacing and the slow flows.',
-      trade: 'The cost: some screens stay close to the first version.',
-      shots: [{ image: fimg('v4-members-dashboard.webp', 1440, 2449, 'Members dashboard with task lists, check-ins by hour, KPIs and charts') }],
-      caption: 'Sample data.',
-    },
-    {
-      title: 'Every row ends in a next step',
-      text: 'Most dashboards report a problem and leave you to find the fix. Here every row ends in an action: Call, Renew or Follow up, and bulk actions handle the rest.',
-      trade: 'The cost: inline actions take up space, so secondary details moved to the details page.',
-      shots: [{ image: fimg('v4-tasks.webp', 1440, 1292, 'Tasks grouped by overdue, due today, upcoming and done, each with an owner, due date and action') }],
-      caption: 'Sample data.',
-    },
     {
       title: 'One page instead of steps',
       text: 'The forms used to run in steps, which hid the price until the second step. Each form is now one page, with a section panel on the left and the save button in view.',
@@ -101,41 +87,18 @@ export const PULSEFIT = {
     },
   ] satisfies Decision[],
 
-  // ---------- Iterations ----------
-  rejectedTitle: 'What changed after the first version',
-  rejectedIntro: 'Three things changed after the first version. Each one came from using the product.',
-  rejected: [
-    {
-      title: 'Two charts, two numbers',
-      why: 'One chart reported a 34% conversion rate and another 5%, over different months. The dashboard now runs one funnel, one period and one number.',
-      image: fimg('earlier-lead-charts.webp', 1171, 1000, 'First lead dashboard: KPI cards, a line chart, a source chart and a funnel'),
-    },
-    {
-      title: 'Plan totals did not add up',
-      why: 'The plan chart added up to 1,043 members against 234 active. Plan totals now match the member count.',
-      image: fimg('earlier-members-charts.webp', 1170, 1000, 'First members overview: KPI cards, a trend line and a members by plans chart'),
-    },
-    {
-      title: 'Logging a repair meant typing',
-      why: 'Every repair meant typing the category, model and quantity. Staff now pick the machine from inventory.',
-      image: fimg('earlier-repair-form.webp', 1440, 1278, 'First repair form with category, model name and quantity fields'),
-    },
-  ],
-
   // ---------- Final design, piece by piece ----------
-  finalTitle: 'Final design',
-  finalIntro: 'The product in three screens.',
+  finalTitle: 'How it works',
+  finalIntro: 'Eight modules share one navigation and one set of tables and forms.',
   pieces: [
     {
       title: 'Leads dashboard',
-      problem: 'Waiting leads were invisible.',
       text: 'Ageing leads, missed follow-ups and incomplete profiles lead the page. Funnel, sources and team performance follow.',
       image: fimg('v4-leads-dashboard.webp', 1440, 2344, 'Leads dashboard with task columns, KPIs, funnel, sources, weekly flow and team performance'),
       motion: scroll,
     },
     {
       title: 'Leads table and create lead',
-      problem: 'Leads were written on paper.',
       text: 'Status tabs separate open, converted and lost leads. Owner and status change in place, and a new lead takes one page.',
       image: SHOT.leads,
       motion: flow(
@@ -145,8 +108,13 @@ export const PULSEFIT = {
       ),
     },
     {
+      title: 'Members and tasks',
+      text: 'Expiring plans, falling attendance and frozen memberships sit on the members dashboard. Follow-ups, payments and repairs share one task list, each with an owner and due date.',
+      image: fimg('v4-members-dashboard.webp', 1440, 2449, 'Members dashboard with task lists, check-ins by hour, KPIs and charts'),
+      motion: scroll,
+    },
+    {
       title: 'Equipment and repairs',
-      problem: 'Logging a repair relied on typing.',
       text: 'Inventory and repairs share a screen, because one explains the other. Overdue repairs come first.',
       image: SHOT.equipment,
       motion: flow(
