@@ -11,11 +11,11 @@ import { Reveal, SplitReveal } from '../Reveal'
 import { FlowShot, type FlowStep } from '../college/ScreenMotion'
 import ScrollFrame, { type Pins } from './ScrollFrame'
 import ErpSideNav from '../college/ErpSideNav'
-import { Decisions, MoreScreens, Roles } from '../story/StoryParts'
+import { Decisions, MoreScreens, Roles, Validate } from '../story/StoryParts'
 
 // Long-form Pulsefit (gym CRM) case study, built on the College ERP layout: a hero with the intro
 // video, a "little context" block with outcome cards, the problem through role cards and numbered
-// problems, key decisions, the final design
+// problems, key decisions, iterations marked ❌ against Anu's first MVP frames, the final design
 // piece by piece with scrolling windows and click flows, a dark impact panel with comparisons from
 // the designs only, and a reflection. Copy is in pulsefitStory.ts.
 
@@ -46,8 +46,11 @@ const CAP = 'm-0 mt-3 text-[14px] leading-[1.5] text-muted'
 const NAV: [string, string][] = [
   ['overview', 'Overview'],
   ['problem', 'Problem'],
-  ['final', 'How it works'],
-  ['approach', 'My call'],
+  ['approach', 'Design decisions'],
+  ['iterations', 'Iterations'],
+  ['final', 'Final design'],
+  ['impact', 'Outcomes'],
+  ['next', 'What to validate'],
 ]
 
 function Img({ image, className = '', eager = false }: { image: StoryImage; className?: string; eager?: boolean }) {
@@ -86,6 +89,19 @@ function MotionStage({ image, motion }: { image: StoryImage; motion: PieceMotion
         {motion.kind === 'scroll' ? <ScrollFrame image={image} pins={motion.pins} /> : <FlowShot steps={motion.steps} label={motion.label} />}
       </div>
       <figcaption className={CAP}>{motion.kind === 'scroll' ? 'Scroll to see the full screen. Sample data.' : `${motion.label} Sample data.`}</figcaption>
+    </Reveal>
+  )
+}
+
+// An old screen: grey frame, slightly desaturated, labelled Before.
+function Grey({ image, label = 'Before', caption }: { image: StoryImage; label?: string; caption?: ReactNode }) {
+  return (
+    <Reveal as="figure" className="m-0">
+      <div className="rounded-[clamp(14px,1.6vw,22px)] bg-[#EDEDF0] p-[clamp(10px,2vw,28px)]">
+        <span className="mb-3 inline-flex rounded-full bg-[#3B3B40] px-3 py-1.5 text-[11px] leading-none font-semibold tracking-[0.1em] text-white uppercase">{label}</span>
+        <Img image={image} className="rounded-[10px] ring-1 ring-[#D9D9DE] grayscale-[0.35]" />
+      </div>
+      {caption && <figcaption className={CAP}>{caption}</figcaption>}
     </Reveal>
   )
 }
@@ -162,14 +178,31 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
               {ERP.client} {ERP.priorities}
             </p>
 
+            <h3 className={`${H3} mt-8`}>My role</h3>
+            <p className={`${BODY} mt-3`}>
+              <Text>{fact('Role')}</Text>
+            </p>
+
             <dl className="m-0 mt-8 grid gap-x-8 gap-y-5 border-y border-line py-6 min-[560px]:grid-cols-3">
-              {(['Scope', 'Platform'] as const).map((k) => (
+              {(['Scope', 'Timeline', 'Platform'] as const).map((k) => (
                 <div key={k}>
                   <dt className={`${KICK} text-muted`}>{k}</dt>
                   <dd className="m-0 mt-2 text-[15px] leading-[1.5] font-medium text-ink">
                     <Text>{fact(k)}</Text>
                   </dd>
                 </div>
+              ))}
+            </dl>
+
+            <h3 className={`${H3} mt-10`}>Design summary</h3>
+            <dl className="m-0 mt-5 grid gap-3 min-[701px]:grid-cols-3">
+              {ERP.counts.map(([n, what]) => (
+                <Reveal key={n} className="rounded-[16px] border border-line bg-white p-5">
+                  <dt className="font-title text-[clamp(24px,2.2vw,30px)] leading-none font-bold tracking-[-0.02em] text-ink">{n}</dt>
+                  <dd className="m-0 mt-3 text-[14px] leading-[1.5] text-muted">
+                    <Text>{what}</Text>
+                  </dd>
+                </Reveal>
               ))}
             </dl>
           </Section>
@@ -185,7 +218,15 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
             </p>
             <Roles roles={ERP.roles} />
 
-            <p className={`${BODY} mt-14`}>{ERP.statement}</p>
+            <Reveal className="mt-14 grid items-start gap-5 min-[701px]:grid-cols-[auto_1fr]">
+              <span aria-hidden="true" className="hidden size-16 place-items-center rounded-full bg-[var(--c-accent)] text-[26px] text-white min-[701px]:grid">
+                ◎
+              </span>
+              <div className="rounded-[20px] border border-line bg-[#F6F7F9] p-[clamp(20px,2.4vw,32px)]">
+                <p className={`${KICK} text-[var(--c-accent)]`}>Design goal</p>
+                <p className="m-0 mt-4 font-title text-[clamp(20px,2vw,26px)] leading-[1.35] font-semibold tracking-[-0.015em] text-ink">{ERP.statement}</p>
+              </div>
+            </Reveal>
 
             <h3 className={`${H3} mt-14`}>{ERP.problemsTitle}</h3>
             <ol className="m-0 mt-8 grid list-none gap-5 p-0 min-[701px]:grid-cols-3">
@@ -201,17 +242,70 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
             </ol>
           </Section>
 
+          {/* ---------- Approach: principles and the drill-down loop ---------- */}
+          <Section id="approach">
+            <h2 className={H2}>{ERP.decisionsTitle}</h2>
+            <Decisions items={ERP.decisions} />
+          </Section>
+
+          {/* ---------- Iterations ---------- */}
+          <Section id="iterations">
+            <h2 className={H2}>{ERP.rejectedTitle}</h2>
+            <p className={`${BODY} mt-6`}>
+              <Text>{ERP.rejectedIntro}</Text>
+            </p>
+            <ul className="m-0 mt-12 grid list-none gap-14 p-0">
+              {ERP.rejected.map((r) => (
+                <li key={r.title}>
+                  <h3 className={`${H3} flex items-start gap-3`}>
+                    <span>
+                      <span className="sr-only">Rejected: </span>
+                      {r.title}
+                    </span>
+                    <span aria-hidden="true">❌</span>
+                  </h3>
+                  <Reveal className="mt-4 rounded-[16px] border border-line bg-white p-5 shadow-[0_10px_30px_rgba(20,30,60,0.06)]">
+                    <p className={`${KICK} text-[var(--c-accent)]`}>What I changed</p>
+                    <p className="m-0 mt-3 text-[15px] leading-[1.6] text-ink">
+                      <Text>{r.why}</Text>
+                    </p>
+                  </Reveal>
+                  {r.image && (
+                    <div className="mt-5">
+                      <Grey image={r.image} label="Earlier version" />
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </Section>
+
           {/* ---------- Final design ---------- */}
           <Section id="final">
             <h2 className={H2}>{ERP.finalTitle}</h2>
-            <p className={`${BODY} mt-6`}>{ERP.finalIntro}</p>
+
+
+
             <ol className="m-0 mt-10 grid list-none gap-[clamp(64px,10vh,112px)] p-0">
               {ERP.pieces.map((p, i) => (
                 <li key={p.title}>
                   <h3 className={H3}>
                     {i + 1}. {p.title}
                   </h3>
-                  <p className={`${BODY} mt-4`}>{p.text}</p>
+                  <ul className="m-0 mt-5 grid gap-4 pl-5 marker:text-[#B8BCC6]">
+                    {'problem' in p && p.problem && (
+                      <li>
+                        <p className="m-0 text-[15px] leading-[1.4] font-semibold text-ink">Problem</p>
+                        <p className="m-0 mt-1 text-[16px] leading-[1.6] text-[#3B3B40]">{p.problem}</p>
+                      </li>
+                    )}
+                    <li>
+                      <p className="m-0 text-[15px] leading-[1.4] font-semibold text-ink">Solution</p>
+                      <p className="m-0 mt-1 text-[16px] leading-[1.6] text-[#3B3B40]">
+                        <Text>{p.text}</Text>
+                      </p>
+                    </li>
+                  </ul>
                   {p.image && (
                     <div className="mt-7">
                       {'motion' in p && p.motion ? <MotionStage image={p.image} motion={p.motion} /> : <Stage image={p.image} />}
@@ -222,12 +316,40 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
             </ol>
             <MoreScreens title={ERP.moreTitle} items={ERP.more} />
           </Section>
-          {/* ---------- Approach: principles and the drill-down loop ---------- */}
-          <Section id="approach">
-            <h2 className={H2}>{ERP.decisionsTitle}</h2>
-            <Decisions items={ERP.decisions} plainTrade />
+
+          {/* ---------- Impact: dark panel, counts from the designs only ---------- */}
+          <Section id="impact">
+            <h2 className={H2}>{ERP.outcomesTitle}</h2>
+            <p className={`${BODY} mt-6`}>{ERP.outcomesIntro}</p>
+
+            <Reveal className="mt-8 overflow-hidden rounded-[22px] bg-[#14161C] text-white">
+              <div className="p-[clamp(22px,3vw,40px)]">
+                <p className={`${KICK} text-white/55`}>The same tasks in the first and final design</p>
+                <ul className="m-0 mt-6 grid list-none gap-6 p-0">
+                  {ERP.tasks.map((t) => (
+                    <li key={t.task} className="grid gap-3 min-[801px]:grid-cols-[200px_1fr_1fr] min-[801px]:gap-6">
+                      <p className="m-0 text-[16px] leading-[1.4] font-semibold">{t.task}</p>
+                      <p className="m-0 text-[14px] leading-[1.55] text-white/60">
+                        <span className="mb-1 block text-[11px] font-semibold tracking-[0.1em] text-white/40 uppercase">Old</span>
+                        <Text>{t.before}</Text>
+                      </p>
+                      <p className="m-0 text-[14px] leading-[1.55] text-white/90">
+                        <span className="mb-1 block text-[11px] font-semibold tracking-[0.1em] text-[var(--c-pop)] uppercase">New</span>
+                        <Text>{t.after}</Text>
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           </Section>
 
+          {/* ---------- Reflection ---------- */}
+          <Section id="next">
+            <h2 className={H2}>{ERP.validateTitle}</h2>
+            <p className={`${BODY} mt-6`}>{ERP.validateIntro}</p>
+            <Validate rows={ERP.validate} />
+          </Section>
         </div>
       </main>
 

@@ -54,7 +54,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     company: 'Pulsefit',
     dates: 'Feb-Mar 2025',
     timeline: '2 months',
-    role: 'Product designer, responsible for brand, visual system and product UX.',
+    role: 'Sole product designer, responsible for brand, visual system and product UX.',
     team: 'Two Pulsefit founders (PRD and walkthrough). No developers during the design work.',
     outcome: 'Design delivered to the founders. Development began after handoff.',
     paragraphs: [
@@ -110,7 +110,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     company: 'Pulsefit',
     dates: null,
     timeline: '3 months',
-    role: 'Product designer, responsible for brand, design system, product UX and the website.',
+    role: 'Sole product designer, responsible for brand, design system, product UX and the website.',
     team: 'Sole designer. Who defined the feature scope is to be confirmed.',
     outcome: 'Design delivered.',
     paragraphs: [
@@ -291,7 +291,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     company: 'Alzyon Tech Solutions',
     dates: null,
     timeline: '2 months',
-    role: 'Product designer, responsible for UX, UI, the design system and the website.',
+    role: 'Sole product designer, responsible for UX, UI, the design system and the website.',
     team: 'Sole designer.',
     outcome: 'Design delivered [confirm].',
     paragraphs: [

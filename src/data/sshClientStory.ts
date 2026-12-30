@@ -49,7 +49,7 @@ export const SSH = {
   ),
 
   facts: [
-    ['Role', 'Product designer. I designed the whole UI from scratch.'],
+    ['Role', 'Sole product designer. I designed the whole UI from scratch.'],
     ['Scope', 'Hosts, server health, terminal, keys, files, ports and sessions'],
     ['Timeline', '3 months'],
     ['Platform', 'Desktop and laptop'],

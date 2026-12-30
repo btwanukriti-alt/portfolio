@@ -2,7 +2,7 @@
 // Every figure on the screens is made-up sample data.
 // The product name in all text is Alzyon. The screens keep Anu's original logo (her call, 2026-12-16).
 
-import type { MoreScreen } from '@/components/story/StoryParts'
+import type { Check, MoreScreen } from '@/components/story/StoryParts'
 import type { StoryImage } from './collegeErpStory'
 import type { Act } from '@/components/alzyon/Interaction'
 
@@ -98,13 +98,16 @@ const OVERNIGHT_PLAY: Act[] = [
 export const ALZ = {
   name: 'Alzyon',
   byline: 'Trading terminal by Alzyon Tech Solutions Pvt. Ltd.',
-  chip: 'Alzyon Tech Solutions, freelance, 2026',
-  title: 'A crypto trading terminal that tests an idea before you trade it',
-  lede: 'Alzyon builds a trading terminal for experienced crypto traders. The terminal puts the market on one screen: price, order flow, funding and alerts. Quant Lab is the AI workspace inside it. A trader types an idea in plain English and gets a strategy back. I designed the terminal, Quant Lab and the design system, over two months.',
+  chip: 'Product design · Trading terminal by Alzyon Tech Solutions Pvt. Ltd. · 2026',
+  title: 'Designing the UX of an AI trading terminal, from market read to tested strategy',
+  lede: 'Alzyon is a trading terminal for experienced crypto traders. I designed the experience around Quant Lab, an AI workspace where a trader can research an idea, build it into a strategy and test it.',
 
 
   facts: [
+    ['Role', 'Sole product designer. I owned UX, UI and the design system, and turned complex trading logic into flows a trader can check and trust.'],
     ['Scope', 'Trading terminal, market regime, Quant Lab, strategy library, Overnight Discoveries, alerts and journal'],
+    ['Timeline', '2 months'],
+    ['Platform', 'Desktop and mobile, with tablet layouts'],
   ] as [string, string][],
 
   // ---------- Context ----------
@@ -113,22 +116,22 @@ export const ALZ = {
 
   // ---------- Problem ----------
   oldTitle: 'Testing an idea took longer than having one',
-  oldIntro: 'Experienced traders already have charts and alerts. Checking an idea is the slow part. An idea means writing a script, running it, and comparing the results by hand.',
+  oldIntro: 'Experienced traders already have charts and alerts. Validating an idea is the slow part: writing a script, running it and comparing results by hand.',
 
-  usersTitle: 'One trader, two jobs',
-  users: 'Both groups are the same person at different hours. In the morning they read the market. At night they test a strategy.',
+  usersTitle: 'Users and their needs',
+  users: 'Both groups are experienced crypto traders. They work mainly on desktop and check the market on mobile.',
   roles: [
-    { name: 'Active traders', sees: 'The terminal', need: 'Read the whole market on one screen, then act.' },
-    { name: 'Strategy builders', sees: 'Quant Lab', need: 'Turn an idea into a strategy without writing code.' },
+    { name: 'Active traders', sees: 'The terminal', need: 'Read the market quickly and act with confidence.' },
+    { name: 'Strategy builders', sees: 'Quant Lab', need: 'Validate an idea without writing code.' },
   ],
   statement: 'Help traders find strategies that fit the market they are in today.',
 
-  problemsTitle: 'What got in the way',
+  problemsTitle: 'What slowed traders down',
   problems: [
-    { title: 'Context was split across tools', text: 'Charts, order flow, funding and alerts lived in different products.' },
-    { title: 'Testing required code', text: 'Every idea needed a script before a trader could learn anything from it.' },
-    { title: 'Results ignored market regime', text: 'A strategy that works in a calm market can fail in a wild one. One total hides the difference.' },
-    { title: 'Discovery did not scale', text: 'Finding a strategy took too long. Exploring variations meant testing them one at a time.' },
+    { title: 'Context was split across tools', text: 'Charts, order flow, funding and alerts sat in separate products.' },
+    { title: 'Validation required code', text: 'Every idea needed a script before a trader could learn anything from it.' },
+    { title: 'Results ignored market regime', text: 'A strategy that works in a calm market can fail in a volatile one. A single total hides the difference.' },
+    { title: 'Discovery did not scale', text: 'Exploring variations meant testing them one at a time.' },
   ],
 
   // ---------- Key decisions ----------
@@ -136,34 +139,34 @@ export const ALZ = {
   decisions: [
     {
       title: 'Show probability, not a verdict',
-      problem: 'Most strategies only work in some conditions. Traders judged those conditions by eye.',
-      did: 'I put a regime gauge beside the chart. It leads with the likely regime and shows the other three.',
-      why: 'One label would claim more certainty than the model has. Four probabilities let a trader disagree with it.',
-      trade: 'The gauge takes the best space in the terminal. Live trades moved below the watchlist.',
+      problem: 'Most strategies only work in certain conditions, and traders were judging those conditions by eye.',
+      did: 'I placed a regime gauge beside the chart. It leads with the most likely regime and shows the probability of the other three.',
+      why: 'A single label would overstate certainty. Probabilities let traders weigh the reading against their own judgment.',
+      trade: 'The gauge takes prime space in the terminal, so live trades move below the watchlist.',
       image: img('d1-regime.webp', 409, 'Terminal header with the regime gauge: 55% sideways, 20% reversal, 15% volatile and 10% breakout', 852),
     },
     {
-      title: "Make the AI's reading editable",
-      problem: 'Plain language is fast to write and easy for AI to misread.',
-      did: 'A typed idea becomes a strategy card, with the terms it picked up highlighted. A trader edits the card before anything runs.',
-      why: 'A mistake gets caught before the backtest, not in the results.',
-      trade: 'It adds a step before every test. Traders who know their numbers use the Form tab.',
+      title: "Make the AI's interpretation editable",
+      problem: 'Natural language is fast to write but easy for AI to misread.',
+      did: 'A typed idea compiles into a structured strategy card with the recognised terms highlighted. Traders can edit the card before they run it.',
+      why: "The card makes the AI's interpretation visible, so a mistake is caught before the backtest rather than in the results.",
+      trade: 'It adds a step before every test. Traders who already know their parameters can use the Form tab.',
       image: img('d2-card.webp', 510, 'A typed rule with its terms highlighted, compiled into a strategy definition card with Copy, Edit and Run', 902),
     },
     {
-      title: "Show the agent's work",
+      title: "Expose the agent's work",
       problem: 'Traders will not act on an answer they cannot trace.',
-      did: 'A four-step bar shows the agent fetching data, shaping it, running code and drawing the result.',
-      why: 'The steps explain the wait and show where the answer came from. A note says to check before trading.',
-      trade: 'Showing the steps also shows the slow ones. Each step needs its own feedback.',
+      did: 'A four-step progress bar shows the agent fetching data, shaping it, running code and rendering the result.',
+      why: 'Visible steps explain the wait and show where the answer came from. A note reminds traders to verify before they trade.',
+      trade: 'Exposing the process also exposes slow steps, so each one needs clear feedback.',
       image: img('d3-steps.webp', 213, 'Agent steps bar (fetching data, shaping, running sandbox, rendering) above the input, with a note to verify before trading', 902),
     },
     {
-      title: 'The same four regimes everywhere',
+      title: 'Carry regime through the whole product',
       problem: 'One headline return hides where a strategy loses money.',
-      did: 'I split backtest results by the same four regimes as the terminal. The library filters on them too.',
-      why: "One set of words runs from today's market to old results. A trader can go from the current regime to strategies that fit it.",
-      trade: 'Each regime holds fewer trades, so one result means less.',
+      did: 'I split backtest results by the same four regimes used in the terminal and carried them into the library as filters.',
+      why: 'One shared vocabulary connects the live market to past performance. Traders can go from the current regime to the strategies that suit it.',
+      trade: 'Each regime contains fewer trades, so individual results carry less statistical weight.',
       image: img('d4-split.webp', 132, 'Backtest results split into sideways, breakout, reversal and volatile', 902),
     },
   ],
@@ -174,34 +177,34 @@ export const ALZ = {
     {
       title: 'Trading terminal',
       problem: 'Context was split across tools.',
-      text: 'Chart, regime, watchlist and live trades share one screen. The chart holds the most space.',
+      text: 'Chart, regime, watchlist and live trades share one screen. The chart holds the most space, and everything else supports the read.',
       image: SHOT.terminal,
       play: TERMINAL_PLAY,
     },
     {
-      title: 'Quant Lab',
-      problem: 'Testing required code.',
-      text: 'A trader asks a question in plain language and Quant Lab runs the analysis. Research and Build are two tabs of one workspace.',
+      title: 'Quant Lab research',
+      problem: 'Validation required code.',
+      text: 'Traders ask a question in plain language and Quant Lab writes and runs the analysis. The answer reads in layers: chart, key numbers, summary, then the underlying data.',
       image: SHOT.research,
       play: RESEARCH_PLAY,
     },
     {
       title: 'Strategy build and backtest',
       problem: 'Results ignored market regime.',
-      text: 'A typed rule becomes a card, then a backtest. Key numbers lead, the equity curve follows, then the split by regime.',
+      text: 'A typed rule becomes a card the trader can check, then a backtest. Key metrics lead, followed by the equity curve and the breakdown by regime. Traders get the verdict first and the evidence straight after.',
       image: SHOT.backtest,
       play: BUILD_PLAY,
     },
     {
       title: 'Compare strategies',
-      text: 'A metrics table, an equity chart and a parameter diff on one page. Each strategy keeps its colour from table to chart.',
+      text: 'A metrics table, an equity chart and a parameter diff sit on one page. Each strategy keeps its colour from table to chart, and the diff shows which setting separates one result from another.',
       image: SHOT.compare,
       play: COMPARE_PLAY,
     },
     {
       title: 'Overnight Discoveries',
       problem: 'Discovery did not scale.',
-      text: 'A trader picks at least five coins and a timeframe, then leaves it running. In the morning there is a shortlist that passed every check.',
+      text: 'Traders choose at least five coins and a timeframe, then leave the search running. In the morning they review a shortlist of strategies that passed every check, not a log of everything tested.',
       image: SHOT.overnight,
       play: OVERNIGHT_PLAY,
     },
@@ -210,9 +213,30 @@ export const ALZ = {
   // Supporting screens, one line each.
   moreTitle: 'Supporting screens',
   more: [
-    { title: 'Strategy builder', text: 'Highlighted terms link what the trader wrote to what the system read.', image: SHOT.build },
-    { title: 'Strategy library', text: 'Saved strategies filter by regime. Paper trading starts from the card.', image: SHOT.library },
-    { title: 'Alerts', text: 'One alert can hold price, indicator and regime conditions together, so there are fewer of them.', image: SHOT.alerts },
+    { title: 'Strategy builder', text: 'Highlighted terms link what the trader wrote to what the system understood.', image: SHOT.build },
+    { title: 'Strategy library', text: 'Saved strategies filter by regime, and move to paper trading from the card.', image: SHOT.library },
+    { title: 'Alerts', text: 'Price, indicator and regime conditions combine in one alert, which reduces noise.', image: SHOT.alerts },
     { title: 'Footprint chart', text: 'Each candle opens into price levels. Amber marks the most traded one.', image: SHOT.footprint },
   ] satisfies MoreScreen[],
+
+  // ---------- What to validate ----------
+  validateTitle: 'What I would validate next',
+  validateIntro: 'Three assumptions carry this design. Each has a signal to watch and a change to make if it does not hold.',
+  validate: [
+    {
+      assumption: 'Traders read four probabilities correctly',
+      signal: 'Whether a trader can say which regime to plan for, and how sure the reading is.',
+      next: 'Lead with two regimes, the likely one and the main risk, and keep the rest one click away.',
+    },
+    {
+      assumption: 'The strategy card catches misread ideas',
+      signal: 'How often traders edit the card before the first run, and which fields they correct.',
+      next: 'Ask a clarifying question before the card is built.',
+    },
+    {
+      assumption: 'A shortlist is enough to act on in the morning',
+      signal: 'The share of shortlisted strategies that move to paper trading.',
+      next: 'Show which checks each strategy passed, beside its result.',
+    },
+  ] satisfies Check[],
 }
