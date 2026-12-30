@@ -104,7 +104,7 @@ export const ALZ = {
 
 
   facts: [
-    ['Role', 'Sole product designer. I owned UX, UI and the design system, and turned complex trading logic into flows a trader can check and trust.'],
+    ['Role', 'Product designer. I owned UX, UI and the design system, and turned complex trading logic into flows a trader can check and trust.'],
     ['Scope', 'Trading terminal, market regime, Quant Lab, strategy library, Overnight Discoveries, alerts and journal'],
     ['Timeline', '2 months'],
     ['Platform', 'Desktop and mobile, with tablet layouts'],

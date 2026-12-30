@@ -25,7 +25,7 @@ export const ZYNC = {
     ['Platform', 'iOS and Android'],
   ] as [string, string][],
   product: 'Zync is the member side of Pulsefit, a gym management platform. Gym teams run leads, plans and classes in Pulsefit. Members check in, book and train in Zync.',
-  role: 'Sole product designer, responsible for brand, visual system and product UX. I shaped how gym access and daily health tracking work together in one app.',
+  role: 'Product designer, responsible for brand, visual system and product UX. I shaped how gym access and daily health tracking work together in one app.',
 
   problemTitle: 'Gym access alone does not build a habit',
   problemIntro: 'Check-in, booking and workout plans all depend on a visit. On the days between, the app has nothing to offer, so members keep their food, water and sleep somewhere else.',

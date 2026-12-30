@@ -38,7 +38,7 @@ export const PULSEFIT = {
   lede: 'Pulsefit gives gym teams one system for leads, members and daily operations. As the first designer on the product, I shaped the MVP around one question: who needs attention today?',
 
   facts: [
-    ['Role', 'Sole product designer, responsible for brand, design system, UX and UI.'],
+    ['Role', 'Product designer, responsible for brand, design system, UX and UI.'],
     ['Scope', 'Eight product modules and the marketing website'],
     ['Timeline', '3 months, refined in 2026'],
     ['Platform', 'Desktop and laptop'],
