@@ -10,6 +10,7 @@ import { Reveal, SplitReveal } from '../Reveal'
 import Interaction, { type Act } from './Interaction'
 import ShowcaseVideo from '../ShowcaseVideo'
 import ErpSideNav from '../college/ErpSideNav'
+import { MoreScreens, Roles, Validate } from '../story/StoryParts'
 
 // Long-form Alzyon case study, on the same layout as the CLIhub and College ERP ones: a title hero with the
 // idea-to-comparison flow, a context block and users, the key decisions, the final design piece by piece on
@@ -45,6 +46,7 @@ const NAV: [string, string][] = [
   ['problem', 'Problem'],
   ['approach', 'Design decisions'],
   ['final', 'Final design'],
+  ['next', 'What to validate'],
 ]
 
 // A final screen on a tinted brand backdrop. With a play script it shows one real task on the actual
@@ -79,8 +81,6 @@ function Section({ id, children, className = '' }: { id?: string; children: Reac
     </section>
   )
 }
-
-const ROLE_TINTS = ['#E6DEFF', '#CFE0FF', '#CDEFD9']
 
 export default function AlzyonStory({ project, brand }: { project: Project; brand: Brand }) {
   const vars = {
@@ -168,25 +168,7 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
 
             <h3 className={`${H3} mt-12`}>{SSH.usersTitle}</h3>
             <p className={`${BODY} mt-3`}>{SSH.users}</p>
-            <ul className="m-0 mt-8 grid list-none gap-6 p-0 min-[701px]:grid-cols-3">
-              {SSH.roles.map((r, i) => (
-                <Reveal as="li" key={r.name} className="text-center">
-                  <span
-                    aria-hidden="true"
-                    className="mx-auto grid size-[clamp(72px,7vw,96px)] place-items-center rounded-full text-ink"
-                    style={{ background: ROLE_TINTS[i % ROLE_TINTS.length] }}
-                  >
-                    <svg viewBox="0 0 24 24" className="size-[42%]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                      <circle cx="12" cy="8" r="4" />
-                      <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-                    </svg>
-                  </span>
-                  <p className="m-0 mt-4 text-[17px] leading-[1.3] font-semibold text-ink">{r.name}</p>
-                  <p className="m-0 mt-1 text-[13px] leading-[1.4] font-medium text-[var(--c-accent)]">Sees: {r.sees}</p>
-                  <p className="m-0 mt-2 text-[15px] leading-[1.5] text-muted">{r.need}</p>
-                </Reveal>
-              ))}
-            </ul>
+            <Roles roles={SSH.roles} />
 
             <Reveal className="mt-14 grid items-start gap-5 min-[701px]:grid-cols-[auto_1fr]">
               <span aria-hidden="true" className="hidden size-16 place-items-center rounded-full bg-[var(--c-accent)] text-[26px] text-white min-[701px]:grid">
@@ -194,8 +176,7 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
               </span>
               <div className="rounded-[20px] border border-line bg-[#F6F7F9] p-[clamp(20px,2.4vw,32px)]">
                 <p className={`${KICK} text-[var(--c-accent)]`}>Design goal</p>
-                <p className="m-0 mt-4 font-title text-[clamp(20px,2vw,26px)] leading-[1.35] font-semibold tracking-[-0.015em] text-ink">“{SSH.statement}”</p>
-                <p className="m-0 mt-3 text-[13px] leading-[1.4] text-muted">{SSH.statementSource}</p>
+                <p className="m-0 mt-4 font-title text-[clamp(20px,2vw,26px)] leading-[1.35] font-semibold tracking-[-0.015em] text-ink">{SSH.statement}</p>
               </div>
             </Reveal>
 
@@ -289,28 +270,14 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
                 </li>
               ))}
             </ol>
+            <MoreScreens title={SSH.moreTitle} items={SSH.more} />
           </Section>
 
-          {/* ---------- Reflection ---------- */}
-          <Section>
-            <h2 className={H2}>What I would do differently</h2>
-            <ul className="m-0 mt-6 grid gap-3 pl-5">
-              <li className={BODY}>
-                <Text>{SSH.differently}</Text>
-              </li>
-            </ul>
-          </Section>
-
-          {/* ---------- Sources ---------- */}
-          <Section className="mt-14 border-t border-line !pt-10">
-            <h2 className={H3}>{SSH.sourcesTitle}</h2>
-            <ul className="m-0 mt-4 grid gap-2 pl-5">
-              {SSH.sources.map((x) => (
-                <li key={x} className="text-[15px] leading-[1.55] text-muted">
-                  <Text>{x}</Text>
-                </li>
-              ))}
-            </ul>
+          {/* ---------- What the design still assumes ---------- */}
+          <Section id="next">
+            <h2 className={H2}>{SSH.validateTitle}</h2>
+            <p className={`${BODY} mt-6`}>{SSH.validateIntro}</p>
+            <Validate rows={SSH.validate} />
           </Section>
         </div>
       </main>

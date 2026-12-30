@@ -1,8 +1,8 @@
 // Copy for the long-form Alzyon case study (src/components/alzyon/AlzyonStory.tsx).
-// Text in [[double brackets]] is a gap for Anu to fill: the page shows it as a marked placeholder,
-// so nothing unconfirmed reads as fact. Every figure on the screens is made-up sample data.
+// Every figure on the screens is made-up sample data.
 // The product name in all text is Alzyon. The screens keep Anu's original logo (her call, 2026-12-16).
 
+import type { Check, MoreScreen } from '@/components/story/StoryParts'
 import type { StoryImage } from './collegeErpStory'
 import type { Act } from '@/components/alzyon/Interaction'
 
@@ -53,20 +53,20 @@ const RESEARCH_PLAY: Act[] = [
 export const ALZ = {
   name: 'Alzyon',
   byline: 'Trading terminal by Alzyon Tech Solutions Pvt. Ltd.',
-  chip: 'Product design · Trading terminal by Alzyon Tech Solutions Pvt. Ltd. · [[dates]]',
+  chip: 'Product design · Trading terminal by Alzyon Tech Solutions Pvt. Ltd. · 2026',
   title: 'Designing the UX of an AI trading terminal, from market read to tested strategy',
   lede: 'Alzyon is a trading terminal for experienced crypto traders. I designed the experience around Quant Lab, an AI workspace where a trader can research an idea, build it into a strategy and test it.',
 
 
   facts: [
-    ['Role', 'Sole product designer. I owned UX, UI and the design system. The client defined the trading logic and features.'],
+    ['Role', 'Sole product designer. I owned UX, UI and the design system, and turned complex trading logic into flows a trader can check and trust.'],
     ['Scope', 'Trading terminal, market regime, Quant Lab, strategy library, Overnight Discoveries, alerts and journal'],
-    ['Timeline', '[[2 months?]]'],
+    ['Timeline', '2 months'],
     ['Platform', 'Desktop and mobile, with tablet layouts'],
   ] as [string, string][],
 
   // ---------- Context ----------
-  client: 'Alzyon combines a live trading terminal with AI research tools. The client brought the trading expertise and the feature set. My contribution was the UX: structuring dense information, designing the AI flows and making results easy to verify.',
+  client: 'Alzyon combines a live trading terminal with AI research tools. The work was to structure dense information, design the AI flows and make every result easy to verify.',
   priorities: 'Established trading terminals informed the density and layout. AI assistants such as Claude informed the conversational patterns.',
 
   // ---------- Problem ----------
@@ -80,7 +80,6 @@ export const ALZ = {
     { name: 'Strategy builders', sees: 'Quant Lab', need: 'Validate an idea without writing code.' },
   ],
   statement: 'Help traders find strategies that fit the market they are in today.',
-  statementSource: "The client's top priority: AI insight into trading strategies",
 
   problemsTitle: 'What slowed traders down',
   problems: [
@@ -99,7 +98,7 @@ export const ALZ = {
       did: 'I placed a regime gauge beside the chart. It leads with the most likely regime and shows the probability of the other three.',
       why: 'A single label would overstate certainty. Probabilities let traders weigh the reading against their own judgment.',
       trade: 'The gauge takes prime space in the terminal, so live trades move below the watchlist.',
-      image: img('d1-regime.webp', 409, 'Terminal header with the regime gauge: 55% sideways, with odds for breakout, volatile and reversal', 852),
+      image: img('d1-regime.webp', 409, 'Terminal header with the regime gauge: 55% sideways, 20% reversal, 15% volatile and 10% breakout', 852),
     },
     {
       title: "Make the AI's interpretation editable",
@@ -137,21 +136,11 @@ export const ALZ = {
       image: SHOT.terminal,
     },
     {
-      title: 'Footprint chart',
-      text: 'Each candle opens into price levels with buy and sell volume. Amber marks the most traded level, so the key price in each candle stands out.',
-      image: SHOT.footprint,
-    },
-    {
       title: 'Quant Lab research',
       problem: 'Validation required code.',
       text: 'Traders ask a question in plain language and Quant Lab writes and runs the analysis. The answer reads in layers: chart, key numbers, summary, then the underlying data.',
       image: SHOT.research,
       play: RESEARCH_PLAY,
-    },
-    {
-      title: 'Strategy builder',
-      text: 'A written rule becomes a structured strategy definition. Highlighted terms link what the trader wrote to what the system understood.',
-      image: SHOT.build,
     },
     {
       title: 'Backtest results',
@@ -160,13 +149,8 @@ export const ALZ = {
       image: SHOT.backtest,
     },
     {
-      title: 'Strategy library',
-      text: 'Saved strategies are cards that filter by regime. From any card, a trader can duplicate the strategy or move it to paper trading.',
-      image: SHOT.library,
-    },
-    {
       title: 'Compare strategies',
-      text: 'A metrics table, an equity chart and a parameter diff sit on one page. Each strategy keeps its colour across all three, so traders can link a result to the setting that caused it.',
+      text: 'A metrics table, an equity chart and a parameter diff sit on one page. Each strategy keeps its colour from table to chart, and the diff shows which setting separates one result from another.',
       image: SHOT.compare,
     },
     {
@@ -176,21 +160,35 @@ export const ALZ = {
       image: SHOT.overnight,
       extra: [SHOT.overnightRunning, SHOT.overnightResults],
     },
+  ],
+
+  // Supporting screens, one line each.
+  moreTitle: 'Supporting screens',
+  more: [
+    { title: 'Strategy builder', text: 'Highlighted terms link what the trader wrote to what the system understood.', image: SHOT.build },
+    { title: 'Strategy library', text: 'Saved strategies filter by regime, and move to paper trading from the card.', image: SHOT.library },
+    { title: 'Alerts', text: 'Price, indicator and regime conditions combine in one alert, which reduces noise.', image: SHOT.alerts },
+    { title: 'Footprint chart', text: 'Each candle opens into price levels. Amber marks the most traded one.', image: SHOT.footprint },
+  ] satisfies MoreScreen[],
+
+  // ---------- What to validate ----------
+  validateTitle: 'What I would validate next',
+  validateIntro: 'Three assumptions carry this design. Each has a signal to watch and a change to make if it does not hold.',
+  validate: [
     {
-      title: 'Alerts',
-      text: 'Alerts cover price, indicators and market regime. Conditions can be combined, which keeps alerts specific and reduces noise.',
-      image: SHOT.alerts,
+      assumption: 'Traders read four probabilities correctly',
+      signal: 'Whether a trader can say which regime to plan for, and how sure the reading is.',
+      next: 'Lead with two regimes, the likely one and the main risk, and keep the rest one click away.',
     },
-  ],
-
-  // ---------- Reflection ----------
-  differently: '[[One thing you would do differently]]',
-
-  // ---------- Sources ----------
-  sourcesTitle: 'Sources',
-  sources: [
-    'My designs for the product. All data is sample data.',
-    '[[the brief, and any client notes]]',
-    'No user research or usage data.',
-  ],
+    {
+      assumption: 'The strategy card catches misread ideas',
+      signal: 'How often traders edit the card before the first run, and which fields they correct.',
+      next: 'Ask a clarifying question before the card is built.',
+    },
+    {
+      assumption: 'A shortlist is enough to act on in the morning',
+      signal: 'The share of shortlisted strategies that move to paper trading.',
+      next: 'Show which checks each strategy passed, beside its result.',
+    },
+  ] satisfies Check[],
 }

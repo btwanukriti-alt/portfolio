@@ -1,3 +1,5 @@
+import type { Check, Decision } from '@/components/story/StoryParts'
+
 // Copy for the long-form College Group ERP case study (src/components/college/CollegeErpStory.tsx).
 // Every figure on the screens is sample data from the design.
 // Step and column counts are counted from the designs (old screens vs new), not measured with users.
@@ -35,7 +37,7 @@ const SHOT = {
 }
 
 export const ERP = {
-  chip: 'Internship project',
+  chip: 'Product design · 2025–2026',
   title: 'Redesigning a college group ERP around what needs attention',
   lede: 'The ERP reported every number but never showed which ones mattered. I redesigned finance, staff and settlements so a finance head can trace a group-level shortfall down to the batch behind it.',
 
@@ -43,11 +45,11 @@ export const ERP = {
     ['Role', 'Sole product designer, responsible for UX, UI and interaction design.'],
     ['Scope', 'Finance, staff and settlements'],
     ['Platform', 'Desktop and laptop'],
-    ['Internship', 'Aug 2025 – Apr 2026'],
+    ['Users', 'Trustees and finance heads'],
   ] as [string, string][],
 
   // ---------- Context ----------
-  product: 'The product is an ERP that runs finance, staff and settlements for a group of colleges. I worked on it during my internship.',
+  product: 'The product is an ERP that runs finance, staff and settlements for a group of colleges.',
   goals: 'The redesign had two priorities: transparency across every department, and pending fees that surface early enough to act on.',
 
   // ---------- The old way ----------
@@ -103,19 +105,25 @@ export const ERP = {
       title: 'Keep the drill-down in context',
       text: 'Opening a college slides a drawer over the dashboard instead of loading a new page. Every level uses the same layout, and earlier levels stay one click away. Users keep their place and learn the pattern once.',
       trade: 'Stacked drawers compete for width on smaller laptops, so earlier levels collapse into narrow strips.',
-      clip: true,
     },
     {
       title: 'Pair every amount with a rate',
       text: 'Pending fees are ranked by amount, with the percentage beside each bar. The amount shows where the most money is at stake. The rate shows which college is furthest behind. Either number alone could point to the wrong priority.',
       trade: 'Ranking by amount favours larger colleges, so a small college with a poor rate relies on its percentage to stand out.',
+      shots: [{ image: fimg('f1-dashboard.webp', 1440, 1996, 'Pending fees by college: a bar for each amount, with the unpaid share beside it'), rect: [334, 874, 708, 380] }],
+      caption: 'Aster Medical has the most money pending. Aster Law is furthest behind, with 45% unpaid. Sample data.',
     },
     {
       title: 'Support two routes to the same answer',
       text: 'One route goes from program straight to batch. The other adds department in between. Batches reveal which year is behind, while departments reveal who can follow up.',
       trade: 'The department route costs one more click in exchange for clear ownership.',
+      shots: [
+        { label: 'Program to batch: which year is behind', image: SHOT.f4, rect: [336, 516, 1056, 374] },
+        { label: 'Program to department: who can follow up', image: fimg('clip-dept-c.webp', 1144, 904, 'B Tech by department: Electrical Engineering has the lowest collection'), rect: [42, 504, 1060, 386] },
+      ],
+      caption: 'The same program through each route. The 2029 batch is behind, and Electrical Engineering is the department to call. Sample data.',
     },
-  ],
+  ] satisfies Decision[],
 
   // ---------- Before / after ----------
   compareTitle: 'Before and after',
@@ -200,10 +208,24 @@ export const ERP = {
     ['5 colleges', 'compared on one screen'],
   ] as [string, string][],
 
-  // ---------- Reflection ----------
-  measure: [
-    'Time to identify the batch furthest behind',
-    'How deep users drill, and where they stop',
-    'Whether the banner drives the next click',
-  ],
+  // ---------- What to validate ----------
+  validateTitle: 'What I would validate next',
+  validateIntro: 'Three assumptions carry this design. Each has a signal to watch and a change to make if it does not hold.',
+  validate: [
+    {
+      assumption: 'Stacked drawers keep people oriented',
+      signal: 'How deep people drill, and whether they step back one level or close the whole stack.',
+      next: 'Give each level its own page, with a path that stays in view.',
+    },
+    {
+      assumption: 'Naming the lowest collection speeds up the next step',
+      signal: 'Time to identify the batch furthest behind, and whether the next click follows the banner.',
+      next: 'Sort every table by collection rate, so the weakest row comes first.',
+    },
+    {
+      assumption: 'Both drill-down routes earn their place',
+      signal: 'The share of sessions that go through department.',
+      next: 'Keep one route and turn department into a filter.',
+    },
+  ] satisfies Check[],
 }

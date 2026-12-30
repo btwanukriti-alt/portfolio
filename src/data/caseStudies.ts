@@ -25,7 +25,7 @@ export type CaseStudy = {
   title: string | null
   nda?: boolean
   hook: string
-  label: 'Internship' | 'Freelance' | 'Concept'
+  label: 'Product design' | 'Freelance' | 'Concept'
   company: string | null
   dates: string | null
   timeline: string
@@ -50,7 +50,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     key: 'zync',
     title: 'Designing one member app for check-ins, classes, training and health',
     hook: 'Zync is the member-facing app for a gym management platform. I designed the brand, the visual system and every screen in two months.',
-    label: 'Internship',
+    label: 'Product design',
     company: 'Pulsefit',
     dates: 'Feb-Mar 2025',
     timeline: '2 months',
@@ -106,7 +106,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     key: 'pulsefit-crm',
     title: 'Designing a gym CRM from first enquiry to renewal',
     hook: 'Pulsefit gives gym teams one system for leads, members and daily operations. I was the first designer on the product.',
-    label: 'Internship',
+    label: 'Product design',
     company: 'Pulsefit',
     dates: null,
     timeline: '3 months',
@@ -170,7 +170,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: null,
     nda: true,
     hook: 'An SSH client that brings terminal, files and monitoring to every host.',
-    label: 'Internship',
+    label: 'Product design',
     company: null,
     dates: null,
     timeline: '3 months',
@@ -230,7 +230,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     key: 'college-erp',
     title: 'College group ERP',
     hook: 'Stacked drawers that let a college group drill from the whole group down to one batch without losing its place.',
-    label: 'Internship',
+    label: 'Product design',
     company: null,
     dates: null,
     timeline: '3 months',

@@ -9,6 +9,7 @@ import Contact from '../Contact'
 import { Reveal, SplitReveal } from '../Reveal'
 import { ScrollShot, FlowShot, type FlowStep } from '../college/ScreenMotion'
 import ErpSideNav from '../college/ErpSideNav'
+import { Decisions, MoreScreens, Roles, Validate } from '../story/StoryParts'
 
 // Long-form SSH Client case study, on the same layout as the College ERP one: a title hero with the
 // add-a-host flow, a context block and users, the key decisions, the final design piece by piece on
@@ -26,6 +27,7 @@ const NAV: [string, string][] = [
   ['problem', 'Problem'],
   ['approach', 'Design decisions'],
   ['final', 'Final design'],
+  ['next', 'What to validate'],
 ]
 
 type PieceMotion = { kind: 'scroll' } | { kind: 'flow'; label: string; steps: FlowStep[] }
@@ -66,8 +68,6 @@ function Section({ id, children, className = '' }: { id?: string; children: Reac
     </section>
   )
 }
-
-const ROLE_TINTS = ['#E6DEFF', '#CFE0FF', '#CDEFD9']
 
 export default function SshClientStory({ project, brand }: { project: Project; brand: Brand }) {
   const vars = {
@@ -147,25 +147,7 @@ export default function SshClientStory({ project, brand }: { project: Project; b
 
             <h3 className={`${H3} mt-12`}>{SSH.usersTitle}</h3>
             <p className={`${BODY} mt-3`}>{SSH.users}</p>
-            <ul className="m-0 mt-8 grid list-none gap-6 p-0 min-[701px]:grid-cols-3">
-              {SSH.roles.map((r, i) => (
-                <Reveal as="li" key={r.name} className="text-center">
-                  <span
-                    aria-hidden="true"
-                    className="mx-auto grid size-[clamp(72px,7vw,96px)] place-items-center rounded-full text-ink"
-                    style={{ background: ROLE_TINTS[i % ROLE_TINTS.length] }}
-                  >
-                    <svg viewBox="0 0 24 24" className="size-[42%]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                      <circle cx="12" cy="8" r="4" />
-                      <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-                    </svg>
-                  </span>
-                  <p className="m-0 mt-4 text-[17px] leading-[1.3] font-semibold text-ink">{r.name}</p>
-                  <p className="m-0 mt-1 text-[13px] leading-[1.4] font-medium text-[var(--c-accent)]">Sees: {r.sees}</p>
-                  <p className="m-0 mt-2 text-[15px] leading-[1.5] text-muted">{r.need}</p>
-                </Reveal>
-              ))}
-            </ul>
+            <Roles roles={SSH.roles} />
 
             <Reveal className="mt-14 grid items-start gap-5 min-[701px]:grid-cols-[auto_1fr]">
               <span aria-hidden="true" className="hidden size-16 place-items-center rounded-full bg-[var(--c-accent)] text-[26px] text-white min-[701px]:grid">
@@ -192,23 +174,7 @@ export default function SshClientStory({ project, brand }: { project: Project; b
           {/* ---------- Approach: key decisions and the click-through ---------- */}
           <Section id="approach">
             <h2 className={H2}>{SSH.decisionsTitle}</h2>
-            <ol className="m-0 mt-10 grid list-none gap-10 p-0">
-              {SSH.decisions.map((d, i) => (
-                <li key={d.title}>
-                  <div className="grid grid-cols-[3rem_1fr] gap-x-2">
-                    <span className="font-title text-[15px] leading-[1.9] font-bold text-[var(--c-accent)] tabular-nums">0{i + 1}</span>
-                    <div>
-                      <h3 className={H3}>{d.title}</h3>
-                      <p className={`${BODY} mt-3`}>{d.text}</p>
-                      <p className="m-0 mt-3 text-[15px] leading-[1.55] text-muted">
-                        <span className="font-semibold text-ink">Trade-off: </span>
-                        {d.trade}
-                      </p>
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <Decisions items={SSH.decisions} />
           </Section>
 
           {/* ---------- Final design ---------- */}
@@ -238,6 +204,14 @@ export default function SshClientStory({ project, brand }: { project: Project; b
                 </li>
               ))}
             </ol>
+            <MoreScreens title={SSH.moreTitle} items={SSH.more} />
+          </Section>
+
+          {/* ---------- What the design still assumes ---------- */}
+          <Section id="next">
+            <h2 className={H2}>{SSH.validateTitle}</h2>
+            <p className={`${BODY} mt-6`}>{SSH.validateIntro}</p>
+            <Validate rows={SSH.validate} />
           </Section>
         </div>
       </main>

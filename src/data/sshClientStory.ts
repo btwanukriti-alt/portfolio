@@ -2,6 +2,7 @@
 // Every figure on the screens is made-up sample data.
 // Counts (clicks, tabs, types) are counted from the designs, not measured with users.
 
+import type { Check, Decision, MoreScreen } from '@/components/story/StoryParts'
 import type { StoryImage } from './collegeErpStory'
 
 const F = '/case-studies/ssh-client/final'
@@ -37,7 +38,7 @@ const SHOT = {
 }
 
 export const SSH = {
-  chip: 'Internship · 2025–2026',
+  chip: 'Product design · 2025–2026',
   title: 'Designing an SSH client that unites terminal, files and server monitoring',
   lede: 'Engineers often run commands in one tool, move files in a second and monitor servers in a third. I designed a desktop SSH client that brings all three to every host.',
 
@@ -87,26 +88,47 @@ export const SSH = {
       title: 'Give terminal, files and stats equal weight',
       text: 'Engineers open a host for different reasons, so every host carries the same three actions at the same size. Connect goes straight to the terminal, because that remains the primary task.',
       trade: 'Icon-only buttons are compact but less explicit, so the host page repeats them with labels.',
+      shots: [{ image: SHOT.hosts, rect: [212, 164, 1116, 440] }],
+      caption: 'Stats, terminal and files sit in the same place on every host. Sample data.',
     },
     {
       title: 'Organise monitoring by question',
       text: 'Five tabs mirror how an engineer investigates: Overview for current state, Performance for load, Storage for capacity, Network for traffic and latency, Activity for what is running.',
       trade: 'Splitting the data can separate a warning from its cause, so Overview names the exact disk to check in Storage.',
+      shots: [{ image: SHOT.overview, rect: [212, 170, 1090, 570] }],
+      caption: 'Overview answers what is wrong now. The other four tabs answer why. Sample data.',
     },
     {
       title: 'Reserve colour for meaning',
       text: 'Purple is limited to actions. Green, amber and red are limited to status, and usage bars change at 70% and 90%.',
       trade: 'Colour alone is not accessible, so every bar also carries its value.',
+      shots: [{ image: SHOT.storage, rect: [262, 536, 980, 456] }],
+      caption: 'Three states in one table: normal, close to full and nearly full. Sample data.',
     },
     {
       title: 'Package commands for teams',
       text: 'Saved commands live in packages such as devops-kit, docked beside the terminal. A package gives a team one set to maintain, instead of a long personal list.',
       trade: 'Packages add a click over a flat list, but they hold up better as the library grows.',
+      shots: [{ image: SHOT.terminal, rect: [0, 0, 1440, 620] }],
+      caption: 'The devops-kit package open beside a live session. Sample data.',
     },
-  ],
+  ] satisfies Decision[],
+
   // ---------- Final design, piece by piece ----------
   finalTitle: 'Final design',
   pieces: [
+    {
+      title: 'Connection settings',
+      problem: 'Host setup is dense and technical.',
+      text: 'Progressive disclosure keeps the common path short. Connection and authentication come first, while agent forwarding, proxies and startup commands stay under Advanced.',
+      image: SHOT.hostAdvanced,
+      motion: flow(
+        'The tabs in the New Host form.',
+        { image: SHOT.hostFilled, note: 'Connection: where the server is', point: [977, 279, 424, 466], click: { at: [1143, 236], hl: [1092, 220, 104, 33] } },
+        { image: SHOT.hostAuth, note: 'Authentication: password or SSH key', point: [977, 468, 423, 45], click: { at: [1249, 236], hl: [1199, 220, 100, 33] } },
+        { image: SHOT.hostAdvanced, note: 'Advanced: extra connection settings', point: [966, 276, 447, 560] },
+      ),
+    },
     {
       title: 'Hosts',
       problem: 'Hosts were hard to tell apart.',
@@ -149,48 +171,40 @@ export const SSH = {
       ),
     },
     {
-      title: 'Key manager',
-      text: 'Keys, certificates, Windows Hello and FIDO2 credentials share one card pattern. Type, last use and linked hosts are visible upfront, which makes unused keys easy to spot.',
-      image: SHOT.keys,
-    },
-    {
-      title: 'Port forwarding',
-      text: 'Local, remote and dynamic tunnels share one card format. Source, destination and connection state are visible without opening it.',
-      image: SHOT.ports,
-    },
-    {
-      title: 'File transfer (SFTP)',
-      text: 'A dual-pane layout keeps local files on the left and the remote connection on the right. Recent hosts and S3 storage are one click away.',
-      image: SHOT.sftp,
-    },
-    {
       title: 'Active sessions',
       problem: 'Access was difficult to audit.',
       text: 'Sessions are grouped by day. Each row records the user, host, device, location, duration and key, so an unfamiliar session is easy to question.',
       image: SHOT.sessions,
     },
-    {
-      title: 'Connection settings',
-      problem: 'Host setup is dense and technical.',
-      text: 'Progressive disclosure keeps the common path short. Connection and authentication come first, while agent forwarding, proxies and startup commands stay under Advanced.',
-      image: SHOT.hostAdvanced,
-      motion: flow(
-        'The tabs in the New Host form.',
-        { image: SHOT.hostFilled, note: 'Connection: where the server is', point: [977, 279, 424, 466], click: { at: [1143, 236], hl: [1092, 220, 104, 33] } },
-        { image: SHOT.hostAuth, note: 'Authentication: password or SSH key', point: [977, 468, 423, 45], click: { at: [1249, 236], hl: [1199, 220, 100, 33] } },
-        { image: SHOT.hostAdvanced, note: 'Advanced: extra connection settings', point: [966, 276, 447, 560] },
-      ),
-    },
-    {
-      title: 'Groups with cloud sync',
-      text: 'Groups import hosts from AWS, DigitalOcean or Azure and can pass one SSH or Telnet login to every host inside them. Setup happens once instead of per server.',
-      image: SHOT.groupCloud,
-      motion: flow(
-        'The tabs in the New Group form.',
-        { image: SHOT.groupBasic, note: 'Basic info: label and parent group', click: { at: [1194, 241], hl: [1126, 224, 137, 34] } },
-        { image: SHOT.groupCloud, note: 'Cloud sync: AWS, DigitalOcean or Azure', point: [1006, 378, 361, 35], click: { at: [1332, 241], hl: [1270, 224, 125, 34] } },
-        { image: SHOT.groupProtocol, note: 'Protocol: one login for the whole group', point: [985, 295, 410, 380] },
-      ),
-    },
   ],
+
+  // Supporting screens, one line each.
+  moreTitle: 'Supporting screens',
+  more: [
+    { title: 'Groups with cloud sync', text: 'Hosts import from AWS, DigitalOcean or Azure, and one login covers the whole group.', image: SHOT.groupCloud },
+    { title: 'Key manager', text: 'Type, last use and linked hosts are visible upfront, so unused keys are easy to spot.', image: SHOT.keys },
+    { title: 'Port forwarding', text: 'Local, remote and dynamic tunnels share one card, with the connection state on it.', image: SHOT.ports },
+    { title: 'File transfer (SFTP)', text: 'Local files sit on the left and the remote connection on the right.', image: SHOT.sftp },
+  ] satisfies MoreScreen[],
+
+  // ---------- What to validate ----------
+  validateTitle: 'What I would validate next',
+  validateIntro: 'Three assumptions carry this design. Each has a signal to watch and a change to make if it does not hold.',
+  validate: [
+    {
+      assumption: 'Engineers recognise the three actions without labels',
+      signal: 'First-click accuracy on a host row, for terminal, files and stats.',
+      next: 'Label the actions in the row, and move tags to a second line.',
+    },
+    {
+      assumption: 'Five tabs match how engineers investigate',
+      signal: 'How many tabs someone opens before they name the cause of a slow server.',
+      next: 'Combine Performance and Activity, so load sits beside the process behind it.',
+    },
+    {
+      assumption: 'Teams will maintain shared command packages',
+      signal: 'Commands run from packages, compared with commands typed or pulled from history.',
+      next: 'Lead with recent commands, and offer to save them to a package.',
+    },
+  ] satisfies Check[],
 }

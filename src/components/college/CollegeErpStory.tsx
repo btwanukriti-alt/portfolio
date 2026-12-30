@@ -10,6 +10,7 @@ import { Reveal, SplitReveal } from '../Reveal'
 import { BeforeAfter, DrawerClip } from './ErpMotion'
 import { ScrollShot, FlowShot, type FlowStep } from './ScreenMotion'
 import ErpSideNav from './ErpSideNav'
+import { Decisions, Roles, Validate } from '../story/StoryParts'
 
 // Long-form College Group ERP case study. Structure: a colour hero with the product framed under
 // it, a "little context" block, the problem shown through role cards, a grey
@@ -30,6 +31,7 @@ const NAV: [string, string][] = [
   ['approach', 'Design decisions'],
   ['final', 'Final design'],
   ['outcomes', 'Outcomes'],
+  ['next', 'What to validate'],
 ]
 
 function Img({ image, className = '', eager = false }: { image: StoryImage; className?: string; eager?: boolean }) {
@@ -92,8 +94,6 @@ function Section({ id, children, className = '' }: { id?: string; children: Reac
     </section>
   )
 }
-
-const ROLE_TINTS = ['#FFE7A8', '#CFE0FF', '#CDEFD9']
 
 export default function CollegeErpStory({ project, brand }: { project: Project; brand: Brand }) {
   const vars = {
@@ -161,7 +161,7 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
             <p className={`${BODY} mt-3`}>{fact('Role')}</p>
 
             <dl className="m-0 mt-8 grid gap-x-8 gap-y-5 border-y border-line py-6 min-[560px]:grid-cols-3">
-              {(['Internship', 'Scope', 'Platform'] as const).map((k) => (
+              {(['Scope', 'Users', 'Platform'] as const).map((k) => (
                 <div key={k}>
                   <dt className={`${KICK} text-muted`}>{k}</dt>
                   <dd className="m-0 mt-2 text-[15px] leading-[1.5] font-medium text-ink">{fact(k)}</dd>
@@ -177,25 +177,7 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
 
             <h3 className={`${H3} mt-12`}>{ERP.usersTitle}</h3>
             <p className={`${BODY} mt-3`}>{ERP.users}</p>
-            <ul className="m-0 mt-8 grid list-none gap-6 p-0 min-[701px]:grid-cols-3">
-              {ERP.roles.map((r, i) => (
-                <Reveal as="li" key={r.name} className="text-center">
-                  <span
-                    aria-hidden="true"
-                    className="mx-auto grid size-[clamp(72px,7vw,96px)] place-items-center rounded-full text-ink"
-                    style={{ background: ROLE_TINTS[i % ROLE_TINTS.length] }}
-                  >
-                    <svg viewBox="0 0 24 24" className="size-[42%]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                      <circle cx="12" cy="8" r="4" />
-                      <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-                    </svg>
-                  </span>
-                  <p className="m-0 mt-4 text-[17px] leading-[1.3] font-semibold text-ink">{r.name}</p>
-                  <p className="m-0 mt-1 text-[13px] leading-[1.4] font-medium text-[var(--c-accent)]">Sees: {r.sees}</p>
-                  <p className="m-0 mt-2 text-[15px] leading-[1.5] text-muted">{r.need}</p>
-                </Reveal>
-              ))}
-            </ul>
+            <Roles roles={ERP.roles} />
 
             <div className="mt-14">
               <Grey image={ERP.before.finance} caption={ERP.beforeNote} />
@@ -231,31 +213,19 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
           {/* ---------- Approach: principles and the drill-down loop ---------- */}
           <Section id="approach">
             <h2 className={H2}>{ERP.decisionsTitle}</h2>
-            <ol className="m-0 mt-10 grid list-none gap-10 p-0">
-              {ERP.decisions.map((d, i) => (
-                <li key={d.title}>
-                  <div className="grid grid-cols-[3rem_1fr] gap-x-2">
-                    <span className="font-title text-[15px] leading-[1.9] font-bold text-[var(--c-accent)] tabular-nums">0{i + 1}</span>
-                    <div>
-                      <h3 className={H3}>{d.title}</h3>
-                      <p className={`${BODY} mt-3`}>{d.text}</p>
-                      <p className="m-0 mt-3 text-[15px] leading-[1.55] text-muted">
-                        <span className="font-semibold text-ink">Trade-off: </span>
-                        {d.trade}
-                      </p>
+            <Decisions
+              items={ERP.decisions}
+              media={{
+                0: (
+                  <div className="mt-7">
+                    <div className="rounded-[clamp(14px,1.6vw,22px)] bg-[linear-gradient(160deg,var(--c-accent),var(--c-deep))] p-[clamp(10px,2.6vw,36px)]">
+                      <DrawerClip />
                     </div>
+                    <p className={CAP}>Click a college, then a program, then a department. Sample data.</p>
                   </div>
-                  {'clip' in d && d.clip && (
-                    <div className="mt-8">
-                      <div className="rounded-[clamp(14px,1.6vw,22px)] bg-[linear-gradient(160deg,var(--c-accent),var(--c-deep))] p-[clamp(10px,2.6vw,36px)]">
-                        <DrawerClip />
-                      </div>
-                      <p className={CAP}>Click a college, then a program, then a department. Sample data.</p>
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ol>
+                ),
+              }}
+            />
           </Section>
 
           {/* ---------- Final design ---------- */}
@@ -329,15 +299,13 @@ export default function CollegeErpStory({ project, brand }: { project: Project; 
                 </ul>
               </div>
             </Reveal>
+          </Section>
 
-            <h3 className={`${H3} mt-10`}>What I would measure next</h3>
-            <ul className="m-0 mt-4 grid gap-2 pl-5">
-              {ERP.measure.map((m) => (
-                <li key={m} className={BODY}>
-                  {m}
-                </li>
-              ))}
-            </ul>
+          {/* ---------- What the design still assumes ---------- */}
+          <Section id="next">
+            <h2 className={H2}>{ERP.validateTitle}</h2>
+            <p className={`${BODY} mt-6`}>{ERP.validateIntro}</p>
+            <Validate rows={ERP.validate} />
           </Section>
         </div>
       </main>
