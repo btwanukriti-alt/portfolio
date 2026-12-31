@@ -38,11 +38,11 @@ export const PROJECTS: Project[] = [
     title: 'College Group ERP',
     name: 'College Group ERP',
     description:
-      "A group-level ERP for college trusts and admin staff, with one dashboard and role-based access.",
+      'Finance, staff and settlements for a group of colleges, redesigned around what needs attention.',
     role: 'Sole Designer',
     timeline: '3 months',
     problem:
-      "A college group had no way to see all its colleges at once. The redesign puts them on one dashboard, with access set by role.",
+      'Finance heads could see totals but not where the shortfall was. I redesigned the ERP so they can trace it from the group down to a single batch.',
     card: posterOf('college-erp'),
     hero: '/case-studies/college-erp/hero-v2.jpg',
     showcase: '/showcase/college-erp.html?embed&v=6',
@@ -83,11 +83,11 @@ export const PROJECTS: Project[] = [
     title: 'SSH Client',
     name: 'SSH Client',
     description:
-      "A multi-platform SSH client with saved commands, live server stats and an AI terminal assistant.",
+      'An SSH client that brings terminal, files and monitoring to every host.',
     role: 'Sole Designer',
     timeline: '3 months',
     problem:
-      "A sysadmin managing 40 servers shouldn't need to remember 400 commands. I designed it to remember them, and to write the next one on request.",
+      'Engineers switched tools to run commands, move files and monitor servers. I designed one client that gives all three equal weight.',
     card: posterOf('ssh-client'),
     hero: caseStudyImage('ssh-client'),
     showcase: '/showcase/ssh-client.html?embed&v=10',

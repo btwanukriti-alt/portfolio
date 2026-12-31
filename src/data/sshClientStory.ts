@@ -2,6 +2,7 @@
 // Every figure on the screens is made-up sample data.
 // Counts (clicks, tabs, types) are counted from the designs, not measured with users.
 
+import type { Decision, MoreScreen } from '@/components/story/StoryParts'
 import type { StoryImage } from './collegeErpStory'
 
 const F = '/case-studies/ssh-client/final'
@@ -15,12 +16,13 @@ const flow = (label: string, ...steps: Step[]) => ({ kind: 'flow' as const, labe
 
 const SHOT = {
   hosts: img('p01-hosts.webp', 936, 'Hosts list with group, tags and status for each server'),
-  overview: img('p02-overview.webp', 1454, 'API Gateway overview: host info, health now, metadata and checks'),
+  overview: img('p02-overview.webp', 1454, 'API Gateway overview: host info, current usage, metadata and checks'),
   performance: img('p03-performance.webp', 1400, 'Performance tab: CPU usage over the day, usage per core and RAM'),
   storage: img('p04-storage.webp', 1106, 'Storage tab: totals and each mount point with a usage bar'),
   network: img('p05-network.webp', 1143, 'Network tab: download and upload rates, latency and open ports'),
   activity: img('p06-activity.webp', 1401, 'Activity tab: processes, services and system logs'),
   terminal: img('p07-terminal.webp', 936, 'Terminal with the command packages panel on the right'),
+  files: img('p22-files.webp', 936, 'File explorer of API Gateway: folder list on the left, files on the right'),
   keys: img('p08-keys.webp', 936, 'Key manager with keys, certificates, Windows Hello and FIDO2 keys'),
   ports: img('p09-ports.webp', 936, 'Port forwarding cards with local, remote and dynamic tunnels'),
   sftp: img('p10-sftp.webp', 936, 'SFTP: local files on the left, quick connect and recent hosts on the right'),
@@ -36,148 +38,144 @@ const SHOT = {
 }
 
 export const SSH = {
-  chip: 'Internship · 2025–2026',
-  title: 'An SSH client that shows a server’s health before you open a terminal',
-  lede: 'I designed an SSH client for desktop. Next to hosts, keys and files, it shows the health of every server.',
+  chip: 'Product design · 2025–2026',
+  title: 'An SSH client with terminal, files and server stats on every host',
+  lede: 'Engineers use this desktop app to manage many servers. They run commands, move files and check a server without changing tools. I designed the whole interface, over three months.',
 
   heroFlow: flow(
-    'Adding a host, then opening its stats.',
-    { image: SHOT.newHost, note: 'Add a host from one side panel', click: { at: [1188, 324], hl: [979, 300, 420, 47] } },
-    { image: SHOT.hostFilled, note: 'Address, port, label, tags and group', click: { at: [1348, 887], hl: [1287, 866, 123, 40] } },
-    { image: SHOT.hostCreated, note: 'The host is ready', click: { at: [269, 379], hl: [255, 365, 30, 30] } },
-    { image: SHOT.overview, note: 'Its health opens first' },
+    'Adding a host and connecting to its terminal.',
+    { image: SHOT.newHost, note: 'Add a host from the side panel', click: { at: [1188, 324], hl: [979, 300, 420, 47] } },
+    { image: SHOT.hostFilled, note: 'Fill in the address, label, tags and group', click: { at: [1348, 887], hl: [1287, 866, 123, 40] } },
+    { image: SHOT.hostCreated, note: 'Click Connect', click: { at: [510, 380], hl: [466, 363, 88, 33] } },
+    { image: SHOT.terminal, note: 'The terminal opens' },
   ),
 
   facts: [
-    ['Role', 'Product designer. I designed the whole UI from scratch.'],
-    ['Scope', 'Hosts, server health, terminal, keys, files, ports and sessions'],
-    ['Timeline', '3 months'],
+    ['Scope', 'Hosts, terminal, files, monitoring, keys, ports and sessions'],
     ['Platform', 'Desktop and laptop'],
-    ['Status', 'Design phase complete'],
   ] as [string, string][],
 
   // ---------- Context ----------
-  client: 'The product is an SSH client for people who manage many servers.',
+  client: 'The app keeps servers in groups. Each one has its own terminal, file explorer and stats page. Established SSH clients gave me the conventions engineers already know.',
 
   // ---------- Problem ----------
-  oldTitle: 'Connecting was easy. Knowing a server’s state was not.',
-  oldIntro: 'Most SSH clients handle hosts, keys and files well. To check a server’s health, you still type commands or open a separate monitoring tool.',
+  oldTitle: 'Managing a server meant leaving the terminal',
+  oldIntro: 'SSH clients handle the connection well. Moving files and checking a server often happen in other tools, and every switch breaks the flow.',
 
-  usersTitle: 'Who uses it',
-  users: 'People who look after servers. They work on a desktop or laptop.',
+  usersTitle: 'Users and their needs',
+  users: 'Three groups work on the same hosts. Each one opens a host for a different reason.',
   roles: [
-    { name: 'Developers', sees: 'Their own hosts', need: 'Connect fast and run the same commands again.' },
-    { name: 'DevOps and sysadmins', sees: 'Every host', need: 'Find the server that needs attention.' },
+    { name: 'Developers', sees: 'Their own hosts', need: 'Connect fast and reuse commands.' },
+    { name: 'DevOps and sysadmins', sees: 'Every host', need: 'Spot and fix the server that needs attention.' },
     { name: 'Team leads', sees: 'Sessions and keys', need: 'Know who is connected, and with which key.' },
   ],
-  statement: 'Show the state of a server before someone types a command.',
-  statementSource: 'The idea behind the product',
+  statement: 'The goal was one place to run commands, move files and check a server.',
 
-  problemsTitle: 'What was missing',
+  problemsTitle: 'What made this hard',
   problems: [
-    { title: 'Health took commands', text: 'To see disk, memory or load, you ran df, free or top on each server.' },
-    { title: 'Warnings were easy to miss', text: 'A full disk showed up when something failed, not before.' },
-    { title: 'Team scripts were loose', text: 'Saved commands were single snippets. A team’s scripts had no shared home.' },
-    { title: 'Access was hard to check', text: 'It was hard to see who was connected, from where, and with which key.' },
+    { title: 'Hosts were hard to tell apart', text: 'In a flat list, engineers match a name or an IP address to the right server from memory.' },
+    { title: 'Monitoring sat behind commands', text: 'Checking disk, memory or load meant a command on each server, and raw output to read.' },
+    { title: 'Team knowledge was scattered', text: 'Commands were saved one by one, with no structure for a team to share and maintain.' },
+    { title: 'Access was hard to check', text: 'There was no quick way to see who was connected, from where and with which key.' },
   ],
 
   // ---------- Key decisions ----------
-  decisionsTitle: 'Key decisions',
+  decisionsTitle: 'Key design decisions',
   decisions: [
     {
-      title: 'A host opens on its stats',
-      text: 'Clicking the stats button on a host opens its overview, not a terminal. The terminal is one click away in the same header.',
-      trade: 'People who only want a shell use the terminal button on the host row instead.',
+      title: 'Give terminal, files and stats equal weight',
+      text: 'Engineers open a host for different reasons, so every host carries the same three actions at the same size. Connect goes straight to the terminal, because that is the main task.',
+      trade: 'Icon buttons save space but say less, so the host page repeats them with labels.',
+      shots: [{ image: SHOT.hosts, rect: [212, 164, 1116, 440] }],
+      caption: 'Stats, terminal and files sit in the same place on every host. Sample data.',
     },
     {
-      title: 'Five tabs, one question each',
-      text: 'Overview asks if it is healthy. Performance asks if it is busy. Storage asks if it is full. Network asks if traffic and latency look normal. Activity asks what is running.',
-      trade: 'A warning and its detail can sit on different tabs. The disk warning on Overview points to Storage.',
+      title: 'Organise monitoring by question',
+      text: 'Each of the five tabs answers one question. Overview shows the current state, Performance the load, Storage the capacity, Network the traffic and Activity what is running.',
+      trade: 'Tabs can separate a warning from its cause, so Overview names the exact disk to check in Storage.',
+      shots: [{ image: SHOT.overview, rect: [212, 170, 1090, 570] }],
+      caption: 'Overview answers what is wrong now. The other four tabs answer why. Sample data.',
     },
     {
-      title: 'Colour only for status',
-      text: 'Purple is for actions. Green, amber and red are for health. Usage bars turn amber at 70% and red at 90%.',
-      trade: 'Colour alone is not enough for everyone. So every bar also shows its number.',
+      title: 'Reserve colour for meaning',
+      text: 'Purple is limited to actions. Green, amber and red are limited to status, and usage bars change at 70% and 90%.',
+      trade: 'Colour alone does not work for everyone, so every bar also carries its value.',
+      shots: [{ image: SHOT.storage, rect: [262, 536, 980, 456] }],
+      caption: 'Three states in one table: normal, close to full and nearly full. Sample data.',
     },
     {
-      title: 'Commands live in packages',
-      text: 'Saved commands are grouped into packages, like devops-kit. The packages sit next to the terminal.',
-      trade: 'A command takes one more click to reach than in a flat list.',
+      title: 'Package commands for teams',
+      text: 'Saved commands live in packages such as devops-kit, docked beside the terminal. A package gives a team one set to maintain, instead of a long personal list.',
+      trade: 'A package adds one click over a flat list. It pays off as the library grows.',
+      shots: [{ image: SHOT.terminal, rect: [0, 0, 1440, 620] }],
+      caption: 'The devops-kit package open beside a live session. Sample data.',
     },
-  ],
+  ] satisfies Decision[],
+
   // ---------- Final design, piece by piece ----------
-  finalTitle: 'Final design, piece by piece',
+  finalTitle: 'Final design',
   pieces: [
     {
-      title: 'Hosts',
-      problem: 'Every server looked the same in a list.',
-      text: 'Each host shows its address, group, tags and status. Stats, terminal and files open from the row.',
-      image: SHOT.hosts,
-    },
-    {
-      title: 'Server health in five tabs',
-      problem: 'Health took commands.',
-      text: 'One click on stats opens the host. Each tab answers one question, and the numbers agree across tabs.',
-      image: SHOT.overview,
+      title: 'Connection settings',
+      text: 'Connection and authentication come first. Agent forwarding, proxies and startup commands stay under Advanced, so the common path is short.',
+      image: SHOT.hostAdvanced,
       motion: flow(
-        'From the hosts list through all five health tabs.',
-        { image: SHOT.hosts, note: 'Hosts: open stats for API Gateway', click: { at: [1148, 321], hl: [214, 287, 1111, 66] } },
-        { image: SHOT.overview, note: 'Overview: is it healthy right now?', point: [264, 597, 983, 143], click: { at: [537, 291], hl: [443, 268, 187, 56] } },
-        { image: SHOT.performance, note: 'Performance: CPU, load and memory', point: [299, 540, 916, 73], click: { at: [756, 291], hl: [664, 268, 187, 56] } },
-        { image: SHOT.storage, note: 'Storage: the root disk is 96% full', point: [298, 613, 909, 60], click: { at: [959, 291], hl: [835, 268, 187, 56] } },
-        { image: SHOT.network, note: 'Network: traffic since boot and latency', point: [941, 428, 315, 89], click: { at: [1170, 268], hl: [1098, 245, 253, 56] } },
-        { image: SHOT.activity, note: 'Activity: busiest processes, services and logs', point: [277, 475, 459, 394] },
+        'The tabs in the New Host form.',
+        { image: SHOT.hostFilled, note: 'Connection: where the server is', point: [977, 279, 424, 466], click: { at: [1143, 236], hl: [1092, 220, 104, 33] } },
+        { image: SHOT.hostAuth, note: 'Authentication: password or SSH key', point: [977, 468, 423, 45], click: { at: [1249, 236], hl: [1199, 220, 100, 33] } },
+        { image: SHOT.hostAdvanced, note: 'Advanced: extra connection settings', point: [966, 276, 447, 560] },
       ),
     },
     {
-      title: 'Terminal and command packages',
-      problem: 'Team scripts were loose.',
-      text: 'Packages of saved commands sit next to the terminal. Ask AI is in the corner.',
+      title: 'Hosts',
+      text: 'Group, tags and live status tell hosts apart. Stats, terminal and files open from the same row.',
+      image: SHOT.hosts,
+      motion: flow(
+        'The three actions on every host.',
+        { image: SHOT.hosts, note: 'Click the terminal button', click: { at: [1189, 321], hl: [1173, 306, 32, 30] } },
+        { image: SHOT.terminal, note: 'Terminal: run commands' },
+        { image: SHOT.hosts, note: 'Click the files button', click: { at: [1230, 321], hl: [1214, 306, 32, 30] } },
+        { image: SHOT.files, note: 'Files: browse the folders on the server' },
+        { image: SHOT.hosts, note: 'Click the stats button', click: { at: [1149, 321], hl: [1133, 306, 32, 30] } },
+        { image: SHOT.overview, note: 'Stats: see the server details and usage', point: [264, 597, 983, 143] },
+      ),
+    },
+    {
+      title: 'Terminal and saved commands',
+      text: 'Command packages, history and an AI assistant sit beside the session. A command can be found and run without leaving the terminal.',
       image: SHOT.terminal,
     },
     {
-      title: 'Key manager',
-      text: 'Keys, certificates, Windows Hello and FIDO2 keys sit in one place. Each card shows its type, last use and hosts.',
-      image: SHOT.keys,
+      title: 'File explorer',
+      text: 'Every host has its own file explorer with a folder tree, search and grid or list views. It uses a pattern engineers know from their desktop.',
+      image: SHOT.files,
     },
     {
-      title: 'Port forwarding',
-      text: 'Each tunnel shows its type and its ports. A green dot means it is connected.',
-      image: SHOT.ports,
-    },
-    {
-      title: 'SFTP',
-      text: 'Local files sit on the left. Connect to a host or S3 storage on the right.',
-      image: SHOT.sftp,
+      title: 'Server stats',
+      text: 'Load, memory, storage, network and processes need no command. Each tab opens with a summary, then the detail.',
+      image: SHOT.overview,
+      motion: flow(
+        'The five tabs of the stats page.',
+        { image: SHOT.overview, note: 'Overview: host details and current usage', point: [264, 597, 983, 143], click: { at: [537, 291], hl: [443, 268, 187, 56] } },
+        { image: SHOT.performance, note: 'Performance: CPU, load and memory', point: [299, 540, 916, 73], click: { at: [756, 291], hl: [664, 268, 187, 56] } },
+        { image: SHOT.storage, note: 'Storage: the root disk is 96% full', point: [298, 613, 909, 60], click: { at: [959, 291], hl: [835, 268, 187, 56] } },
+        { image: SHOT.network, note: 'Network: total traffic and latency', point: [941, 428, 315, 89], click: { at: [1170, 268], hl: [1098, 245, 253, 56] } },
+        { image: SHOT.activity, note: 'Activity: processes, services and logs', point: [277, 475, 459, 394] },
+      ),
     },
     {
       title: 'Active sessions',
-      problem: 'Access was hard to check.',
-      text: 'Sessions are grouped by day. Each row shows the user, host, device, location, time and key.',
+      text: 'Sessions are grouped by day. Each row records the user, host, device, location, duration and key, so an unfamiliar session is easy to question.',
       image: SHOT.sessions,
     },
-    {
-      title: 'Connection settings',
-      problem: 'A host needs more than an address.',
-      text: 'Four tabs keep the form short. Authentication takes a password or an SSH key. Advanced holds agent forwarding, Mosh, a startup command, host chaining and a proxy.',
-      image: SHOT.hostAdvanced,
-      motion: flow(
-        'The New Host tabs, one by one.',
-        { image: SHOT.hostFilled, note: 'Connection: where the server is', point: [977, 279, 424, 466], click: { at: [1143, 236], hl: [1092, 220, 104, 33] } },
-        { image: SHOT.hostAuth, note: 'Authentication: password or SSH key', point: [977, 468, 423, 45], click: { at: [1249, 236], hl: [1199, 220, 100, 33] } },
-        { image: SHOT.hostAdvanced, note: 'Advanced: forwarding, Mosh, jump hosts and proxy', point: [966, 276, 447, 560] },
-      ),
-    },
-    {
-      title: 'Groups with cloud sync',
-      text: 'A group can pull its hosts from AWS, DigitalOcean or Azure. It also sets one SSH and Telnet login for every host inside it.',
-      image: SHOT.groupCloud,
-      motion: flow(
-        'The New Group tabs, one by one.',
-        { image: SHOT.groupBasic, note: 'Basic info: label and parent group', click: { at: [1194, 241], hl: [1126, 224, 137, 34] } },
-        { image: SHOT.groupCloud, note: 'Cloud sync: AWS, DigitalOcean or Azure', point: [1006, 378, 361, 35], click: { at: [1332, 241], hl: [1270, 224, 125, 34] } },
-        { image: SHOT.groupProtocol, note: 'Protocol: one login for the whole group', point: [985, 295, 410, 380] },
-      ),
-    },
   ],
+
+  // Supporting screens, one line each.
+  moreTitle: 'Supporting screens',
+  more: [
+    { title: 'Groups with cloud sync', text: 'Hosts import from AWS, DigitalOcean or Azure, and one login covers the whole group.', image: SHOT.groupCloud },
+    { title: 'Key manager', text: 'Type, last use and linked hosts are visible upfront, so unused keys are easy to spot.', image: SHOT.keys },
+    { title: 'Port forwarding', text: 'Local, remote and dynamic tunnels share one card, with the connection state on it.', image: SHOT.ports },
+    { title: 'File transfer (SFTP)', text: 'Local files sit on the left and the remote connection on the right.', image: SHOT.sftp },
+  ] satisfies MoreScreen[],
 }

@@ -17,7 +17,6 @@ export type Rect = [x: number, y: number, w: number, h: number]
 export type Shot = { image: StoryImage; rect?: Rect; label?: string }
 export type Decision = { title: string; text: string; trade: string; shots?: Shot[]; caption?: string }
 export type Role = { name: string; sees: string; need: string }
-export type Check = { assumption: string; signal: string; next: string }
 export type MoreScreen = { title: string; text: string; image: StoryImage; rect?: Rect }
 
 // One part of a screen, large enough to read.
@@ -108,26 +107,5 @@ export function MoreScreens({ title, items }: { title: string; items: readonly M
         ))}
       </ul>
     </div>
-  )
-}
-
-// What the design still assumes, how to check it, and what would change if it is wrong.
-export function Validate({ rows }: { rows: readonly Check[] }) {
-  return (
-    <ol className="m-0 mt-8 grid list-none border-t border-line p-0">
-      {rows.map((r) => (
-        <Reveal as="li" key={r.assumption} className="grid gap-x-8 gap-y-4 border-b border-line py-7 min-[701px]:grid-cols-[1.25fr_1fr_1fr]">
-          <p className="m-0 font-title text-[18px] leading-[1.35] font-semibold tracking-[-0.01em] text-ink">{r.assumption}</p>
-          <div>
-            <p className={`${KICK} text-[var(--c-accent)]`}>Signal</p>
-            <p className="m-0 mt-2.5 text-[15px] leading-[1.55] text-[#3B3B40]">{r.signal}</p>
-          </div>
-          <div>
-            <p className={`${KICK} text-muted`}>If it fails</p>
-            <p className="m-0 mt-2.5 text-[15px] leading-[1.55] text-[#3B3B40]">{r.next}</p>
-          </div>
-        </Reveal>
-      ))}
-    </ol>
   )
 }

@@ -108,7 +108,7 @@ export const GALLERIES: Record<string, GalleryConfig> = {
     images: [
       { src: '/case-studies/ssh-client/v3-01-logo.jpg', width: 2400, height: 1470, alt: 'The product mark on a construction grid, and its clear space', caption: 'One mark: a security ring around a hub.' },
       { src: '/case-studies/ssh-client/v2-02-add-host.jpg', width: 2400, height: 2657, alt: 'Two host cards and the New Host panel above the full hosts screen', caption: 'All servers as cards.' },
-      { src: '/case-studies/ssh-client/v2-03-health.jpg', width: 2400, height: 2645, alt: 'The network and security insights cards above the full host overview', caption: 'Check a server’s health.' },
+      { src: '/case-studies/ssh-client/v2-03-health.jpg', width: 2400, height: 2645, alt: 'The network and security insights cards above the full host overview', caption: 'See a server’s stats.' },
       { src: '/case-studies/ssh-client/v2-04-keys.jpg', width: 2400, height: 1499, alt: 'Select host, export key and connection successful, linked in order', caption: 'Send a key to a server.' },
       { src: '/case-studies/ssh-client/v2-05-terminal.jpg', width: 2400, height: 2850, alt: 'The saved command and Ask AI panels above the full terminal screen', caption: 'Run saved commands.' },
       { src: '/case-studies/ssh-client/v2-06-sessions.jpg', width: 2400, height: 942, alt: 'The active sessions table grouped by day', caption: 'See who is connected.' },

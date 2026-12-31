@@ -9,6 +9,7 @@ import Contact from '../Contact'
 import { Reveal, SplitReveal } from '../Reveal'
 import { ScrollShot, FlowShot, type FlowStep } from '../college/ScreenMotion'
 import ErpSideNav from '../college/ErpSideNav'
+import { Decisions, MoreScreens, Roles } from '../story/StoryParts'
 
 // Long-form SSH Client case study, on the same layout as the College ERP one: a title hero with the
 // add-a-host flow, a context block and users, the key decisions, the final design piece by piece on
@@ -24,7 +25,7 @@ const BACKDROP = 'rounded-[clamp(14px,1.6vw,22px)] bg-[linear-gradient(160deg,va
 const NAV: [string, string][] = [
   ['overview', 'Overview'],
   ['problem', 'Problem'],
-  ['approach', 'Approach'],
+  ['approach', 'Design decisions'],
   ['final', 'Final design'],
 ]
 
@@ -66,8 +67,6 @@ function Section({ id, children, className = '' }: { id?: string; children: Reac
     </section>
   )
 }
-
-const ROLE_TINTS = ['#E6DEFF', '#CFE0FF', '#CDEFD9']
 
 export default function SshClientStory({ project, brand }: { project: Project; brand: Brand }) {
   const vars = {
@@ -121,16 +120,13 @@ export default function SshClientStory({ project, brand }: { project: Project; b
 
           {/* ---------- First, a little context ---------- */}
           <Section id="overview">
-            <h2 className={H2}>First, a little context</h2>
+            <h2 className={H2}>Project overview</h2>
 
             <h3 className={`${H3} mt-10`}>About the product</h3>
             <p className={`${BODY} mt-3`}>{SSH.client}</p>
 
-            <h3 className={`${H3} mt-8`}>My role</h3>
-            <p className={`${BODY} mt-3`}>{fact('Role')}</p>
-
-            <dl className="m-0 mt-8 grid gap-x-8 gap-y-5 border-y border-line py-6 min-[560px]:grid-cols-2 min-[901px]:grid-cols-4">
-              {(['Scope', 'Timeline', 'Platform', 'Status'] as const).map((k) => (
+            <dl className="m-0 mt-8 grid gap-x-8 gap-y-5 border-y border-line py-6 min-[560px]:grid-cols-2">
+              {(['Scope', 'Platform'] as const).map((k) => (
                 <div key={k}>
                   <dt className={`${KICK} text-muted`}>{k}</dt>
                   <dd className="m-0 mt-2 text-[15px] leading-[1.5] font-medium text-ink">{fact(k)}</dd>
@@ -147,36 +143,9 @@ export default function SshClientStory({ project, brand }: { project: Project; b
 
             <h3 className={`${H3} mt-12`}>{SSH.usersTitle}</h3>
             <p className={`${BODY} mt-3`}>{SSH.users}</p>
-            <ul className="m-0 mt-8 grid list-none gap-6 p-0 min-[701px]:grid-cols-3">
-              {SSH.roles.map((r, i) => (
-                <Reveal as="li" key={r.name} className="text-center">
-                  <span
-                    aria-hidden="true"
-                    className="mx-auto grid size-[clamp(72px,7vw,96px)] place-items-center rounded-full text-ink"
-                    style={{ background: ROLE_TINTS[i % ROLE_TINTS.length] }}
-                  >
-                    <svg viewBox="0 0 24 24" className="size-[42%]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                      <circle cx="12" cy="8" r="4" />
-                      <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-                    </svg>
-                  </span>
-                  <p className="m-0 mt-4 text-[17px] leading-[1.3] font-semibold text-ink">{r.name}</p>
-                  <p className="m-0 mt-1 text-[13px] leading-[1.4] font-medium text-[var(--c-accent)]">Sees: {r.sees}</p>
-                  <p className="m-0 mt-2 text-[15px] leading-[1.5] text-muted">{r.need}</p>
-                </Reveal>
-              ))}
-            </ul>
+            <Roles roles={SSH.roles} />
 
-            <Reveal className="mt-14 grid items-start gap-5 min-[701px]:grid-cols-[auto_1fr]">
-              <span aria-hidden="true" className="hidden size-16 place-items-center rounded-full bg-[var(--c-accent)] text-[26px] text-white min-[701px]:grid">
-                ◎
-              </span>
-              <div className="rounded-[20px] border border-line bg-[#F6F7F9] p-[clamp(20px,2.4vw,32px)]">
-                <p className={`${KICK} text-[var(--c-accent)]`}>Core problem statement</p>
-                <p className="m-0 mt-4 font-title text-[clamp(20px,2vw,26px)] leading-[1.35] font-semibold tracking-[-0.015em] text-ink">{SSH.statement}</p>
-                <p className="m-0 mt-3 text-[13px] leading-[1.4] text-muted">{SSH.statementSource}</p>
-              </div>
-            </Reveal>
+            <p className={`${BODY} mt-14`}>{SSH.statement}</p>
 
             <h3 className={`${H3} mt-14`}>{SSH.problemsTitle}</h3>
             <ol className="m-0 mt-8 grid list-none gap-4 p-0 min-[701px]:grid-cols-2">
@@ -193,23 +162,7 @@ export default function SshClientStory({ project, brand }: { project: Project; b
           {/* ---------- Approach: key decisions and the click-through ---------- */}
           <Section id="approach">
             <h2 className={H2}>{SSH.decisionsTitle}</h2>
-            <ol className="m-0 mt-10 grid list-none gap-10 p-0">
-              {SSH.decisions.map((d, i) => (
-                <li key={d.title}>
-                  <div className="grid grid-cols-[3rem_1fr] gap-x-2">
-                    <span className="font-title text-[15px] leading-[1.9] font-bold text-[var(--c-accent)] tabular-nums">0{i + 1}</span>
-                    <div>
-                      <h3 className={H3}>{d.title}</h3>
-                      <p className={`${BODY} mt-3`}>{d.text}</p>
-                      <p className="m-0 mt-3 text-[15px] leading-[1.55] text-muted">
-                        <span className="font-semibold text-ink">Trade-off: </span>
-                        {d.trade}
-                      </p>
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <Decisions items={SSH.decisions} plainTrade />
           </Section>
 
           {/* ---------- Final design ---------- */}
@@ -221,24 +174,14 @@ export default function SshClientStory({ project, brand }: { project: Project; b
                   <h3 className={H3}>
                     {i + 1}. {p.title}
                   </h3>
-                  <ul className="m-0 mt-5 grid gap-4 pl-5 marker:text-[#B8BCC6]">
-                    {'problem' in p && p.problem && (
-                      <li>
-                        <p className="m-0 text-[15px] leading-[1.4] font-semibold text-ink">Problem identified</p>
-                        <p className="m-0 mt-1 text-[16px] leading-[1.6] text-[#3B3B40]">{p.problem}</p>
-                      </li>
-                    )}
-                    <li>
-                      <p className="m-0 text-[15px] leading-[1.4] font-semibold text-ink">What I did</p>
-                      <p className="m-0 mt-1 text-[16px] leading-[1.6] text-[#3B3B40]">{p.text}</p>
-                    </li>
-                  </ul>
+                  <p className={`${BODY} mt-4`}>{p.text}</p>
                   <div className="mt-7">
                     <Stage image={p.image} motion={'motion' in p ? p.motion : undefined} />
                   </div>
                 </li>
               ))}
             </ol>
+            <MoreScreens title={SSH.moreTitle} items={SSH.more} />
           </Section>
         </div>
       </main>
