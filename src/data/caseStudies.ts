@@ -285,8 +285,8 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     key: 'jaadu',
-    title: 'Designing the UX of an AI trading terminal, from market read to tested strategy',
-    hook: 'Alzyon helps crypto traders read the market and test strategies with AI. I led the UX across desktop, laptop and mobile.',
+    title: 'An AI platform where crypto traders test an idea before they trade it',
+    hook: 'Alzyon is an intelligence layer for crypto traders: charting, AI research and round-the-clock monitoring in one place.',
     label: 'Freelance',
     company: 'Alzyon Tech Solutions',
     dates: null,

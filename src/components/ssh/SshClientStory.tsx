@@ -9,7 +9,7 @@ import Contact from '../Contact'
 import { Reveal, SplitReveal } from '../Reveal'
 import { ScrollShot, FlowShot, type FlowStep } from '../college/ScreenMotion'
 import ErpSideNav from '../college/ErpSideNav'
-import { Decisions, MoreScreens, Roles } from '../story/StoryParts'
+import { AllWork, Decisions, MoreScreens, Roles } from '../story/StoryParts'
 
 // Long-form SSH Client case study, on the same layout as the College ERP one: a title hero with the
 // add-a-host flow, a context block and users, the key decisions, the final design piece by piece on
@@ -83,7 +83,8 @@ export default function SshClientStory({ project, brand }: { project: Project; b
       <SiteHeader />
 
       {/* ---------- Hero: title on the page, then the intro video from the work card ---------- */}
-      <header className="px-[var(--gutter)] pt-[clamp(132px,18vh,180px)] text-center">
+      <header className="px-[var(--gutter)] pt-[104px] min-[1200px]:pt-[clamp(132px,18vh,180px)] text-center">
+        <AllWork />
         <Reveal as="p" className={`${KICK} text-muted`}>{SSH.chip}</Reveal>
         <SplitReveal as="h1" className="m-0 mx-auto mt-5 max-w-[20ch] font-title text-[clamp(34px,4.6vw,64px)] leading-[1.06] font-bold tracking-[-0.035em] text-ink text-balance" text={SSH.title} />
         <Reveal as="p" className="m-0 mx-auto mt-5 max-w-[56ch] text-[clamp(17px,1.4vw,20px)] leading-[1.5] text-muted" delay={150}>
@@ -111,13 +112,6 @@ export default function SshClientStory({ project, brand }: { project: Project; b
         </aside>
 
         <div className="mx-auto w-full max-w-[860px] min-w-0">
-          <Link
-            href="/#work"
-            className="mt-10 inline-block text-[15px] leading-none font-medium text-muted no-underline hover:text-ink focus-visible:rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent min-[1200px]:hidden"
-          >
-            ← All work
-          </Link>
-
           {/* ---------- First, a little context ---------- */}
           <Section id="overview">
             <h2 className={H2}>Project overview</h2>

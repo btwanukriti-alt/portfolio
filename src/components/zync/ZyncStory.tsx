@@ -10,7 +10,7 @@ import ShowcaseVideo from '../ShowcaseVideo'
 import { Reveal, SplitReveal } from '../Reveal'
 import PhonePlay from './PhonePlay'
 import ErpSideNav from '../college/ErpSideNav'
-import { BODY, CAP, H2, H3, KICK, Roles } from '../story/StoryParts'
+import { AllWork, BODY, CAP, H2, H3, KICK, Roles } from '../story/StoryParts'
 
 // Long-form Zync case study, on the same layout as the other four: overview, problem, key decisions with the
 // part of the app each one shaped, the final design and what to validate. Phones sit on the soft project
@@ -94,7 +94,8 @@ export default function ZyncStory({ project, brand }: { project: Project; brand:
     <div className="min-h-screen overflow-x-clip bg-paper" style={vars}>
       <SiteHeader />
 
-      <header className="px-[var(--gutter)] pt-[clamp(132px,18vh,180px)] text-center">
+      <header className="px-[var(--gutter)] pt-[104px] min-[1200px]:pt-[clamp(132px,18vh,180px)] text-center">
+        <AllWork />
         <SplitReveal as="h1" className="m-0 mx-auto mt-5 max-w-[20ch] font-title text-[clamp(34px,4.6vw,64px)] leading-[1.06] font-bold tracking-[-0.035em] text-ink text-balance" text={ZYNC.title} />
         <Reveal as="p" className="m-0 mx-auto mt-5 max-w-[56ch] text-[clamp(17px,1.4vw,20px)] leading-[1.5] text-muted" delay={150}>
           {ZYNC.lede}
@@ -121,13 +122,6 @@ export default function ZyncStory({ project, brand }: { project: Project; brand:
         </aside>
 
         <div className="mx-auto w-full max-w-[860px] min-w-0">
-          <Link
-            href="/#work"
-            className="mt-10 inline-block text-[15px] leading-none font-medium text-muted no-underline hover:text-ink focus-visible:rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent min-[1200px]:hidden"
-          >
-            ← All work
-          </Link>
-
           <Section id="overview">
             <h2 className={H2}>Project overview</h2>
             <h3 className={`${H3} mt-10`}>About the product</h3>

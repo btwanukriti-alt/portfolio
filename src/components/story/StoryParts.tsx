@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { StoryImage } from '@/data/collegeErpStory'
 import { Reveal } from '../Reveal'
@@ -18,6 +19,18 @@ export type Shot = { image: StoryImage; rect?: Rect; label?: string }
 export type Decision = { title: string; text: string; trade: string; shots?: Shot[]; caption?: string }
 export type Role = { name: string; sees: string; need: string }
 export type MoreScreen = { title: string; text: string; image: StoryImage; rect?: Rect }
+
+// Above the title on phones and tablets. From 1200px the side column has its own button.
+export function AllWork() {
+  return (
+    <Link
+      href="/#work"
+      className="mb-9 flex w-fit items-center rounded-full border border-line bg-white px-4 py-3 text-[14px] leading-none font-semibold text-ink no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent min-[1200px]:hidden"
+    >
+      ← All work
+    </Link>
+  )
+}
 
 // One part of a screen, large enough to read.
 export function Crop({ image, rect }: { image: StoryImage; rect?: Rect }) {

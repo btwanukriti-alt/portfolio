@@ -11,7 +11,7 @@ import { Reveal, SplitReveal } from '../Reveal'
 import { FlowShot, type FlowStep } from '../college/ScreenMotion'
 import ScrollFrame, { type Pins } from './ScrollFrame'
 import ErpSideNav from '../college/ErpSideNav'
-import { Decisions, MoreScreens, Roles } from '../story/StoryParts'
+import { AllWork, Decisions, MoreScreens, Roles } from '../story/StoryParts'
 
 // Long-form Pulsefit (gym CRM) case study, built on the College ERP layout: a hero with the intro
 // video, a "little context" block with outcome cards, the problem through role cards and numbered
@@ -113,7 +113,8 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
       <SiteHeader />
 
       {/* ---------- Hero: title on the page, then the intro video from the work card ---------- */}
-      <header className="px-[var(--gutter)] pt-[clamp(132px,18vh,180px)] text-center">
+      <header className="px-[var(--gutter)] pt-[104px] min-[1200px]:pt-[clamp(132px,18vh,180px)] text-center">
+        <AllWork />
         <Reveal as="p" className={`${KICK} text-muted`}>
           <Text>{ERP.chip}</Text>
         </Reveal>
@@ -146,13 +147,6 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
         </aside>
 
         <div className="mx-auto w-full max-w-[860px] min-w-0">
-          <Link
-            href="/#work"
-            className="mt-10 inline-block text-[15px] leading-none font-medium text-muted no-underline hover:text-ink focus-visible:rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent min-[1200px]:hidden"
-          >
-            ← All work
-          </Link>
-
           {/* ---------- First, a little context ---------- */}
           <Section id="overview">
             <h2 className={H2}>Project overview</h2>

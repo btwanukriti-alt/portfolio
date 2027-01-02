@@ -11,6 +11,15 @@ const F = '/case-studies/alzyon/final'
 const img = (file: string, height: number, alt: string, width = 1440): StoryImage => ({ src: `${F}/${file}`, width, height, alt })
 
 
+export type Feature = {
+  name: string
+  title: string
+  text: string
+  image: StoryImage
+  play: Act[]
+  details: { title: string; text: string; image: StoryImage }[]
+}
+
 const SHOT = {
   terminal: img('a01-terminal.webp', 900, 'Trading terminal: chart, market regime gauge, watchlist and live trades'),
   working: img('a02-research-working.webp', 901, 'Quant Lab research: the agent shows each step while it works'),
@@ -95,124 +104,123 @@ const OVERNIGHT_PLAY: Act[] = [
   { k: 'hover', cam: [470, 90, 1410, 540], at: [700, 330], box: [493, 254, 928, 512], note: 'The funnel shows how many candidates each check removed.', hold: 3000 },
 ]
 
+// Product facts and wording come from the product's own website (read 2027-01-02) and from Anu.
 export const ALZ = {
   name: 'Alzyon',
-  byline: 'Trading terminal by Alzyon Tech Solutions Pvt. Ltd.',
   chip: 'Alzyon Tech Solutions, freelance, 2026',
-  title: 'A crypto trading terminal that tests an idea before you trade it',
-  lede: 'Alzyon builds a trading terminal for experienced crypto traders. The terminal puts the market on one screen: price, order flow, funding and alerts. Quant Lab is the AI workspace inside it. A trader types an idea in plain English and gets a strategy back. I designed the terminal, Quant Lab and the design system, over two months.',
+  title: 'An AI platform where crypto traders test an idea before they trade it',
+  lede: 'Alzyon is an intelligence layer for crypto traders. It brings professional charting, AI research and round-the-clock market monitoring into one place. I designed the entire product, its website and its motion.',
 
-
-  facts: [
-    ['Scope', 'Trading terminal, market regime, Quant Lab, strategy library, Overnight Discoveries, alerts and journal'],
+  // ---------- Overview ----------
+  aboutTitle: 'About the product',
+  about: [
+    'Alzyon has two sides. The terminal shows what the market is doing now. Quant Lab shows whether a trading idea would have worked.',
+    'In Quant Lab, a trader types an idea in plain English. They get back a full strategy, tested on past data, with its win rate and returns. It is saved to a library, where they can compare it with others later.',
+  ],
+  madeTitle: 'What I designed',
+  made: [
+    ['Product', "Terminal, Quant Lab, trader's journal, chatbot and alerts"],
+    ['Website', 'The marketing website'],
+    ['System', 'The design system and motion design'],
+    ['Timeline', '2 months'],
   ] as [string, string][],
 
-  // ---------- Context ----------
-  client: 'Alzyon combines a live trading terminal with AI research tools. The work was to structure dense information, design the AI flows and make every result easy to verify.',
-  priorities: 'Established trading terminals informed the density and layout. AI assistants such as Claude informed the conversational patterns.',
-
   // ---------- Problem ----------
-  oldTitle: 'Testing an idea took longer than having one',
-  oldIntro: 'Experienced traders already have charts and alerts. Checking an idea is the slow part. An idea means writing a script, running it, and comparing the results by hand.',
-
-  usersTitle: 'One trader, two jobs',
-  users: 'Both groups are the same person at different hours. In the morning they read the market. At night they test a strategy.',
-  roles: [
-    { name: 'Active traders', sees: 'The terminal', need: 'Read the whole market on one screen, then act.' },
-    { name: 'Strategy builders', sees: 'Quant Lab', need: 'Turn an idea into a strategy without writing code.' },
-  ],
-  statement: 'Help traders find strategies that fit the market they are in today.',
-
-  problemsTitle: 'What got in the way',
+  problemTitle: 'The problem',
+  problemIntro: 'A trading idea is easy to have and hard to prove. Without proof, a trade is a guess.',
   problems: [
-    { title: 'Context was split across tools', text: 'Charts, order flow, funding and alerts lived in different products.' },
-    { title: 'Testing required code', text: 'Every idea needed a script before a trader could learn anything from it.' },
-    { title: 'Results ignored market regime', text: 'A strategy that works in a calm market can fail in a wild one. One total hides the difference.' },
-    { title: 'Discovery did not scale', text: 'Finding a strategy took too long. Exploring variations meant testing them one at a time.' },
+    { title: 'Everything was in pieces', text: 'Charts, alerts, notes and research sat in separate tools. Traders had to put the picture together themselves.' },
+    { title: 'Testing an idea needed code', text: 'A trader who could not write a script had no simple way to check an idea.' },
+    { title: 'The market never closes', text: 'Crypto trades day and night. One person cannot watch all of it.' },
+    { title: 'One result hid the detail', text: 'A strategy can do well in a calm market and fail in a volatile one. A single number does not show that.' },
   ],
 
-  // ---------- Key decisions ----------
-  decisionsTitle: 'Key design decisions',
-  decisions: [
-    {
-      title: 'Show probability, not a verdict',
-      problem: 'Most strategies only work in some conditions. Traders judged those conditions by eye.',
-      did: 'I put a regime gauge beside the chart. It leads with the likely regime and shows the other three.',
-      why: 'One label would claim more certainty than the model has. Four probabilities let a trader disagree with it.',
-      trade: 'The gauge takes the best space in the terminal. Live trades moved below the watchlist.',
-      image: img('d1-regime.webp', 409, 'Terminal header with the regime gauge: 55% sideways, 20% reversal, 15% volatile and 10% breakout', 852),
-    },
-    {
-      title: "Make the AI's reading editable",
-      problem: 'Plain language is fast to write and easy for AI to misread.',
-      did: 'A typed idea becomes a strategy card, with the terms it picked up highlighted. A trader edits the card before anything runs.',
-      why: 'A mistake gets caught before the backtest, not in the results.',
-      trade: 'It adds a step before every test. Traders who know their numbers use the Form tab.',
-      image: img('d2-card.webp', 510, 'A typed rule with its terms highlighted, compiled into a strategy definition card with Copy, Edit and Run', 902),
-    },
-    {
-      title: "Show the agent's work",
-      problem: 'Traders will not act on an answer they cannot trace.',
-      did: 'A four-step bar shows the agent fetching data, shaping it, running code and drawing the result.',
-      why: 'The steps explain the wait and show where the answer came from. A note says to check before trading.',
-      trade: 'Showing the steps also shows the slow ones. Each step needs its own feedback.',
-      image: img('d3-steps.webp', 213, 'Agent steps bar (fetching data, shaping, running sandbox, rendering) above the input, with a note to verify before trading', 902),
-    },
-    {
-      title: 'The same four regimes everywhere',
-      problem: 'One headline return hides where a strategy loses money.',
-      did: 'I split backtest results by the same four regimes as the terminal. The library filters on them too.',
-      why: "One set of words runs from today's market to old results. A trader can go from the current regime to strategies that fit it.",
-      trade: 'Each regime holds fewer trades, so one result means less.',
-      image: img('d4-split.webp', 132, 'Backtest results split into sideways, breakout, reversal and volatile', 902),
-    },
+  usersTitle: 'Who it is for',
+  users: 'Experienced crypto traders, with two questions.',
+  roles: [
+    { name: 'The terminal', sees: 'Watching the market', need: 'What is happening right now?' },
+    { name: 'Quant Lab', sees: 'Testing an idea', need: 'Would this have worked?' },
   ],
 
-  // ---------- Final design, piece by piece ----------
-  finalTitle: 'Final design',
-  pieces: [
+  // ---------- Features, in the order a trader meets them ----------
+  featuresTitle: 'From an idea to a tested strategy',
+  featuresIntro: 'Five features, in the order a trader uses them.',
+  features: [
     {
-      title: 'Trading terminal',
-      problem: 'Context was split across tools.',
-      text: 'Chart, regime, watchlist and live trades share one screen. The chart holds the most space.',
+      name: 'Trading terminal',
+      title: 'Read the market on one screen',
+      text: 'Chart, market regime, watchlist and live trades sit together. The chart gets the most space.',
       image: SHOT.terminal,
       play: TERMINAL_PLAY,
+      details: [
+        {
+          title: 'Odds, not a verdict',
+          text: 'The gauge shows the most likely market regime and the chance of the other three. A trader can weigh it instead of just trusting it.',
+          image: img('d1-regime.webp', 409, 'Regime gauge: 55% sideways, 20% reversal, 15% volatile and 10% breakout', 852),
+        },
+      ],
     },
     {
-      title: 'Quant Lab',
-      problem: 'Testing required code.',
-      text: 'A trader asks a question in plain language and Quant Lab runs the analysis. Research and Build are two tabs of one workspace.',
+      name: 'Quant Lab: Research',
+      title: 'Ask the market a question',
+      text: 'A trader asks in plain English. Quant Lab pulls the data and answers with a chart, key numbers and a short summary.',
       image: SHOT.research,
       play: RESEARCH_PLAY,
+      details: [
+        {
+          title: 'The work stays visible',
+          text: 'Four steps show what the AI is doing while it runs, so the answer does not appear from nowhere.',
+          image: img('d3-steps.webp', 213, 'Progress steps: fetching data, shaping, running sandbox, rendering', 902),
+        },
+      ],
     },
     {
-      title: 'Strategy build and backtest',
-      problem: 'Results ignored market regime.',
-      text: 'A typed rule becomes a card, then a backtest. Key numbers lead, the equity curve follows, then the split by regime.',
+      name: 'Quant Lab: Build and backtest',
+      title: 'Turn an idea into a strategy with a win rate',
+      text: 'The typed idea becomes a set of rules. Quant Lab tests them on past data and returns the win rate, total return and drawdown.',
       image: SHOT.backtest,
       play: BUILD_PLAY,
+      details: [
+        {
+          title: 'Check the rules first',
+          text: 'The card shows how the AI understood the idea. A trader can edit it before the test runs.',
+          image: img('d2-card.webp', 510, 'A typed rule turned into a strategy card with Copy, Edit and Run', 902),
+        },
+        {
+          title: 'See where it works',
+          text: 'Results are split by market regime, so a weak spot does not hide inside one total.',
+          image: img('d4-split.webp', 132, 'Backtest results split into sideways, breakout, reversal and volatile', 902),
+        },
+      ],
     },
     {
-      title: 'Compare strategies',
-      text: 'A metrics table, an equity chart and a parameter diff on one page. Each strategy keeps its colour from table to chart.',
+      name: 'Quant Lab: Library',
+      title: 'Compare strategies side by side',
+      text: 'Every saved strategy keeps its results. Compare puts them in one table and one chart, and each strategy keeps its colour in both.',
       image: SHOT.compare,
       play: COMPARE_PLAY,
+      details: [],
     },
     {
-      title: 'Overnight Discoveries',
-      problem: 'Discovery did not scale.',
-      text: 'A trader picks at least five coins and a timeframe, then leaves it running. In the morning there is a shortlist that passed every check.',
+      name: 'Quant Lab: Overnight Discoveries',
+      title: 'Keep searching after the trader logs off',
+      text: 'A trader picks at least five coins and a timeframe. Hundreds of strategies are tested overnight, and only the ones that pass every check are left in the morning.',
       image: SHOT.overnight,
       play: OVERNIGHT_PLAY,
+      details: [],
     },
-  ],
+  ] satisfies Feature[],
 
-  // Supporting screens, one line each.
-  moreTitle: 'Supporting screens',
+  moreTitle: 'Also in the product',
   more: [
-    { title: 'Strategy builder', text: 'Highlighted terms link what the trader wrote to what the system read.', image: SHOT.build },
-    { title: 'Strategy library', text: 'Saved strategies filter by regime. Paper trading starts from the card.', image: SHOT.library },
-    { title: 'Alerts', text: 'One alert can hold price, indicator and regime conditions together, so there are fewer of them.', image: SHOT.alerts },
+    { title: "Trader's journal", text: 'Notes on each trade open beside the chart, tagged by coin and market regime.', image: img('j1-journal.webp', 1024, "Trader's Diary panel with two entries beside the chart", 1640) },
+    { title: 'AI chatbot', text: 'A trader can ask about a point on the chart, or pick a suggested question.', image: img('j2-ask.webp', 775, 'The chart prompt with suggested questions, and the same prompt while it reads the chart', 1240) },
+    { title: 'Alerts', text: 'One alert can combine price, indicator and regime conditions.', image: SHOT.alerts },
     { title: 'Footprint chart', text: 'Each candle opens into price levels. Amber marks the most traded one.', image: SHOT.footprint },
   ] satisfies MoreScreen[],
+
+  // ---------- Website, system and motion ----------
+  beyondTitle: 'Beyond the product',
+  beyond: 'I also designed the marketing website and the motion for the product. One design system runs through all of it, so the website and the app look like the same brand.',
+  website: img('w1-website.webp', 894, 'The marketing website: the headline, a waitlist button and the terminal below', 1430),
 }

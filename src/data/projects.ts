@@ -66,13 +66,13 @@ export const PROJECTS: Project[] = [
   {
     slug: 'alzyon',
     title: 'Alzyon',
-    name: 'AI Trading Terminal',
+    name: 'AI Trading Platform',
     description:
-      'An AI trading terminal that takes crypto traders from market read to tested strategy.',
+      'An AI platform where crypto traders research, test and compare strategies.',
     role: 'Sole Designer',
     timeline: '2 months',
     problem:
-      'Testing a trading idea meant writing code. I designed the UX of an AI workspace where traders describe an idea, check it and test it.',
+      'A trading idea is easy to have and hard to prove. I designed a platform where traders describe an idea in plain English and get a tested strategy back.',
     card: posterOf('alzyon'),
     hero: caseStudyImage('jaadu'),
     showcase: '/showcase/jaadu.html?embed&v=5',
