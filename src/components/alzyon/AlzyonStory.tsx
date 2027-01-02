@@ -66,7 +66,9 @@ function Section({ id, children, className = '' }: { id?: string; children: Reac
 
 // Diagrams of how the terminal's panels share the space. The heights are parts of the side column.
 const PANELS = ['Asset info', 'Regime', 'Watchlist', 'Trades']
-const HEIGHTS: Record<Layout['side'], number[]> = { open: [5, 4, 4, 5], resized: [3, 3, 9, 3], peek: [5, 4, 4, 5] }
+// Icons in the same order: info, gauge, list, trades.
+const ICONS = ['M8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12ZM8 7.5V11M8 5.2v.1', 'M2 11.5a6 6 0 0 1 12 0M8 11.5 10.5 7.5', 'M5.5 4H14M5.5 8H14M5.5 12H14M2.3 4h.1M2.3 8h.1M2.3 12h.1', 'M5 13V3M2.5 5.5 5 3l2.5 2.5M11 3v10M8.5 10.5 11 13l2.5-2.5']
+const HEIGHTS: Record<Layout['side'], number[]> = { open: [5, 4, 4, 5], resized: [3, 3, 9, 3], peek: [] }
 
 function Layouts({ items }: { items: Layout[] }) {
   return (
@@ -74,19 +76,35 @@ function Layouts({ items }: { items: Layout[] }) {
       {items.map((l) => (
         <li key={l.label}>
           <div className="relative flex aspect-[16/11] gap-1.5 overflow-hidden rounded-[12px] bg-[var(--c-soft)] p-2.5" aria-hidden="true">
-            <div className="flex flex-1 items-center justify-center rounded-[6px] bg-white text-[13px] font-semibold text-ink">Chart</div>
-            {l.side === 'peek' && <div className="w-1.5 rounded-full bg-[var(--c-accent)]" />}
-            <div className={`flex w-[36%] flex-col gap-1.5 ${l.side === 'peek' ? 'absolute inset-y-2.5 right-5 rounded-[8px] bg-white p-1 shadow-[0_8px_24px_rgba(4,10,30,0.25)]' : ''}`}>
-              {PANELS.map((p, i) => (
-                <div
-                  key={p}
-                  style={{ flexGrow: HEIGHTS[l.side][i], flexBasis: 0 }}
-                  className={`flex min-h-0 items-center justify-center rounded-[6px] text-[12px] leading-none font-medium ${l.side === 'resized' && i === 2 ? 'bg-[var(--c-accent)] text-white' : 'bg-[color-mix(in_srgb,var(--c-accent)_16%,white)] text-ink'}`}
-                >
-                  {p}
+            <div className={`flex flex-1 items-center rounded-[6px] bg-white text-[13px] font-semibold text-ink ${l.side === 'peek' ? 'pl-[18%]' : 'justify-center'}`}>Chart</div>
+            {l.side === 'peek' ? (
+              <>
+                <div className="flex w-7 flex-col items-center gap-1.5 rounded-[6px] bg-white py-1.5">
+                  {ICONS.map((d, i) => (
+                    <span key={d} className={`flex size-5 items-center justify-center rounded-[5px] ${i === 1 ? 'bg-[var(--c-accent)] text-white' : 'text-ink'}`}>
+                      <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d={d} />
+                      </svg>
+                    </span>
+                  ))}
                 </div>
-              ))}
-            </div>
+                <div className="absolute top-8 right-[50px] flex h-[34%] w-[36%] items-center justify-center rounded-[6px] bg-[var(--c-accent)] text-[12px] leading-none font-medium text-white shadow-[0_8px_24px_rgba(4,10,30,0.25)]">
+                  {PANELS[1]}
+                </div>
+              </>
+            ) : (
+              <div className="flex w-[36%] flex-col gap-1.5">
+                {PANELS.map((p, i) => (
+                  <div
+                    key={p}
+                    style={{ flexGrow: HEIGHTS[l.side][i], flexBasis: 0 }}
+                    className={`flex min-h-0 items-center justify-center rounded-[6px] text-[12px] leading-none font-medium ${l.side === 'resized' && i === 2 ? 'bg-[var(--c-accent)] text-white' : 'bg-[color-mix(in_srgb,var(--c-accent)_16%,white)] text-ink'}`}
+                  >
+                    {p}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
           <p className="m-0 mt-2.5 text-[14px] leading-[1.45] text-muted">{l.label}</p>
         </li>

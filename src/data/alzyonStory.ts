@@ -190,11 +190,11 @@ export const ALZ = {
       },
       {
         title: 'Every panel can be resized',
-        text: 'The chart, asset info, regime, watchlist and trades can each be made larger or smaller, and the rest adjust to fit. In full chart view the side column collapses, and hovering over it brings the details back.',
+        text: 'The chart, asset info, regime, watchlist and trades can each be made larger or smaller, and the rest adjust to fit. In full chart view the side column shrinks to a thin strip of icons. Hovering over an icon shows only that panel.',
         layouts: [
           { label: 'Default', side: 'open' },
           { label: 'One panel resized', side: 'resized' },
-          { label: 'Full chart, hover to see details', side: 'peek' },
+          { label: 'Full chart: hovering over the regime icon shows only the regime', side: 'peek' },
         ],
       },
       {
