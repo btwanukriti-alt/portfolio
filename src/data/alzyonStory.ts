@@ -17,7 +17,7 @@ export type Feature = {
   text: string
   image: StoryImage
   play: Act[]
-  details: { title: string; text: string; image: StoryImage }[]
+  details: { title: string; text: string; image: StoryImage; small?: boolean }[]
 }
 
 export type Ground = { title: string; text: string; answer: string }
@@ -107,13 +107,22 @@ const OVERNIGHT_PLAY: Act[] = [
 ]
 
 // Product facts and wording come from the product's own website (read 2027-01-02) and from Anu.
+const ALERTS_PLAY: Act[] = [
+  { k: 'show', image: SHOT.alerts, note: 'A trader checks the alerts they have set.', hold: 1500 },
+  { k: 'hover', cam: [150, 220, 1030, 770], at: [585, 306], box: [177, 270, 1355, 342], note: 'A simple alert shows how far the price is from the target.', hold: 2400 },
+  { k: 'hover', cam: [150, 220, 1030, 770], at: [400, 402], box: [318, 372, 492, 432], note: 'Tags show which tools an alert combines.', hold: 2200 },
+  { k: 'hover', cam: [150, 220, 1030, 770], at: [570, 418], box: [512, 375, 640, 430], note: 'Two of three conditions are met.', hold: 2200 },
+  { k: 'hover', cam: [560, 350, 1440, 900], at: [1040, 683], box: [197, 655, 1335, 712], note: 'The last one is still waiting, and it can be edited here.', hold: 2600 },
+  { k: 'move', cam: null, at: [900, 620], note: 'Set to All, it fires when every condition holds at once.', hold: 1400 },
+]
+
 // Rule from Anu (2027-01-02): nothing here may be assumed. Each line is either visible on a screen, stated on
 // the product's website, told by Anu, in her resume, or backed by a public reference below.
 export const ALZ = {
   name: 'Alzyon',
   chip: 'Alzyon Tech Solutions, freelance, 2026',
   title: 'An AI platform where crypto traders test an idea before they trade it',
-  lede: 'Alzyon is an intelligence layer for crypto traders. It brings professional charting, AI research and round-the-clock market monitoring into one place. I redesigned the entire product and designed its website and motion.',
+  lede: 'Alzyon is an intelligence layer for crypto traders. It brings professional charting, AI research and round-the-clock market monitoring into one place. I designed the trading terminal, alerts, website and motion, and gave Quant Lab its interface.',
 
   // ---------- Overview ----------
   aboutTitle: 'About the product',
@@ -123,8 +132,9 @@ export const ALZ = {
   ],
   madeTitle: 'What I worked on',
   made: [
-    ['Redesigned', "Terminal, Quant Lab, trader's journal, chatbot and alerts"],
-    ['Designed', 'Marketing website, design system and motion'],
+    ['Product design', "Trading terminal, alerts, trader's journal and chatbot"],
+    ['Visual design', 'Quant Lab'],
+    ['Brand', 'Marketing website, design system and motion'],
     ['Screens', 'Desktop, tablet and mobile'],
     ['Timeline', 'June to August 2026'],
   ] as [string, string][],
@@ -162,89 +172,93 @@ export const ALZ = {
     },
   ] satisfies Ground[],
 
-  // ---------- Features, in the order of the flow ----------
-  featuresTitle: 'From an idea to a tested strategy',
-  featuresIntro: 'Five parts of the product, and the details that matter in each one.',
-  features: [
+  // ---------- Terminal and alerts: the parts Anu designed in full, so they lead (2027-01-02) ----------
+  terminal: {
+    name: 'Trading terminal',
+    title: 'Read the market on one screen',
+    text: 'The chart, the market regime, a watchlist and live trades sit together. The chart takes the most space, and everything that explains it sits in one column beside it.',
+    image: SHOT.terminal,
+    play: TERMINAL_PLAY,
+    details: [
+      {
+        title: 'The regime is beside the chart and on it',
+        text: 'The gauge shows Sideways at 55%, with the chance of the other three regimes below. The same reading is repeated on the chart.',
+        image: img('d1-regime.webp', 409, 'Regime gauge: 55% sideways, 20% reversal, 15% volatile and 10% breakout', 852),
+      },
+      {
+        title: 'Two ways to read the same chart',
+        text: 'One switch moves between normal candles and the footprint view. Timeframes, indicators and settings stay in the same bar.',
+        image: img('d11-modes.webp', 134, 'Chart bar with timeframes, indicators and a switch between OHLC and Footprint', 856),
+      },
+      {
+        title: 'Footprint opens up each candle',
+        text: 'Every candle splits into price levels with sells and buys. Amber marks the level that traded the most.',
+        image: SHOT.footprint,
+      },
+    ],
+  } satisfies Feature,
+  alertsFeature: {
+    name: 'Alerts',
+    title: 'One alert, several conditions',
+    text: 'A trader can combine price, volume, footprint, point of control and market regime in one alert. Set to All, it fires only when every condition holds at once.',
+    image: SHOT.alerts,
+    play: ALERTS_PLAY,
+    details: [
+      {
+        title: 'Built one condition at a time',
+        text: 'Each condition has its own block with a tool, a timeframe and a value. Add Condition places the next block below it.',
+        image: img('d8-create.webp', 912, 'Create Alert panel with two condition blocks, an Add Condition button and Create Alert', 598),
+        small: true,
+      },
+      {
+        title: 'Progress shows on every row',
+        text: 'The row says 2 of 3 met. Opening it shows which condition is still waiting, and each one can be edited on its own.',
+        image: img('d9-conditions.webp', 373, 'An Ethereum alert opened: two conditions met, one still active', 1178),
+      },
+      {
+        title: 'Distance to the trigger',
+        text: 'A price alert shows the target, the current price and the gap between them: 0.2% away.',
+        image: img('d10-distance.webp', 72, 'A Bitcoin alert above $70,000: now $69,840, 0.2% away', 520),
+        small: true,
+      },
+    ],
+  } satisfies Feature,
+
+  // ---------- Quant Lab: the flow already existed; Anu's part was the visual design ----------
+  labTitle: 'Quant Lab: from an idea to a tested strategy',
+  labIntro: 'Quant Lab already had its flow. My part here was the visual design.',
+  lab: [
     {
-      name: 'Trading terminal',
-      title: 'Read the market on one screen',
-      text: 'The chart, the market regime, a watchlist and live trades sit together. The chart takes the most space.',
-      image: SHOT.terminal,
-      play: TERMINAL_PLAY,
-      details: [
-        {
-          title: 'Chances, not a single label',
-          text: 'The gauge names the most likely regime and its chance. The other three regimes are listed with theirs.',
-          image: img('d1-regime.webp', 409, 'Regime gauge: 55% sideways, 20% reversal, 15% volatile and 10% breakout', 852),
-        },
-      ],
-    },
-    {
-      name: 'Quant Lab: Research',
+      name: 'Research',
       title: 'Ask the market a question',
       text: 'A trader asks in plain English. Quant Lab pulls the data and answers with a chart, key numbers and a short summary.',
       image: SHOT.research,
       play: RESEARCH_PLAY,
-      details: [
-        {
-          title: 'The work is visible',
-          text: 'Four steps light up while the AI runs: fetching data, shaping, running the sandbox and rendering.',
-          image: img('d3-steps.webp', 213, 'Progress steps: fetching data, shaping, running sandbox, rendering', 902),
-        },
-        {
-          title: 'The limit is stated',
-          text: 'A line under the prompt says Quant Lab can make mistakes and asks the trader to verify before trading.',
-          image: img('d5-limit.webp', 92, 'The prompt box with the line: Quantlab can make mistakes. Verify before trading.', 902),
-        },
-      ],
+      details: [],
     },
     {
-      name: 'Quant Lab: Build and backtest',
+      name: 'Build and backtest',
       title: 'Turn an idea into a strategy with a win rate',
       text: 'The typed idea becomes an editable strategy. Quant Lab tests it on past data and returns the win rate, total return and drawdown. A form does the same job for traders who prefer to click.',
       image: SHOT.backtest,
       play: BUILD_PLAY,
-      details: [
-        {
-          title: 'Edit the strategy before the test',
-          text: 'The idea comes back as a draft: when to enter, when to exit, how much to risk and in which market. The trader can edit it, then run the test.',
-          image: img('d2-card.webp', 510, 'A typed idea turned into a strategy card with Copy, Edit and Run', 902),
-        },
-        {
-          title: 'Results for each kind of market',
-          text: 'Sideways, breakout, reversal and volatile each get their own score, return and win rate.',
-          image: img('d4-split.webp', 132, 'Backtest results split into sideways, breakout, reversal and volatile', 902),
-        },
-      ],
+      details: [],
     },
     {
-      name: 'Quant Lab: Library',
+      name: 'Library',
       title: 'Compare strategies side by side',
       text: 'Saved strategies can be filtered by market regime. Compare puts them in one table and one chart, and each strategy keeps its colour in both.',
       image: SHOT.compare,
       play: COMPARE_PLAY,
-      details: [
-        {
-          title: 'Risk sits beside return',
-          text: 'Maximum drawdown is in the same row as return and win rate, and the best value in each column is highlighted.',
-          image: img('d7-table.webp', 241, 'Comparison table: Sharpe, return, maximum drawdown, win rate and profit factor for four strategies', 896),
-        },
-      ],
+      details: [],
     },
     {
-      name: 'Quant Lab: Overnight Discoveries',
+      name: 'Overnight Discoveries',
       title: 'Keep searching after the trader logs off',
       text: 'A trader picks at least five coins and a timeframe. Quant Lab generates strategies overnight and keeps only the ones that pass every check.',
       image: SHOT.overnight,
       play: OVERNIGHT_PLAY,
-      details: [
-        {
-          title: 'The funnel shows what was rejected',
-          text: 'In this sample, 642 strategies go in and 3 come out. Each check shows how many passed.',
-          image: img('d6-funnel.webp', 266, 'Falsification funnel: 642 generated, 128 passed the fast filter, 31 passed the regime test, 3 passed the last checks', 902),
-        },
-      ],
+      details: [],
     },
   ] satisfies Feature[],
 
@@ -252,8 +266,6 @@ export const ALZ = {
   more: [
     { title: "Trader's journal", text: 'Notes on each trade open beside the chart, tagged by coin and market regime.', image: img('j1-journal.webp', 1024, "Trader's Diary panel with two entries beside the chart", 1640) },
     { title: 'AI chatbot', text: 'A trader can ask about a point on the chart, or pick a suggested question.', image: img('j2-ask.webp', 775, 'The chart prompt with suggested questions, and the same prompt while it reads the chart', 1240) },
-    { title: 'Alerts', text: 'One alert can hold several conditions, and the row shows how many are met.', image: SHOT.alerts },
-    { title: 'Footprint chart', text: 'Each candle opens into price levels. Amber marks the most traded one.', image: SHOT.footprint },
   ] satisfies MoreScreen[],
 
   // ---------- Website, system and motion ----------

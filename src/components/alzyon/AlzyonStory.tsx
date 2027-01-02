@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import type { Project } from '@/data/projects'
 import type { Brand } from '@/data/galleries'
 import type { StoryImage } from '@/data/collegeErpStory'
-import { ALZ } from '@/data/alzyonStory'
+import { ALZ, type Feature } from '@/data/alzyonStory'
 import SiteHeader from '../SiteHeader'
 import Contact from '../Contact'
 import { Reveal, SplitReveal } from '../Reveal'
@@ -12,7 +12,7 @@ import ShowcaseVideo from '../ShowcaseVideo'
 import ErpSideNav from '../college/ErpSideNav'
 import { AllWork, MoreScreens } from '../story/StoryParts'
 
-// Alzyon case study: what it is, the problem and the market facts the product answers, then each feature playing on its real
+// Alzyon case study: what it is, the problem and the market facts the product answers, then the terminal and alerts in depth and Quant Lab, all playing on the real
 // screens with the details that matter in it, and the website and motion. Copy is in alzyonStory.ts.
 
 const H2 = 'm-0 font-title text-[clamp(28px,3vw,42px)] leading-[1.1] font-bold tracking-[-0.03em] text-ink text-balance'
@@ -25,7 +25,9 @@ const BACKDROP = 'rounded-[clamp(14px,1.6vw,22px)] bg-[linear-gradient(160deg,va
 const NAV: [string, string][] = [
   ['overview', 'Overview'],
   ['problem', 'Problem'],
-  ['features', 'Features'],
+  ['terminal', 'Trading terminal'],
+  ['alerts', 'Alerts'],
+  ['quant-lab', 'Quant Lab'],
   ['beyond', 'Website and motion'],
 ]
 
@@ -140,12 +142,42 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
             </ul>
           </Section>
 
-          {/* ---------- Features: each one plays, then shows the details that matter in it ---------- */}
-          <Section id="features">
-            <h2 className={H2}>{ALZ.featuresTitle}</h2>
-            <p className={`${BODY} mt-5`}>{ALZ.featuresIntro}</p>
-            <ol className="m-0 mt-12 grid list-none gap-[clamp(72px,11vh,120px)] p-0">
-              {ALZ.features.map((f) => (
+          {/* ---------- The terminal and alerts lead, each with its details ---------- */}
+          {([['terminal', ALZ.terminal], ['alerts', ALZ.alertsFeature]] as [string, Feature][]).map(([id, f]) => (
+            <Section key={id} id={id}>
+              <p className="m-0 mb-3 text-[15px] leading-[1.4] font-semibold text-[var(--c-accent)]">{f.name}</p>
+              <h2 className={H2}>{f.title}</h2>
+              <p className={`${BODY} mt-5`}>{f.text}</p>
+              <div className="mt-8">
+                <Stage image={f.image} play={f.play} label={f.text} />
+              </div>
+              <ul className="m-0 mt-12 grid list-none gap-12 p-0">
+                {f.details.map((d) => (
+                  <Reveal as="li" key={d.title} className={d.small ? 'grid items-center gap-x-10 gap-y-5 min-[701px]:grid-cols-2' : ''}>
+                    <div>
+                      <h3 className={H3}>{d.title}</h3>
+                      <p className={`${BODY} mt-2`}>{d.text}</p>
+                    </div>
+                    <img
+                      className={`block h-auto w-full rounded-[clamp(10px,1.2vw,16px)] ${d.small ? 'max-w-[380px] justify-self-center' : 'mt-5'}`}
+                      src={d.image.src}
+                      alt={d.image.alt}
+                      width={d.image.width}
+                      height={d.image.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </Reveal>
+                ))}
+              </ul>
+            </Section>
+          ))}
+
+          <Section id="quant-lab">
+            <h2 className={H2}>{ALZ.labTitle}</h2>
+            <p className={`${BODY} mt-5`}>{ALZ.labIntro}</p>
+            <ol className="m-0 mt-12 grid list-none gap-[clamp(56px,9vh,96px)] p-0">
+              {ALZ.lab.map((f) => (
                 <li key={f.name}>
                   <p className="m-0 text-[14px] leading-[1.4] font-semibold text-[var(--c-accent)]">{f.name}</p>
                   <h3 className="m-0 mt-2 font-title text-[clamp(22px,2vw,28px)] leading-[1.2] font-semibold tracking-[-0.02em] text-ink text-balance">{f.title}</h3>
@@ -153,19 +185,6 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
                   <div className="mt-7">
                     <Stage image={f.image} play={f.play} label={f.text} />
                   </div>
-                  {f.details.length > 0 && (
-                    <ul className="m-0 mt-8 grid list-none gap-8 p-0">
-                      {f.details.map((d) => (
-                        <Reveal as="li" key={d.title} className="grid items-center gap-x-8 gap-y-4 min-[701px]:grid-cols-[1fr_1.25fr]">
-                          <div>
-                            <p className="m-0 font-title text-[17px] leading-[1.35] font-semibold tracking-[-0.01em] text-ink">{d.title}</p>
-                            <p className="m-0 mt-1.5 text-[15px] leading-[1.6] text-[#3B3B40]">{d.text}</p>
-                          </div>
-                          <img className="block h-auto w-full rounded-[12px]" src={d.image.src} alt={d.image.alt} width={d.image.width} height={d.image.height} loading="lazy" decoding="async" />
-                        </Reveal>
-                      ))}
-                    </ul>
-                  )}
                 </li>
               ))}
             </ol>

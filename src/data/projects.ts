@@ -72,7 +72,7 @@ export const PROJECTS: Project[] = [
     role: 'Sole Designer',
     timeline: '2 months',
     problem:
-      'I redesigned a platform where crypto traders describe an idea in plain English and get a tested strategy back.',
+      'Crypto traders read the market, set alerts and test ideas in one place. I designed the terminal and alerts, and gave its strategy lab a new interface.',
     card: posterOf('alzyon'),
     hero: caseStudyImage('jaadu'),
     showcase: '/showcase/jaadu.html?embed&v=5',
