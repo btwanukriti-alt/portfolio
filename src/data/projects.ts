@@ -57,7 +57,7 @@ export const PROJECTS: Project[] = [
     role: 'Sole Designer',
     timeline: '3 months',
     problem:
-      'Gyms tracked leads on paper and missed follow-ups. I designed a CRM where every lead and member carries a clear next action.',
+      'Leads, members, plans and repairs all need follow-up. I designed a CRM where every alert carries its own action.',
     card: posterOf('gym-crm'),
     hero: caseStudyImage('gym-crm'),
     showcase: '/showcase/gym-crm.html?embed&v=3',
@@ -102,7 +102,7 @@ export const PROJECTS: Project[] = [
     role: 'Sole Designer',
     timeline: '2 months',
     problem:
-      'Members managed classes, workouts and health in separate apps. I designed one product that connects them.',
+      'Check-in, classes and workouts cover the gym visit. I proposed adding food, water and sleep tracking, so members need one app instead of two.',
     card: posterOf('zync'),
     hero: caseStudyImage('zync'),
     showcase: '/showcase/zync.html?v=5',

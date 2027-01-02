@@ -19,8 +19,8 @@ import { AllWork, BODY, CAP, H2, H3, KICK, Roles } from '../story/StoryParts'
 const NAV: [string, string][] = [
   ['overview', 'Overview'],
   ['problem', 'Problem'],
-  ['approach', 'Design decisions'],
-  ['final', 'Final design'],
+  ['approach', 'What shapes it'],
+  ['final', 'Three flows'],
 ]
 
 function Img({ image, className = '' }: { image: StoryImage; className?: string }) {

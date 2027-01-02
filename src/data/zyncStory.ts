@@ -16,54 +16,55 @@ const step = (file: string, note: string, alt: string, tap?: [number, number]): 
 
 export const ZYNC = {
   title: 'A gym member app that is useful on the days between visits',
-  lede: 'Zync is the member app for Pulsefit gyms. Members check in, book classes and track food, water and sleep. I designed it, in 2025.',
+  lede: 'Zync is the member app for Pulsefit gyms. Members use it to check in, book classes and follow workout plans. I proposed adding food, water, calorie and sleep tracking, so members need one app instead of two.',
 
   facts: [
     ['Scope', 'Brand, visual system and the product screens.'],
     ['Platform', 'iOS and Android'],
+    ['Timeline', '2 months, 2025'],
   ] as [string, string][],
-  product: 'Pulsefit is the software gym owners and front desk staff use. Zync is the app the member opens: check-in, classes, workouts, food, water and sleep in one place.',
+  product: 'Pulsefit is the software gym owners and managers use. Zync is the app the member opens: check-in, classes, workouts, food, water and sleep in one place.',
 
-  problemTitle: 'Gym access alone does not build a habit',
-  problemIntro: 'Check-in, booking and workouts all depend on a visit. Between visits the app has nothing to offer, so members keep food, water and sleep somewhere else.',
-  usersTitle: 'One member, three times of day',
-  users: 'Everyone who opens Zync is a gym member. What changes is the moment, and each moment brings a different question.',
+  problemTitle: 'One app instead of two',
+  problemIntro: 'Check-in, class booking and workout plans matter when a member is going to the gym. Food, water and sleep matter every day. My proposal was to bring both into one app.',
+  usersTitle: 'Who it is for',
+  users: 'Gym members. The design covers three moments.',
   roles: [
-    { name: 'Before a class', sees: 'Booking', need: 'Is there still a place for me?' },
-    { name: 'At the gym', sees: 'Check-in and workout', need: 'What do I do next?' },
-    { name: 'On a rest day', sees: 'Health tracking', need: 'Am I on track today?' },
+    { name: 'Before a class', sees: 'Classes', need: 'See the places left and book one' },
+    { name: 'At the gym', sees: 'Check-in and workout', need: 'Check in and start a plan' },
+    { name: 'Every day', sees: 'Tracking', need: 'Log food, water and sleep' },
   ] satisfies Role[],
-  statement: 'One app, three questions, none of them buried.',
+  statement: 'Each one has its own tab: Gym, Workout and Log. Home brings the day together.',
 
-  decisionsTitle: 'Key design decisions',
-  decisionsIntro: 'Three decisions set how the app works.',
+  decisionsTitle: 'What shapes the app',
+  decisionsIntro: 'Three ideas repeat across the screens.',
   decisions: [
     {
       title: 'Put the whole day on Home',
       text: 'Home opens on energy, steps, BMI and the next class, with check-in in the same view. One ring shows what you burned and what you ate, side by side.',
-      trade: 'Food, water and sleep moved to their own Log tab, so Home stays a summary.',
+      trade: 'Food, water and sleep have their own Log tab, so Home stays a summary.',
       caption: 'Home, and the two sides of the energy ring. Sample data.',
     },
     {
       title: 'One pattern for every tracker',
-      text: 'Food, sleep and water measure different things in different units. All three open with a ring for today and follow with the detail. A member who can read one can read them all.',
-      trade: 'A shared layout limits how specific a tracker can be, so each keeps its own colour and its own controls.',
+      text: 'Food, sleep and water measure different things in different units. All three open with one ring and follow with the detail.',
+      trade: 'Each tracker keeps its own colour and its own controls.',
       caption: 'Food, sleep and hydration on one structure. Sample data.',
     },
     {
-      title: 'Say if a class is full before I tap it',
-      text: 'Capacity and booking status sit on the class card. A full class offers a waitlist where Book would be, so it is never a dead end.',
-      trade: 'The card holds more at once, so every colour comes with words: places left, waiting or booked.',
+      title: 'The class card says if there is space',
+      text: 'Capacity and booking status sit on the class card. A full class offers a waitlist where Book would be, so there is still something to do.',
+      trade: 'Every colour comes with words: places left, waiting or booked.',
       caption: 'The same card when a class is open, full and booked. Sample data.',
     },
   ],
 
-  finalTitle: 'Final design',
-  finalIntro: 'Three flows, one screen each.',
+  finalTitle: 'Three flows',
+  finalIntro: 'Each one plays step by step on the screens.',
   pieces: [
     {
       title: 'Check in and book a class',
-      text: 'Check-in is one tap from Home, because the member is already at the desk. Classes sit in the next tab, and a booking confirms on the same card.',
+      text: 'Check-in starts from Home. Classes sit in the Gym tab, and a booking confirms on the same card.',
       play: [
         step('home', 'Tap Check in on Home', 'Home with the next class and a Check in button', [78.3, 83.3]),
         step('gym', 'Check in now is ready, with Events one tab away', 'Gym tab: visits this month, Check in now and upcoming classes', [70.8, 16.3]),
@@ -83,7 +84,7 @@ export const ZYNC = {
     },
     {
       title: 'Start a workout plan',
-      text: 'Duration, session length and level come first, because they decide whether a plan fits. The exercise list follows, and Start workout stays fixed below it.',
+      text: 'Duration, session length and level come first. The exercise list follows, and Start workout stays fixed below it.',
       play: [
         step('plans', 'Compare plans by length, session and focus', 'Workout tab with suggested plans', [90, 74]),
         step('plan', 'Read the exercises and start', 'Stretching plan with four exercises and a Start workout button'),
@@ -93,7 +94,7 @@ export const ZYNC = {
 
 
   systemTitle: 'Visual system',
-  system: 'The mark, colour and type were set before the screens. Purple means action and progress, and every other colour comes with a word.',
+  system: 'I created the mark, colours and type. Purple means action and progress, and every other colour comes with a word.',
 
   shot: {
     home: phone('phone-home.webp', 'Home: calories burned, steps, BMI and the next class with a Check in button'),

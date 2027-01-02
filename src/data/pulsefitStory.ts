@@ -34,56 +34,46 @@ const btnAt = (x: number, w: number, y = 110, h = 42): Click => ({ at: [x + w / 
 export const PULSEFIT = {
   chip: 'Product design · Pulsefit · 2024–2025',
   title: 'Designing a gym CRM from first enquiry to renewal',
-  lede: 'Pulsefit is software for gyms. Owners, managers and front desk staff use it to track leads, members, plans and payments. I was the first designer on it, from 2024 to 2025. It starts with one question: who needs a call today?',
+  lede: 'Pulsefit is software for running a gym: leads, members, plans, staff and equipment. I was the first designer on it. I created the logo and design system, then designed the CRM and the marketing website.',
 
   facts: [
-    ['Scope', 'Eight modules: leads, members, plans, staff, communication, equipment, workouts and the dashboard, plus the marketing website.'],
+    ['Scope', 'Logo, design system, 24 CRM flows and the marketing website.'],
     ['Platform', 'Desktop and laptop.'],
   ] as [string, string][],
 
   // ---------- Context ----------
-  client: 'Pulsefit covers sales, memberships and daily operations in one place.',
+  client: 'Pulsefit covers sales, memberships and daily work. A person starts as a lead, joins on a plan and later comes up for renewal, all in one product. Gym owners and managers use it.',
   priorities: '',
 
   // ---------- The problem ----------
-  oldTitle: 'Gym data should say what to do next',
-  oldIntro: 'Front desk teams handle calls, walk-ins and messages all day. Pulsefit puts leads, renewals and repairs in one place, with the action beside each alert.',
-  problemsTitle: 'What the MVP had to solve',
+  oldTitle: 'An alert should come with its next step',
+  oldIntro: 'A dashboard can show that something is wrong and still leave the next step to the reader: who to call, which plan to renew, which membership to unfreeze. In Pulsefit, every alert carries its own action.',
+  problemsTitle: 'What the screens do',
   problems: [
     {
-      title: 'Make waiting leads visible',
-      text: 'A lead with no activity surfaces by itself, with the days it has waited.',
+      title: 'Show the leads that are waiting',
+      text: 'Leads with no activity are listed with the number of days they have waited.',
     },
     {
-      title: 'Warn before a member leaves',
-      text: 'Expiring plans, unpaid fees and falling attendance appear while there is still time.',
+      title: 'Show the memberships at risk',
+      text: 'Expiring plans, falling attendance and frozen memberships sit at the top of the members dashboard.',
     },
     {
-      title: 'Keep daily work in one system',
-      text: 'Plans, staff, equipment and email run on the same members and schedules.',
+      title: 'Keep daily work in one place',
+      text: 'Plans, staff, equipment, workouts and email share one navigation.',
     },
   ],
-
-  // ---------- Who it's for ----------
-  usersTitle: 'Users and their needs',
-  users: 'Three roles use it. Each one needs a different answer.',
-  roles: [
-    { name: 'Gym owner', sees: 'The whole gym', need: 'Is the gym growing this month?' },
-    { name: 'Manager', sees: 'Members, staff and equipment', need: 'What needs attention today?' },
-    { name: 'Front desk and sales', sees: 'Leads and members', need: 'Who should I call next?' },
-  ],
-  statement: 'The goal was one thing: show who needs attention today, and let them act on the same page.',
 
   // ---------- Key decisions ----------
-  decisionsTitle: 'One call I made',
+  decisionsTitle: 'One page for every form',
   decisionsIntro: '',
   decisions: [
     {
-      title: 'One page instead of steps',
-      text: 'The forms used to run in steps, which hid the price until the second step. Each form is now one page, with a section panel on the left and the save button in view.',
-      trade: 'The cost: longer pages mean the panel has to track which sections are complete.',
+      title: 'The whole form is in view',
+      text: 'Each form is one page, with a section panel on the left and the save button in view. On Add member, the bill updates as the plan, discount and joining fee change.',
+      trade: 'The cost: the page is longer, so the panel marks which sections are complete.',
       shots: [{ image: fimg('v4-add-member.webp', 1440, 1932, 'Plan and payment on the Add member page, with a live bill summary'), rect: [560, 1112, 862, 510] }],
-      caption: 'The bill recalculates as the plan, discount and joining fee change. Sample data.',
+      caption: 'Plan, payment and the live bill on Add member. Sample data.',
     },
   ] satisfies Decision[],
 
@@ -115,7 +105,7 @@ export const PULSEFIT = {
     },
     {
       title: 'Equipment and repairs',
-      text: 'Inventory and repairs share a screen, because one explains the other. Overdue repairs come first.',
+      text: 'Inventory and repairs share one screen. Overdue repairs are shown first, and a new repair starts from the same page.',
       image: SHOT.equipment,
       motion: flow(
         'Spotting an overdue repair, then logging a new one.',

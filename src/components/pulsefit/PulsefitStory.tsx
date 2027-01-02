@@ -11,7 +11,7 @@ import { Reveal, SplitReveal } from '../Reveal'
 import { FlowShot, type FlowStep } from '../college/ScreenMotion'
 import ScrollFrame, { type Pins } from './ScrollFrame'
 import ErpSideNav from '../college/ErpSideNav'
-import { AllWork, Decisions, MoreScreens, Roles } from '../story/StoryParts'
+import { AllWork, Decisions, MoreScreens } from '../story/StoryParts'
 
 // Long-form Pulsefit (gym CRM) case study, built on the College ERP layout: a hero with the intro
 // video, a "little context" block with outcome cards, the problem through role cards and numbered
@@ -47,7 +47,7 @@ const NAV: [string, string][] = [
   ['overview', 'Overview'],
   ['problem', 'Problem'],
   ['final', 'How it works'],
-  ['approach', 'My call'],
+  ['approach', 'Forms'],
 ]
 
 function Img({ image, className = '', eager = false }: { image: StoryImage; className?: string; eager?: boolean }) {
@@ -172,14 +172,6 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
           <Section id="problem">
             <h2 className={H2}>{ERP.oldTitle}</h2>
             <p className={`${BODY} mt-6`}>{ERP.oldIntro}</p>
-
-            <h3 className={`${H3} mt-12`}>{ERP.usersTitle}</h3>
-            <p className={`${BODY} mt-3`}>
-              <Text>{ERP.users}</Text>
-            </p>
-            <Roles roles={ERP.roles} />
-
-            <p className={`${BODY} mt-14`}>{ERP.statement}</p>
 
             <h3 className={`${H3} mt-14`}>{ERP.problemsTitle}</h3>
             <ol className="m-0 mt-8 grid list-none gap-5 p-0 min-[701px]:grid-cols-3">
