@@ -72,7 +72,7 @@ export const PROJECTS: Project[] = [
     role: 'Sole Designer',
     timeline: '2 months',
     problem:
-      'A trading idea is easy to have and hard to prove. I designed a platform where traders describe an idea in plain English and get a tested strategy back.',
+      'I designed a platform where crypto traders describe an idea in plain English and get a tested strategy back.',
     card: posterOf('alzyon'),
     hero: caseStudyImage('jaadu'),
     showcase: '/showcase/jaadu.html?embed&v=5',

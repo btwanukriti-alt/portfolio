@@ -17,8 +17,13 @@ export type Feature = {
   text: string
   image: StoryImage
   play: Act[]
-  details: { title: string; text: string; image: StoryImage }[]
+  details: { title: string; text: string; image: StoryImage; basis?: Basis }[]
 }
+
+export type Evidence = { figure: string; title: string; text: string; n: number[]; answer: string }
+
+// A published source that backs a line on the page. `n` is its number in ALZ.sources.
+export type Basis = { text: string; n: number[] }
 
 const SHOT = {
   terminal: img('a01-terminal.webp', 900, 'Trading terminal: chart, market regime gauge, watchlist and live trades'),
@@ -105,6 +110,8 @@ const OVERNIGHT_PLAY: Act[] = [
 ]
 
 // Product facts and wording come from the product's own website (read 2027-01-02) and from Anu.
+// Rule from Anu (2027-01-02): nothing here may be assumed. Each line is either visible on a screen, stated on
+// the product's website, told by Anu, in her resume, or backed by a numbered source below.
 export const ALZ = {
   name: 'Alzyon',
   chip: 'Alzyon Tech Solutions, freelance, 2026',
@@ -114,48 +121,74 @@ export const ALZ = {
   // ---------- Overview ----------
   aboutTitle: 'About the product',
   about: [
-    'Alzyon has two sides. The terminal shows what the market is doing now. Quant Lab shows whether a trading idea would have worked.',
+    'Alzyon has two sides. The terminal shows the market: charts, alerts, a journal and an AI chatbot. Quant Lab is where a trader researches and tests strategies.',
     'In Quant Lab, a trader types an idea in plain English. They get back a full strategy, tested on past data, with its win rate and returns. It is saved to a library, where they can compare it with others later.',
   ],
   madeTitle: 'What I designed',
   made: [
     ['Product', "Terminal, Quant Lab, trader's journal, chatbot and alerts"],
-    ['Website', 'The marketing website'],
-    ['System', 'The design system and motion design'],
-    ['Timeline', '2 months'],
+    ['Brand and system', 'Marketing website, design system and motion'],
+    ['Screens', 'Desktop, tablet and mobile'],
+    ['Timeline', 'June to August 2026'],
   ] as [string, string][],
 
-  // ---------- Problem ----------
+  // ---------- Problem: one sentence, then the public evidence for it ----------
   problemTitle: 'The problem',
-  problemIntro: 'A trading idea is easy to have and hard to prove. Without proof, a trade is a guess.',
-  problems: [
-    { title: 'Everything was in pieces', text: 'Charts, alerts, notes and research sat in separate tools. Traders had to put the picture together themselves.' },
-    { title: 'Testing an idea needed code', text: 'A trader who could not write a script had no simple way to check an idea.' },
-    { title: 'The market never closes', text: 'Crypto trades day and night. One person cannot watch all of it.' },
-    { title: 'One result hid the detail', text: 'A strategy can do well in a calm market and fail in a volatile one. A single number does not show that.' },
-  ],
+  problemIntro: 'By one estimate, most retail Bitcoin investors have lost money. Testing an idea before trading it can help, but it can take code, and a good result can still mislead.',
+  evidenceTitle: 'What the evidence says',
+  evidence: [
+    {
+      figure: '73–81%',
+      title: 'Most retail investors likely lost money',
+      text: 'The Bank for International Settlements estimated this for first Bitcoin investments made through exchange apps, across 95 countries from 2015 to 2022.',
+      n: [1],
+      answer: 'Quant Lab tests an idea before it is traded',
+    },
+    {
+      figure: 'Code',
+      title: 'Testing a strategy can mean writing a script',
+      text: 'In TradingView, a strategy is a Pine Script. In Freqtrade, an open source crypto bot, it is a Python file.',
+      n: [2, 3],
+      answer: 'A trader types the idea in plain English',
+    },
+    {
+      figure: '888',
+      title: 'A good backtest can still mislead',
+      text: 'A study of 888 strategies found that the Sharpe ratio, a common backtest score, said almost nothing about later results (R² below 0.025).',
+      n: [4],
+      answer: 'Overnight Discoveries filters out weak strategies',
+    },
+    {
+      figure: '54% to 41%',
+      title: 'Results change with the market',
+      text: 'In a 2026 crypto study, one strategy won 54% of trades in rising markets, 48% in sideways ones and 41% in falling ones.',
+      n: [5],
+      answer: 'Backtests are split by market regime',
+    },
+    {
+      figure: '24/7',
+      title: 'The market never closes',
+      text: 'Crypto can be traded at any hour of any day.',
+      n: [6],
+      answer: 'Alerts and overnight search keep running',
+    },
+  ] satisfies Evidence[],
 
-  usersTitle: 'Who it is for',
-  users: 'Experienced crypto traders, with two questions.',
-  roles: [
-    { name: 'The terminal', sees: 'Watching the market', need: 'What is happening right now?' },
-    { name: 'Quant Lab', sees: 'Testing an idea', need: 'Would this have worked?' },
-  ],
-
-  // ---------- Features, in the order a trader meets them ----------
+  // ---------- Features, in the order of the flow ----------
   featuresTitle: 'From an idea to a tested strategy',
-  featuresIntro: 'Five features, in the order a trader uses them.',
+  featuresIntro: 'Five parts of the product, and the details that matter in each one.',
   features: [
     {
       name: 'Trading terminal',
       title: 'Read the market on one screen',
-      text: 'Chart, market regime, watchlist and live trades sit together. The chart gets the most space.',
+      text: 'The chart, the market regime, a watchlist and live trades sit together. The chart takes the most space.',
       image: SHOT.terminal,
       play: TERMINAL_PLAY,
       details: [
         {
-          title: 'Odds, not a verdict',
-          text: 'The gauge shows the most likely market regime and the chance of the other three. A trader can weigh it instead of just trusting it.',
+          title: 'Chances, not a single label',
+          text: 'The gauge names the most likely regime and its chance. The other three regimes are listed with theirs.',
+          basis: { text: 'Human-AI guideline 2: make clear how well the system can do what it can do.', n: [7] },
           image: img('d1-regime.webp', 409, 'Regime gauge: 55% sideways, 20% reversal, 15% volatile and 10% breakout', 852),
         },
       ],
@@ -168,27 +201,36 @@ export const ALZ = {
       play: RESEARCH_PLAY,
       details: [
         {
-          title: 'The work stays visible',
-          text: 'Four steps show what the AI is doing while it runs, so the answer does not appear from nowhere.',
+          title: 'The work is visible',
+          text: 'Four steps light up while the AI runs: fetching data, shaping, running the sandbox and rendering.',
+          basis: { text: 'Human-AI guideline 11: make clear why the system did what it did.', n: [7] },
           image: img('d3-steps.webp', 213, 'Progress steps: fetching data, shaping, running sandbox, rendering', 902),
+        },
+        {
+          title: 'The limit is stated',
+          text: 'A line under the prompt says Quant Lab can make mistakes and asks the trader to verify before trading.',
+          basis: { text: 'Human-AI guideline 2 applies here too.', n: [7] },
+          image: img('d5-limit.webp', 92, 'The prompt box with the line: Quantlab can make mistakes. Verify before trading.', 902),
         },
       ],
     },
     {
       name: 'Quant Lab: Build and backtest',
       title: 'Turn an idea into a strategy with a win rate',
-      text: 'The typed idea becomes a set of rules. Quant Lab tests them on past data and returns the win rate, total return and drawdown.',
+      text: 'The typed idea becomes a set of rules. Quant Lab tests them on past data and returns the win rate, total return and drawdown. A form does the same job for traders who prefer to click.',
       image: SHOT.backtest,
       play: BUILD_PLAY,
       details: [
         {
-          title: 'Check the rules first',
-          text: 'The card shows how the AI understood the idea. A trader can edit it before the test runs.',
+          title: 'Check the rules before the test',
+          text: 'The idea comes back as a card with entry, exit, sizing and scope. Edit sits next to Run.',
+          basis: { text: 'Human-AI guideline 9: support efficient correction.', n: [7] },
           image: img('d2-card.webp', 510, 'A typed rule turned into a strategy card with Copy, Edit and Run', 902),
         },
         {
-          title: 'See where it works',
-          text: 'Results are split by market regime, so a weak spot does not hide inside one total.',
+          title: 'Results for each kind of market',
+          text: 'Sideways, breakout, reversal and volatile each get their own score, return and win rate.',
+          basis: { text: 'The 2026 crypto study shows how far one strategy can move between markets.', n: [5] },
           image: img('d4-split.webp', 132, 'Backtest results split into sideways, breakout, reversal and volatile', 902),
         },
       ],
@@ -196,18 +238,32 @@ export const ALZ = {
     {
       name: 'Quant Lab: Library',
       title: 'Compare strategies side by side',
-      text: 'Every saved strategy keeps its results. Compare puts them in one table and one chart, and each strategy keeps its colour in both.',
+      text: 'Saved strategies can be filtered by market regime. Compare puts them in one table and one chart, and each strategy keeps its colour in both.',
       image: SHOT.compare,
       play: COMPARE_PLAY,
-      details: [],
+      details: [
+        {
+          title: 'Risk sits beside return',
+          text: 'Maximum drawdown is in the same row as return and win rate, and the best value in each column is highlighted.',
+          basis: { text: 'In the 888-strategy study, maximum drawdown said more about later results than the Sharpe ratio did.', n: [4] },
+          image: img('d7-table.webp', 241, 'Comparison table: Sharpe, return, maximum drawdown, win rate and profit factor for four strategies', 896),
+        },
+      ],
     },
     {
       name: 'Quant Lab: Overnight Discoveries',
       title: 'Keep searching after the trader logs off',
-      text: 'A trader picks at least five coins and a timeframe. Hundreds of strategies are tested overnight, and only the ones that pass every check are left in the morning.',
+      text: 'A trader picks at least five coins and a timeframe. Quant Lab generates strategies overnight and keeps only the ones that pass every check.',
       image: SHOT.overnight,
       play: OVERNIGHT_PLAY,
-      details: [],
+      details: [
+        {
+          title: 'The funnel shows what was rejected',
+          text: 'In this sample, 642 strategies go in and 3 come out. Each check shows how many passed.',
+          basis: { text: 'Two checks named on the screen, PBO and DSR, are published tests for backtests that look better than they are.', n: [8, 9] },
+          image: img('d6-funnel.webp', 266, 'Falsification funnel: 642 generated, 128 passed the fast filter, 31 passed the regime test, 3 passed the last checks', 902),
+        },
+      ],
     },
   ] satisfies Feature[],
 
@@ -215,12 +271,27 @@ export const ALZ = {
   more: [
     { title: "Trader's journal", text: 'Notes on each trade open beside the chart, tagged by coin and market regime.', image: img('j1-journal.webp', 1024, "Trader's Diary panel with two entries beside the chart", 1640) },
     { title: 'AI chatbot', text: 'A trader can ask about a point on the chart, or pick a suggested question.', image: img('j2-ask.webp', 775, 'The chart prompt with suggested questions, and the same prompt while it reads the chart', 1240) },
-    { title: 'Alerts', text: 'One alert can combine price, indicator and regime conditions.', image: SHOT.alerts },
+    { title: 'Alerts', text: 'One alert can hold several conditions, and the row shows how many are met.', image: SHOT.alerts },
     { title: 'Footprint chart', text: 'Each candle opens into price levels. Amber marks the most traded one.', image: SHOT.footprint },
   ] satisfies MoreScreen[],
 
   // ---------- Website, system and motion ----------
   beyondTitle: 'Beyond the product',
-  beyond: 'I also designed the marketing website and the motion for the product. One design system runs through all of it, so the website and the app look like the same brand.',
+  beyond: 'I also designed the marketing website, the design system and the motion for the product.',
   website: img('w1-website.webp', 894, 'The marketing website: the headline, a waitlist button and the terminal below', 1430),
+
+  // ---------- Sources. Every one was opened and read; `n` above points at the position here. ----------
+  sourcesTitle: 'Sources',
+  sourcesIntro: 'Public sources, read in January 2027. The screens show sample data.',
+  sources: [
+    { title: 'Crypto trading and Bitcoin prices: evidence from a new database of retail adoption', by: 'Auer and others, Bank for International Settlements, 2022', href: 'https://www.bis.org/publ/work1049.htm' },
+    { title: 'Pine Script strategies', by: 'TradingView documentation', href: 'https://www.tradingview.com/pine-script-docs/v5/concepts/strategies/' },
+    { title: 'Strategy customization', by: 'Freqtrade documentation', href: 'https://www.freqtrade.io/en/stable/strategy-customization/' },
+    { title: 'All that glitters is not gold: comparing backtest and out-of-sample performance', by: 'Wiecki and others, summary by Quantpedia', href: 'https://quantpedia.com/quantopians-academic-paper-about-in-vs-out-of-sample-performance-of-trading-alg/' },
+    { title: 'Systematic trend-following with adaptive portfolio construction', by: 'Bui and Nguyen, arXiv preprint, 2026', href: 'https://arxiv.org/html/2602.11708v1' },
+    { title: 'Investor sentiment and the holiday effect in the cryptocurrency market', by: 'Financial Innovation, 2024', href: 'https://link.springer.com/article/10.1186/s40854-024-00639-x' },
+    { title: 'Guidelines for human-AI interaction', by: 'Microsoft Research, 2019', href: 'https://www.microsoft.com/en-us/research/blog/guidelines-for-human-ai-interaction-design' },
+    { title: 'The probability of backtest overfitting', by: 'Bailey, Borwein, López de Prado and Zhu, 2017', href: 'https://scholarworks.wmich.edu/math_pubs/42' },
+    { title: 'The deflated Sharpe ratio', by: 'Bailey and López de Prado, 2014', href: 'https://papers.ssrn.com/abstract=2460551' },
+  ],
 }
