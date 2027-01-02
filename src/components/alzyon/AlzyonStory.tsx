@@ -12,8 +12,8 @@ import ShowcaseVideo from '../ShowcaseVideo'
 import ErpSideNav from '../college/ErpSideNav'
 import { AllWork, MoreScreens } from '../story/StoryParts'
 
-// Alzyon case study: what it is, the problem with its public evidence, then each feature playing on its real
-// screens with the details that matter in it, the website and motion, and the sources. Copy is in alzyonStory.ts.
+// Alzyon case study: what it is, the problem and the market facts the product answers, then each feature playing on its real
+// screens with the details that matter in it, and the website and motion. Copy is in alzyonStory.ts.
 
 const H2 = 'm-0 font-title text-[clamp(28px,3vw,42px)] leading-[1.1] font-bold tracking-[-0.03em] text-ink text-balance'
 const H3 = 'm-0 font-title text-[clamp(19px,1.5vw,22px)] leading-[1.3] font-semibold tracking-[-0.015em] text-ink'
@@ -27,7 +27,6 @@ const NAV: [string, string][] = [
   ['problem', 'Problem'],
   ['features', 'Features'],
   ['beyond', 'Website and motion'],
-  ['sources', 'Sources'],
 ]
 
 // A final screen on a tinted brand backdrop. With a play script it shows one real task on the actual
@@ -60,26 +59,6 @@ function Section({ id, children, className = '' }: { id?: string; children: Reac
     <section id={id} className={`scroll-mt-[110px] pt-[clamp(72px,11vh,128px)] ${className}`}>
       {children}
     </section>
-  )
-}
-
-// Numbered links to the sources at the end of the page.
-function Cite({ n }: { n: number[] }) {
-  return (
-    <span className="whitespace-nowrap">
-      {n.map((i) => (
-        <a
-          key={i}
-          href={ALZ.sources[i - 1].href}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`Source ${i}: ${ALZ.sources[i - 1].title}`}
-          className="ml-1 inline-flex min-h-6 min-w-6 items-center justify-center rounded-full bg-[var(--c-soft)] px-1.5 text-[12px] leading-none font-semibold text-[var(--c-accent)] no-underline hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          {i}
-        </a>
-      ))}
-    </span>
   )
 }
 
@@ -147,22 +126,15 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
           <Section id="problem">
             <h2 className={H2}>{ALZ.problemTitle}</h2>
             <p className={`${BODY} mt-5`}>{ALZ.problemIntro}</p>
-            <h3 className={`${H3} mt-12`}>{ALZ.evidenceTitle}</h3>
+            <h3 className={`${H3} mt-12`}>{ALZ.groundsTitle}</h3>
             <ul className="m-0 mt-5 list-none border-t border-line p-0">
-              {ALZ.evidence.map((e) => (
-                <Reveal as="li" key={e.title} className="grid gap-x-8 gap-y-3 border-b border-line py-7 min-[701px]:grid-cols-[190px_1fr]">
-                  <p className="m-0 font-title text-[clamp(26px,2.4vw,32px)] leading-[1.1] font-bold tracking-[-0.03em] text-[var(--c-accent)]">{e.figure}</p>
+              {ALZ.grounds.map((g) => (
+                <Reveal as="li" key={g.title} className="grid gap-x-8 gap-y-3 border-b border-line py-6 min-[701px]:grid-cols-2">
                   <div>
-                    <p className="m-0 font-title text-[18px] leading-[1.35] font-semibold tracking-[-0.01em] text-ink">{e.title}</p>
-                    <p className="m-0 mt-1.5 text-[16px] leading-[1.6] text-[#3B3B40]">
-                      {e.text}
-                      <Cite n={e.n} />
-                    </p>
-                    <p className="m-0 mt-3 text-[15px] leading-[1.5] text-muted">
-                      <span className="font-semibold text-ink">In the product: </span>
-                      {e.answer}.
-                    </p>
+                    <p className="m-0 font-title text-[18px] leading-[1.35] font-semibold tracking-[-0.01em] text-ink">{g.title}</p>
+                    <p className="m-0 mt-1.5 text-[16px] leading-[1.6] text-[#3B3B40]">{g.text}</p>
                   </div>
+                  <p className="m-0 self-center border-l-2 border-[var(--c-accent)] pl-4 text-[16px] leading-[1.55] font-medium text-ink">{g.answer}</p>
                 </Reveal>
               ))}
             </ul>
@@ -188,12 +160,6 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
                           <div>
                             <p className="m-0 font-title text-[17px] leading-[1.35] font-semibold tracking-[-0.01em] text-ink">{d.title}</p>
                             <p className="m-0 mt-1.5 text-[15px] leading-[1.6] text-[#3B3B40]">{d.text}</p>
-                            {d.basis && (
-                              <p className="m-0 mt-2.5 text-[14px] leading-[1.55] text-muted">
-                                {d.basis.text}
-                                <Cite n={d.basis.n} />
-                              </p>
-                            )}
                           </div>
                           <img className="block h-auto w-full rounded-[12px]" src={d.image.src} alt={d.image.alt} width={d.image.width} height={d.image.height} loading="lazy" decoding="async" />
                         </Reveal>
@@ -214,23 +180,18 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
             </div>
           </Section>
 
-          <Section id="sources">
-            <h2 className={H2}>{ALZ.sourcesTitle}</h2>
-            <p className={`${BODY} mt-5`}>{ALZ.sourcesIntro}</p>
-            <ol className="m-0 mt-8 grid list-none gap-5 p-0">
-              {ALZ.sources.map((s, k) => (
-                <li key={s.href} className="grid grid-cols-[28px_1fr] text-[15px] leading-[1.5]">
-                  <span className="font-semibold text-[var(--c-accent)] tabular-nums">{k + 1}</span>
-                  <span>
-                    <a href={s.href} target="_blank" rel="noreferrer" className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink">
-                      {s.title}
-                    </a>
-                    <span className="block text-muted">{s.by}</span>
-                  </span>
+          <details className="mt-16 border-t border-line pt-5 text-[14px] leading-[1.5] text-muted">
+            <summary className="w-fit cursor-pointer py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{ALZ.referencesTitle}</summary>
+            <ul className="m-0 mt-3 grid list-none gap-2 p-0">
+              {ALZ.references.map(([label, href]) => (
+                <li key={href}>
+                  <a href={href} target="_blank" rel="noreferrer" className="text-muted underline decoration-line underline-offset-4 hover:text-ink">
+                    {label}
+                  </a>
                 </li>
               ))}
-            </ol>
-          </Section>
+            </ul>
+          </details>
         </div>
       </main>
 
