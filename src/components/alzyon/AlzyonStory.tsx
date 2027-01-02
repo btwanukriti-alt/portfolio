@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import type { Project } from '@/data/projects'
 import type { Brand } from '@/data/galleries'
 import type { StoryImage } from '@/data/collegeErpStory'
-import { ALZ, type Feature } from '@/data/alzyonStory'
+import { ALZ, type Feature, type Layout } from '@/data/alzyonStory'
 import SiteHeader from '../SiteHeader'
 import Contact from '../Contact'
 import { Reveal, SplitReveal } from '../Reveal'
@@ -61,6 +61,37 @@ function Section({ id, children, className = '' }: { id?: string; children: Reac
     <section id={id} className={`scroll-mt-[110px] pt-[clamp(72px,11vh,128px)] ${className}`}>
       {children}
     </section>
+  )
+}
+
+// Diagrams of how the terminal's panels share the space. The heights are parts of the side column.
+const PANELS = ['Asset info', 'Regime', 'Watchlist', 'Trades']
+const HEIGHTS: Record<Layout['side'], number[]> = { open: [5, 4, 4, 5], resized: [3, 3, 9, 3], peek: [5, 4, 4, 5] }
+
+function Layouts({ items }: { items: Layout[] }) {
+  return (
+    <ul className="m-0 mt-5 grid list-none gap-5 p-0 min-[701px]:grid-cols-3">
+      {items.map((l) => (
+        <li key={l.label}>
+          <div className="relative flex aspect-[16/11] gap-1.5 overflow-hidden rounded-[12px] bg-[var(--c-soft)] p-2.5" aria-hidden="true">
+            <div className="flex flex-1 items-center justify-center rounded-[6px] bg-white text-[13px] font-semibold text-ink">Chart</div>
+            {l.side === 'peek' && <div className="w-1.5 rounded-full bg-[var(--c-accent)]" />}
+            <div className={`flex w-[36%] flex-col gap-1.5 ${l.side === 'peek' ? 'absolute inset-y-2.5 right-5 rounded-[8px] bg-white p-1 shadow-[0_8px_24px_rgba(4,10,30,0.25)]' : ''}`}>
+              {PANELS.map((p, i) => (
+                <div
+                  key={p}
+                  style={{ flexGrow: HEIGHTS[l.side][i], flexBasis: 0 }}
+                  className={`flex min-h-0 items-center justify-center rounded-[6px] text-[12px] leading-none font-medium ${l.side === 'resized' && i === 2 ? 'bg-[var(--c-accent)] text-white' : 'bg-[color-mix(in_srgb,var(--c-accent)_16%,white)] text-ink'}`}
+                >
+                  {p}
+                </div>
+              ))}
+            </div>
+          </div>
+          <p className="m-0 mt-2.5 text-[14px] leading-[1.45] text-muted">{l.label}</p>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -158,15 +189,18 @@ export default function AlzyonStory({ project, brand }: { project: Project; bran
                       <h3 className={H3}>{d.title}</h3>
                       <p className={`${BODY} mt-2`}>{d.text}</p>
                     </div>
-                    <img
-                      className={`block h-auto w-full rounded-[clamp(10px,1.2vw,16px)] ${d.small ? 'max-w-[380px] justify-self-center' : 'mt-5'}`}
-                      src={d.image.src}
-                      alt={d.image.alt}
-                      width={d.image.width}
-                      height={d.image.height}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    {d.layouts && <Layouts items={d.layouts} />}
+                    {d.image && (
+                      <img
+                        className={`block h-auto w-full rounded-[clamp(10px,1.2vw,16px)] ${d.small ? 'max-w-[380px] justify-self-center' : 'mt-5'}`}
+                        src={d.image.src}
+                        alt={d.image.alt}
+                        width={d.image.width}
+                        height={d.image.height}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
                   </Reveal>
                 ))}
               </ul>

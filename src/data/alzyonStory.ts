@@ -11,13 +11,16 @@ const F = '/case-studies/alzyon/final'
 const img = (file: string, height: number, alt: string, width = 1440): StoryImage => ({ src: `${F}/${file}`, width, height, alt })
 
 
+// Simple diagrams of the terminal layout, drawn in code, not screens.
+export type Layout = { label: string; side: 'open' | 'resized' | 'peek' }
+
 export type Feature = {
   name: string
   title: string
   text: string
   image: StoryImage
   play: Act[]
-  details: { title: string; text: string; image: StoryImage; small?: boolean }[]
+  details: { title: string; text: string; image?: StoryImage; small?: boolean; layouts?: Layout[] }[]
 }
 
 export type Ground = { title: string; text: string; answer: string }
@@ -113,7 +116,7 @@ const ALERTS_PLAY: Act[] = [
   { k: 'hover', cam: [150, 220, 1030, 770], at: [400, 402], box: [318, 372, 492, 432], note: 'Tags show which tools an alert combines.', hold: 2200 },
   { k: 'hover', cam: [150, 220, 1030, 770], at: [570, 418], box: [512, 375, 640, 430], note: 'Two of three conditions are met.', hold: 2200 },
   { k: 'hover', cam: [560, 350, 1440, 900], at: [1040, 683], box: [197, 655, 1335, 712], note: 'The last one is still waiting, and it can be edited here.', hold: 2600 },
-  { k: 'move', cam: null, at: [900, 620], note: 'Set to All, it fires when every condition holds at once.', hold: 1400 },
+  { k: 'move', cam: null, at: [900, 620], note: 'The alert completes when every condition is met.', hold: 1400 },
 ]
 
 // Rule from Anu (2027-01-02): nothing here may be assumed. Each line is either visible on a screen, stated on
@@ -176,7 +179,7 @@ export const ALZ = {
   terminal: {
     name: 'Trading terminal',
     title: 'Read the market on one screen',
-    text: 'The chart, the market regime, a watchlist and live trades sit together. The chart takes the most space, and everything that explains it sits in one column beside it.',
+    text: 'The chart gets the most space. Market regime, the watchlist and live trades matter at every moment, so they stay beside it with the asset info.',
     image: SHOT.terminal,
     play: TERMINAL_PLAY,
     details: [
@@ -184,6 +187,15 @@ export const ALZ = {
         title: 'The regime is beside the chart and on it',
         text: 'The gauge shows Sideways at 55%, with the chance of the other three regimes below. The same reading is repeated on the chart.',
         image: img('d1-regime.webp', 409, 'Regime gauge: 55% sideways, 20% reversal, 15% volatile and 10% breakout', 852),
+      },
+      {
+        title: 'Every panel can be resized',
+        text: 'The chart, asset info, regime, watchlist and trades can each be made larger or smaller, and the rest adjust to fit. In full chart view the side column collapses, and hovering over it brings the details back.',
+        layouts: [
+          { label: 'Default', side: 'open' },
+          { label: 'One panel resized', side: 'resized' },
+          { label: 'Full chart, hover to see details', side: 'peek' },
+        ],
       },
       {
         title: 'Two ways to read the same chart',
@@ -200,19 +212,19 @@ export const ALZ = {
   alertsFeature: {
     name: 'Alerts',
     title: 'One alert, several conditions',
-    text: 'A trader can combine price, volume, footprint, point of control and market regime in one alert. Set to All, it fires only when every condition holds at once.',
+    text: 'A trader can build one alert from several conditions, each using a different tool. The alert completes only when all of them are met.',
     image: SHOT.alerts,
     play: ALERTS_PLAY,
     details: [
       {
         title: 'Built one condition at a time',
-        text: 'Each condition has its own block with a tool, a timeframe and a value. Add Condition places the next block below it.',
+        text: 'Each condition has its own block: pick a tool, then the options that tool needs, such as crossing. Add Condition places the next block below. One notification setting covers the whole alert.',
         image: img('d8-create.webp', 912, 'Create Alert panel with two condition blocks, an Add Condition button and Create Alert', 598),
         small: true,
       },
       {
-        title: 'Progress shows on every row',
-        text: 'The row says 2 of 3 met. Opening it shows which condition is still waiting, and each one can be edited on its own.',
+        title: 'The row sums it up, the details open below',
+        text: 'A row reads in order: the asset, the tools used, how many conditions there are and how many are met. Opening it breaks down each condition, and each one can be edited there.',
         image: img('d9-conditions.webp', 373, 'An Ethereum alert opened: two conditions met, one still active', 1178),
       },
       {
