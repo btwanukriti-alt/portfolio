@@ -53,7 +53,7 @@ export const PROJECTS: Project[] = [
     title: 'Gym Management CRM',
     name: 'Gym Management CRM',
     description:
-      'A CRM that carries every gym member from first enquiry to renewal.',
+      'Gym management made easy: leads, members, payments and staff in one place.',
     role: 'Sole Designer',
     timeline: '3 months',
     problem:
@@ -98,7 +98,7 @@ export const PROJECTS: Project[] = [
     title: 'Zync',
     name: 'Gym Member App',
     description:
-      'A member app that connects check-ins, classes, training and health.',
+      'Your gym and your health in one app: classes, workouts, food, water and sleep.',
     role: 'Sole Designer',
     timeline: '2 months',
     problem:

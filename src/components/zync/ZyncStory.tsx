@@ -10,17 +10,17 @@ import ShowcaseVideo from '../ShowcaseVideo'
 import { Reveal, SplitReveal } from '../Reveal'
 import PhonePlay from './PhonePlay'
 import ErpSideNav from '../college/ErpSideNav'
-import { AllWork, BODY, CAP, H2, H3, KICK, Roles } from '../story/StoryParts'
+import { AllWork, BODY, CAP, FeatureHead, H2, H3, KICK, Made, Needs } from '../story/StoryParts'
 
-// Long-form Zync case study, on the same layout as the other four: overview, problem, key decisions with the
-// part of the app each one shaped, the final design and what to validate. Phones sit on the soft project
-// colour, because a phone screen needs less frame than a desktop one. Copy is in zyncStory.ts.
+// Long-form Zync case study, on the same layout as Pulsefit and Alzyon: what it is, the problem, then one
+// section for each feature, and the brand. Phones sit on the soft project colour, because a phone screen
+// needs less frame than a desktop one. Copy is in zyncStory.ts.
 
 const NAV: [string, string][] = [
   ['overview', 'Overview'],
   ['problem', 'Problem'],
-  ['approach', 'What shapes it'],
-  ['final', 'Three flows'],
+  ...ZYNC.features.map((f): [string, string] => [f.id, f.name]),
+  ['brand', ZYNC.system.name],
 ]
 
 function Img({ image, className = '' }: { image: StoryImage; className?: string }) {
@@ -47,26 +47,26 @@ function Plate({ children, caption, className = '' }: { children: ReactNode; cap
 const S = ZYNC.shot
 const CARD = 'w-full rounded-[clamp(14px,1.8vw,24px)]'
 
-// One visual for each decision, in the order of ZYNC.decisions.
-const DECISION_MEDIA = [
-  <div key="home" className="grid items-center gap-[clamp(16px,3vw,36px)] min-[641px]:grid-cols-[1.05fr_1fr]">
+// The lead visual of each feature, by its id. Workouts opens with its walkthrough instead.
+const MEDIA: Record<string, ReactNode> = {
+  home: <div className="grid items-center gap-[clamp(16px,3vw,36px)] min-[641px]:grid-cols-[1.05fr_1fr]">
     <Img image={S.home} className="mx-auto w-full max-w-[340px]" />
     <div className="grid grid-cols-2 gap-3 min-[641px]:grid-cols-1 min-[641px]:gap-5">
       <Img image={S.burned} className={CARD} />
       <Img image={S.consumed} className={CARD} />
     </div>
   </div>,
-  <div key="track" className="grid grid-cols-3 gap-[clamp(6px,2vw,24px)]">
+  tracking: <div className="grid grid-cols-3 gap-[clamp(6px,2vw,24px)]">
     <Img image={S.food} className="w-full" />
     <Img image={S.sleep} className="w-full" />
     <Img image={S.water} className="w-full" />
   </div>,
-  <div key="class" className="mx-auto grid max-w-[560px] gap-3">
+  classes: <div className="mx-auto grid max-w-[560px] gap-3">
     <Img image={S.open} className={CARD} />
     <Img image={S.full} className={CARD} />
     <Img image={S.booked} className={CARD} />
   </div>,
-]
+}
 
 const SYSTEM = (
   <div className="grid gap-[clamp(20px,3vw,36px)]">
@@ -96,6 +96,9 @@ export default function ZyncStory({ project, brand }: { project: Project; brand:
 
       <header className="px-[var(--gutter)] pt-[104px] min-[1200px]:pt-[clamp(132px,18vh,180px)] text-center">
         <AllWork />
+        <Reveal as="p" className={`${KICK} text-muted`}>
+          {ZYNC.chip}
+        </Reveal>
         <SplitReveal as="h1" className="m-0 mx-auto mt-5 max-w-[20ch] font-title text-[clamp(34px,4.6vw,64px)] leading-[1.06] font-bold tracking-[-0.035em] text-ink text-balance" text={ZYNC.title} />
         <Reveal as="p" className="m-0 mx-auto mt-5 max-w-[56ch] text-[clamp(17px,1.4vw,20px)] leading-[1.5] text-muted" delay={150}>
           {ZYNC.lede}
@@ -123,64 +126,41 @@ export default function ZyncStory({ project, brand }: { project: Project; brand:
 
         <div className="mx-auto w-full max-w-[860px] min-w-0">
           <Section id="overview">
-            <h2 className={H2}>Project overview</h2>
-            <h3 className={`${H3} mt-10`}>About the product</h3>
-            <p className={`${BODY} mt-3`}>{ZYNC.product}</p>
-            <dl className="m-0 mt-8 grid gap-x-8 gap-y-5 border-y border-line py-6 min-[560px]:grid-cols-3">
-              {ZYNC.facts.map(([k, v]) => (
-                <div key={k}>
-                  <dt className={`${KICK} text-muted`}>{k}</dt>
-                  <dd className="m-0 mt-2 text-[15px] leading-[1.5] font-medium text-ink">{v}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <h3 className={`${H3} mt-10`}>{ZYNC.systemTitle}</h3>
-            <p className={`${BODY} mt-3`}>{ZYNC.system}</p>
-            <Plate>{SYSTEM}</Plate>
+            <h2 className={H2}>{ZYNC.aboutTitle}</h2>
+            <p className={`${BODY} mt-5`}>{ZYNC.about}</p>
+            <h3 className={`${H3} mt-10`}>{ZYNC.madeTitle}</h3>
+            <Made items={ZYNC.made} />
           </Section>
 
           <Section id="problem">
             <h2 className={H2}>{ZYNC.problemTitle}</h2>
-            <p className={`${BODY} mt-6`}>{ZYNC.problemIntro}</p>
-            <h3 className={`${H3} mt-12`}>{ZYNC.usersTitle}</h3>
-            <p className={`${BODY} mt-3`}>{ZYNC.users}</p>
-            <Roles roles={ZYNC.roles} />
-            <p className={`${BODY} mt-14`}>{ZYNC.statement}</p>
+            <p className={`${BODY} mt-5`}>{ZYNC.problemIntro}</p>
+            <Needs items={ZYNC.needs} />
           </Section>
 
-          <Section id="approach">
-            <h2 className={H2}>{ZYNC.decisionsTitle}</h2>
-            <p className={`${BODY} mt-4`}>{ZYNC.decisionsIntro}</p>
-            <ol className="m-0 mt-10 grid list-none gap-[clamp(56px,8vh,88px)] p-0">
-              {ZYNC.decisions.map((d, i) => (
-                <li key={d.title}>
-                  <span className="font-title text-[15px] font-bold text-[var(--c-accent)] tabular-nums">0{i + 1}</span>
-                  <h3 className={`${H3} mt-2`}>{d.title}</h3>
-                  <p className={`${BODY} mt-3`}>{d.text}</p>
-                  <p className="m-0 mt-3 text-[15px] leading-[1.55] text-muted">
-                    {d.trade}
-                  </p>
-                  <Plate caption={d.caption}>{DECISION_MEDIA[i]}</Plate>
-                </li>
-              ))}
-            </ol>
-          </Section>
+          {ZYNC.features.map((f) => (
+            <Section key={f.id} id={f.id}>
+              <FeatureHead name={f.name} title={f.title} text={f.text} />
+              {MEDIA[f.id] && <Plate caption={f.caption}>{MEDIA[f.id]}</Plate>}
+              {f.detail && (
+                <div className={f.detail.title ? 'mt-14' : ''}>
+                  {f.detail.title && (
+                    <>
+                      <h3 className={H3}>{f.detail.title}</h3>
+                      <p className={`${BODY} mt-2`}>{f.detail.text}</p>
+                    </>
+                  )}
+                  <Plate caption="Select a step to jump to it. Sample data.">
+                    <PhonePlay steps={f.detail.play} />
+                  </Plate>
+                </div>
+              )}
+            </Section>
+          ))}
 
-          <Section id="final">
-            <h2 className={H2}>{ZYNC.finalTitle}</h2>
-            <p className={`${BODY} mt-6`}>{ZYNC.finalIntro}</p>
-            <ol className="m-0 mt-10 grid list-none gap-[clamp(64px,10vh,112px)] p-0">
-              {ZYNC.pieces.map((p, i) => (
-                <li key={p.title}>
-                  <h3 className={H3}>
-                    {i + 1}. {p.title}
-                  </h3>
-                  <p className={`${BODY} mt-3`}>{p.text}</p>
-                  <Plate caption="Select a step to jump to it. Sample data."><PhonePlay steps={p.play} /></Plate>
-                </li>
-              ))}
-            </ol>
+          <Section id="brand">
+            <FeatureHead {...ZYNC.system} />
+            <Plate>{SYSTEM}</Plate>
           </Section>
         </div>
       </main>

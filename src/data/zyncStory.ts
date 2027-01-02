@@ -1,4 +1,4 @@
-import type { Role } from '@/components/story/StoryParts'
+import type { Need } from '@/components/story/StoryParts'
 import type { PhoneStep } from '@/components/zync/PhonePlay'
 import type { StoryImage } from './collegeErpStory'
 
@@ -15,86 +15,93 @@ const framed = (file: string, alt: string): StoryImage => ({ src: `${S}/${file}`
 const step = (file: string, note: string, alt: string, tap?: [number, number]): PhoneStep => ({ src: `/case-studies/zync/play/${file}.webp`, note, alt, tap })
 
 export const ZYNC = {
-  title: 'A gym member app that is useful on the days between visits',
-  lede: 'Zync is the member app for Pulsefit gyms. Members use it to check in, book classes and follow workout plans. I proposed adding food, water, calorie and sleep tracking, so members need one app instead of two.',
+  chip: 'Product design · Zync by Pulsefit · 2025',
+  title: 'Your gym and your health in one app',
+  lede: 'Zync is the app for members of Pulsefit gyms. They use it to check in, book classes, follow workouts and log food, water and sleep. I designed the brand and the app in two months.',
 
-  facts: [
-    ['Scope', 'Brand, visual system and the product screens.'],
+  aboutTitle: 'About Zync',
+  about: 'Pulsefit is the software gym owners and managers use. Zync is the app their members open. I proposed the food, water, calorie and sleep tracking, so members need one app instead of two.',
+  madeTitle: 'What I designed',
+  made: [
+    ['Product', 'Home, gym, workouts and daily tracking'],
+    ['Brand', 'Logo, colours and type'],
     ['Platform', 'iOS and Android'],
-    ['Timeline', '2 months, 2025'],
+    ['Timeline', '2 months'],
   ] as [string, string][],
-  product: 'Pulsefit is the software gym owners and managers use. Zync is the app the member opens: check-in, classes, workouts, food, water and sleep in one place.',
 
-  problemTitle: 'One app instead of two',
-  problemIntro: 'Check-in, class booking and workout plans matter when a member is going to the gym. Food, water and sleep matter every day. My proposal was to bring both into one app.',
-  usersTitle: 'Who it is for',
-  users: 'Gym members. The design covers three moments.',
-  roles: [
-    { name: 'Before a class', sees: 'Classes', need: 'See the places left and book one' },
-    { name: 'At the gym', sees: 'Check-in and workout', need: 'Check in and start a plan' },
-    { name: 'Every day', sees: 'Tracking', need: 'Log food, water and sleep' },
-  ] satisfies Role[],
-  statement: 'Each one has its own tab: Gym, Workout and Log. Home brings the day together.',
+  problemTitle: 'The problem: one app for the gym, another for health',
+  problemIntro: 'Check-in, classes and workout plans are for the days a member trains. Food, water and sleep are for every day. Zync brings both together.',
+  needs: [
+    { title: 'Before a class', text: 'Is there a place left?', answer: 'The class card shows the places left, with Book or Add to waitlist.' },
+    { title: 'At the gym', text: 'Check in and start training.', answer: 'Check in is on Home, and every plan opens with a Start workout button.' },
+    { title: 'Every day', text: 'Food, water and sleep.', answer: 'One Log button opens every tracker.' },
+  ] satisfies Need[],
 
-  decisionsTitle: 'What shapes the app',
-  decisionsIntro: 'Three ideas repeat across the screens.',
-  decisions: [
+  features: [
     {
-      title: 'Put the whole day on Home',
-      text: 'Home opens on energy, steps, BMI and the next class, with check-in in the same view. One ring shows what you burned and what you ate, side by side.',
-      trade: 'Food, water and sleep have their own Log tab, so Home stays a summary.',
+      id: 'home',
+      name: 'Home',
+      title: 'The whole day on one screen',
+      text: 'Home shows energy, steps, BMI and the next class, with check-in in the same view. One ring switches between calories burned and calories eaten.',
       caption: 'Home, and the two sides of the energy ring. Sample data.',
+      detail: null,
     },
     {
-      title: 'One pattern for every tracker',
-      text: 'Food, sleep and water measure different things in different units. All three open with one ring and follow with the detail.',
-      trade: 'Each tracker keeps its own colour and its own controls.',
-      caption: 'Food, sleep and hydration on one structure. Sample data.',
+      id: 'tracking',
+      name: 'Tracking',
+      title: 'Food, sleep and water work the same way',
+      text: 'Each one opens with a ring for the day, then the detail below. Each keeps its own colour and controls.',
+      caption: 'Food, sleep and hydration on one layout. Sample data.',
+      detail: {
+        title: 'A glass of water in three taps',
+        text: 'Log opens over the current screen and shows the progress on every tracker.',
+        play: [
+          step('home', 'Tap Log in the tab bar', 'Home with the tab bar', [48.8, 93.3]),
+          step('log', 'Every tracker shows its progress. Tap Water', 'Log sheet with food, water, sleep, workout, steps and weight', [71.8, 48.5]),
+          step('water', 'Tap plus to add one glass', 'Hydration at 1,600 of 3,000 ml', [84.4, 50.1]),
+          step('water-added', 'The ring and the amount left update', 'Hydration at 1,850 of 3,000 ml'),
+        ],
+      },
     },
     {
-      title: 'The class card says if there is space',
-      text: 'Capacity and booking status sit on the class card. A full class offers a waitlist where Book would be, so there is still something to do.',
-      trade: 'Every colour comes with words: places left, waiting or booked.',
+      id: 'classes',
+      name: 'Classes',
+      title: 'See if there is space before booking',
+      text: 'Places left and booking status are on the class card. When a class is full, the Book button becomes a waitlist button.',
       caption: 'The same card when a class is open, full and booked. Sample data.',
+      detail: {
+        title: 'Check in and book a class',
+        text: 'Check-in starts from Home. Classes are in the Gym tab, and the booking confirms on the same card.',
+        play: [
+          step('home', 'Tap Check in on Home', 'Home with the next class and a Check in button', [78.3, 83.3]),
+          step('gym', 'Check in now is ready, with Events one tab away', 'Gym tab: visits this month, Check in now and upcoming classes', [70.8, 16.3]),
+          step('classes', 'Book the class that has places left', 'Events: three classes, one open, one full and one booked', [81.1, 49.5]),
+          step('classes-booked', 'The card confirms the booking in place', 'Kick Box now reads Booked, with 9 spots left'),
+        ],
+      },
+    },
+    {
+      id: 'workouts',
+      name: 'Workouts',
+      title: 'Pick a plan and start',
+      text: 'Each plan shows its duration, session length and level first. The exercises follow, and Start workout stays fixed below them.',
+      caption: '',
+      detail: {
+        title: '',
+        text: '',
+        play: [
+          step('plans', 'Compare plans by length, session and focus', 'Workout tab with suggested plans', [90, 74]),
+          step('plan', 'Read the exercises and start', 'Stretching plan with four exercises and a Start workout button'),
+        ],
+      },
     },
   ],
 
-  finalTitle: 'Three flows',
-  finalIntro: 'Each one plays step by step on the screens.',
-  pieces: [
-    {
-      title: 'Check in and book a class',
-      text: 'Check-in starts from Home. Classes sit in the Gym tab, and a booking confirms on the same card.',
-      play: [
-        step('home', 'Tap Check in on Home', 'Home with the next class and a Check in button', [78.3, 83.3]),
-        step('gym', 'Check in now is ready, with Events one tab away', 'Gym tab: visits this month, Check in now and upcoming classes', [70.8, 16.3]),
-        step('classes', 'Book the class that has places left', 'Events: three classes, one open, one full and one booked', [81.1, 49.5]),
-        step('classes-booked', 'The card confirms the booking in place', 'Kick Box now reads Booked, with 9 spots left'),
-      ],
-    },
-    {
-      title: 'Log a glass of water',
-      text: 'The Log tab opens over the current screen and shows progress on every tracker. A glass of water takes three taps.',
-      play: [
-        step('home', 'Tap Log in the tab bar', 'Home with the tab bar', [48.8, 93.3]),
-        step('log', 'Every tracker shows its progress. Tap Water', 'Log sheet with food, water, sleep, workout, steps and weight', [71.8, 48.5]),
-        step('water', 'Tap plus to add one glass', 'Hydration at 1,600 of 3,000 ml', [84.4, 50.1]),
-        step('water-added', 'The ring and the amount left update', 'Hydration at 1,850 of 3,000 ml'),
-      ],
-    },
-    {
-      title: 'Start a workout plan',
-      text: 'Duration, session length and level come first. The exercise list follows, and Start workout stays fixed below it.',
-      play: [
-        step('plans', 'Compare plans by length, session and focus', 'Workout tab with suggested plans', [90, 74]),
-        step('plan', 'Read the exercises and start', 'Stretching plan with four exercises and a Start workout button'),
-      ],
-    },
-  ],
-
-
-  systemTitle: 'Visual system',
-  system: 'I created the mark, colours and type. Purple means action and progress, and every other colour comes with a word.',
+  system: {
+    name: 'Brand',
+    title: 'One colour for action',
+    text: 'I created the mark, colours and type. Purple means action and progress, and every other colour comes with a word.',
+  },
 
   shot: {
     home: phone('phone-home.webp', 'Home: calories burned, steps, BMI and the next class with a Check in button'),

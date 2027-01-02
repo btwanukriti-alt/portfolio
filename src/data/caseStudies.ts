@@ -48,7 +48,7 @@ const JAADU = 'Hc75tMn9m8J1WDN1fHPiVd'
 export const CASE_STUDIES: CaseStudy[] = [
   {
     key: 'zync',
-    title: 'Designing one member app for check-ins, classes, training and health',
+    title: 'Your gym and your health in one app',
     hook: 'Zync is the member-facing app for a gym management platform. I designed the brand, the visual system and every screen in two months.',
     label: 'Product design',
     company: 'Pulsefit',
@@ -104,7 +104,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     key: 'pulsefit-crm',
-    title: 'Designing a gym CRM from first enquiry to renewal',
+    title: 'Gym management made easy',
     hook: 'Pulsefit gives gym teams one system for leads, members and daily operations. I was the first designer on the product.',
     label: 'Product design',
     company: 'Pulsefit',

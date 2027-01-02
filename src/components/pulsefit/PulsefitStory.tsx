@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import type { Project } from '@/data/projects'
 import type { Brand } from '@/data/galleries'
 import type { StoryImage } from '@/data/collegeErpStory'
-import { PULSEFIT as ERP } from '@/data/pulsefitStory'
+import { PULSEFIT as PF } from '@/data/pulsefitStory'
 import SiteHeader from '../SiteHeader'
 import Contact from '../Contact'
 import ShowcaseVideo from '../ShowcaseVideo'
@@ -11,81 +11,37 @@ import { Reveal, SplitReveal } from '../Reveal'
 import { FlowShot, type FlowStep } from '../college/ScreenMotion'
 import ScrollFrame, { type Pins } from './ScrollFrame'
 import ErpSideNav from '../college/ErpSideNav'
-import { AllWork, Decisions, MoreScreens } from '../story/StoryParts'
+import { AllWork, BACKDROP, BODY, CAP, Crop, FeatureHead, H2, H3, KICK, Made, MoreScreens, Needs, type Rect } from '../story/StoryParts'
 
-// Long-form Pulsefit (gym CRM) case study, built on the College ERP layout: a hero with the intro
-// video, a "little context" block with outcome cards, the problem through role cards and numbered
-// problems, key decisions, the final design
-// piece by piece with scrolling windows and click flows, a dark impact panel with comparisons from
-// the designs only, and a reflection. Copy is in pulsefitStory.ts.
-
-// [[...]] in the copy is a gap for Anu: shown as a marked placeholder until she fills it in.
-function Text({ children }: { children: string }) {
-  const parts = children.split(/(\[\[.*?\]\])/g)
-  return (
-    <>
-      {parts.map((p, i) =>
-        p.startsWith('[[') ? (
-          <mark key={i} className="rounded-[6px] bg-[#FFF4D6] px-1.5 py-0.5 text-[0.92em] text-[#8A5A00] outline-1 outline-offset-0 outline-dashed outline-[#E0B54A] [box-decoration-break:clone]">
-            {p.slice(2, -2)}
-          </mark>
-        ) : (
-          p
-        ),
-      )}
-    </>
-  )
-}
-
-const H2 = 'm-0 font-title text-[clamp(28px,3vw,42px)] leading-[1.1] font-bold tracking-[-0.03em] text-ink text-balance'
-const H3 = 'm-0 font-title text-[clamp(19px,1.5vw,22px)] leading-[1.3] font-semibold tracking-[-0.015em] text-ink'
-const BODY = 'm-0 text-[clamp(16px,1.15vw,18px)] leading-[1.65] text-[#3B3B40]'
-const KICK = 'm-0 text-[12px] leading-none font-semibold tracking-[0.12em] uppercase'
-const CAP = 'm-0 mt-3 text-[14px] leading-[1.5] text-muted'
+// Long-form Pulsefit (gym CRM) case study: what it is, what it has to keep track of, then one section
+// for each feature on the real screens, and the website. Copy is in pulsefitStory.ts.
 
 const NAV: [string, string][] = [
   ['overview', 'Overview'],
   ['problem', 'Problem'],
-  ['final', 'How it works'],
-  ['approach', 'Forms'],
+  ...PF.features.map((f): [string, string] => [f.id, f.name]),
+  ['website', PF.website.name],
 ]
 
-function Img({ image, className = '', eager = false }: { image: StoryImage; className?: string; eager?: boolean }) {
-  return (
-    <img
-      className={`block h-auto w-full ${className}`}
-      src={image.src}
-      width={image.width}
-      height={image.height}
-      alt={image.alt}
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-    />
-  )
-}
+type Motion =
+  | { kind: 'scroll'; pins?: Pins }
+  | { kind: 'flow'; label: string; steps: FlowStep[] }
+  | { kind: 'crop'; image: StoryImage; rect: Rect }
 
-// A screen on a tinted brand backdrop, like a product shot.
-function Stage({ image, caption }: { image: StoryImage; caption?: string }) {
+// A screen on the brand backdrop: a window the viewer scrolls, a click flow, or one part shown large.
+function Stage({ image, motion, caption = 'Sample data.' }: { image: StoryImage | null; motion: Motion; caption?: string }) {
   return (
     <Reveal as="figure" className="m-0">
-      <div className="rounded-[clamp(14px,1.6vw,22px)] bg-[linear-gradient(160deg,var(--c-accent),var(--c-deep))] p-[clamp(10px,2.6vw,36px)]">
-        <Img image={image} className="rounded-[clamp(8px,1vw,14px)] shadow-[0_20px_60px_rgba(4,10,30,0.35)]" />
+      <div className={BACKDROP}>
+        {motion.kind === 'scroll' && image && <ScrollFrame image={image} pins={motion.pins} />}
+        {motion.kind === 'flow' && <FlowShot steps={motion.steps} label={motion.label} />}
+        {motion.kind === 'crop' && (
+          <div className="overflow-hidden rounded-[clamp(8px,1vw,14px)] shadow-[0_20px_60px_rgba(4,10,30,0.35)]">
+            <Crop image={motion.image} rect={motion.rect} />
+          </div>
+        )}
       </div>
-      {caption && <figcaption className={CAP}>{caption}</figcaption>}
-    </Reveal>
-  )
-}
-
-type PieceMotion = { kind: 'scroll'; pins?: Pins } | { kind: 'flow'; label: string; steps: FlowStep[] }
-
-// A final screen: a window the viewer scrolls for tall screens, a cursor for an interaction.
-function MotionStage({ image, motion }: { image: StoryImage; motion: PieceMotion }) {
-  return (
-    <Reveal as="figure" className="m-0">
-      <div className="rounded-[clamp(14px,1.6vw,22px)] bg-[linear-gradient(160deg,var(--c-accent),var(--c-deep))] p-[clamp(10px,2.6vw,36px)]">
-        {motion.kind === 'scroll' ? <ScrollFrame image={image} pins={motion.pins} /> : <FlowShot steps={motion.steps} label={motion.label} />}
-      </div>
-      <figcaption className={CAP}>{motion.kind === 'scroll' ? 'Scroll to see the full screen. Sample data.' : `${motion.label} Sample data.`}</figcaption>
+      <figcaption className={CAP}>{motion.kind === 'scroll' ? 'Scroll to see the full screen. Sample data.' : motion.kind === 'flow' ? `${motion.label} Sample data.` : caption}</figcaption>
     </Reveal>
   )
 }
@@ -106,7 +62,6 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
     '--c-tint': brand.tint,
     '--c-pop': brand.pop,
   } as CSSProperties
-  const fact = (k: string) => ERP.facts.find(([t]) => t === k)?.[1] ?? ''
 
   return (
     <div className="min-h-screen overflow-x-clip bg-paper" style={vars}>
@@ -116,11 +71,11 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
       <header className="px-[var(--gutter)] pt-[104px] min-[1200px]:pt-[clamp(132px,18vh,180px)] text-center">
         <AllWork />
         <Reveal as="p" className={`${KICK} text-muted`}>
-          <Text>{ERP.chip}</Text>
+          {PF.chip}
         </Reveal>
-        <SplitReveal as="h1" className="m-0 mx-auto mt-5 max-w-[19ch] font-title text-[clamp(34px,4.6vw,64px)] leading-[1.06] font-bold tracking-[-0.035em] text-ink text-balance" text={ERP.title} />
+        <SplitReveal as="h1" className="m-0 mx-auto mt-5 max-w-[19ch] font-title text-[clamp(34px,4.6vw,64px)] leading-[1.06] font-bold tracking-[-0.035em] text-ink text-balance" text={PF.title} />
         <Reveal as="p" className="m-0 mx-auto mt-5 max-w-[56ch] text-[clamp(17px,1.4vw,20px)] leading-[1.5] text-muted" delay={150}>
-          {ERP.lede}
+          {PF.lede}
         </Reveal>
       </header>
       {/* For now the hero shows the existing intro video (older screens). Anu will replace it later. */}
@@ -147,73 +102,45 @@ export default function PulsefitStory({ project, brand }: { project: Project; br
         </aside>
 
         <div className="mx-auto w-full max-w-[860px] min-w-0">
-          {/* ---------- First, a little context ---------- */}
           <Section id="overview">
-            <h2 className={H2}>Project overview</h2>
-
-            <h3 className={`${H3} mt-10`}>About the product</h3>
-            <p className={`${BODY} mt-3`}>
-              {ERP.client} {ERP.priorities}
-            </p>
-
-            <dl className="m-0 mt-8 grid gap-x-8 gap-y-5 border-y border-line py-6 min-[560px]:grid-cols-3">
-              {(['Scope', 'Platform'] as const).map((k) => (
-                <div key={k}>
-                  <dt className={`${KICK} text-muted`}>{k}</dt>
-                  <dd className="m-0 mt-2 text-[15px] leading-[1.5] font-medium text-ink">
-                    <Text>{fact(k)}</Text>
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <h2 className={H2}>{PF.aboutTitle}</h2>
+            <p className={`${BODY} mt-5`}>{PF.about}</p>
+            <h3 className={`${H3} mt-10`}>{PF.madeTitle}</h3>
+            <Made items={PF.made} />
           </Section>
 
-          {/* ---------- Problem ---------- */}
           <Section id="problem">
-            <h2 className={H2}>{ERP.oldTitle}</h2>
-            <p className={`${BODY} mt-6`}>{ERP.oldIntro}</p>
-
-            <h3 className={`${H3} mt-14`}>{ERP.problemsTitle}</h3>
-            <ol className="m-0 mt-8 grid list-none gap-5 p-0 min-[701px]:grid-cols-3">
-              {ERP.problems.map((p, i) => (
-                <Reveal as="li" key={p.title} className="rounded-[18px] border border-line bg-white p-[clamp(20px,2vw,26px)]">
-                  <span className="grid size-9 place-items-center rounded-full bg-[var(--c-soft)] font-title text-[15px] font-bold text-[var(--c-accent)]">{i + 1}</span>
-                  <p className="m-0 mt-5 font-title text-[19px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink">{p.title}</p>
-                  <p className="m-0 mt-2 text-[15px] leading-[1.6] text-muted">
-                    <Text>{p.text}</Text>
-                  </p>
-                </Reveal>
-              ))}
-            </ol>
+            <h2 className={H2}>{PF.problemTitle}</h2>
+            <p className={`${BODY} mt-5`}>{PF.problemIntro}</p>
+            <Needs items={PF.needs} />
           </Section>
 
-          {/* ---------- Final design ---------- */}
-          <Section id="final">
-            <h2 className={H2}>{ERP.finalTitle}</h2>
-            <p className={`${BODY} mt-6`}>{ERP.finalIntro}</p>
-            <ol className="m-0 mt-10 grid list-none gap-[clamp(64px,10vh,112px)] p-0">
-              {ERP.pieces.map((p, i) => (
-                <li key={p.title}>
-                  <h3 className={H3}>
-                    {i + 1}. {p.title}
-                  </h3>
-                  <p className={`${BODY} mt-4`}>{p.text}</p>
-                  {p.image && (
-                    <div className="mt-7">
-                      {'motion' in p && p.motion ? <MotionStage image={p.image} motion={p.motion} /> : <Stage image={p.image} />}
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ol>
-            <MoreScreens title={ERP.moreTitle} items={ERP.more} />
-          </Section>
-          {/* ---------- Approach: principles and the drill-down loop ---------- */}
-          <Section id="approach">
-            <h2 className={H2}>{ERP.decisionsTitle}</h2>
-            <Decisions items={ERP.decisions} plainTrade />
-          </Section>
+          {PF.features.map((f) => (
+            <Section key={f.id} id={f.id}>
+              <FeatureHead name={f.name} title={f.title} text={f.text} />
+              <div className="mt-8">
+                <Stage image={f.image} motion={f.motion} />
+              </div>
+              {f.detail && (
+                <div className="mt-14">
+                  <h3 className={H3}>{f.detail.title}</h3>
+                  <p className={`${BODY} mt-2`}>{f.detail.text}</p>
+                  <div className="mt-7">
+                    <Stage image={f.detail.image} motion={f.detail.motion} />
+                  </div>
+                </div>
+              )}
+            </Section>
+          ))}
 
+          <MoreScreens title={PF.moreTitle} items={PF.more} />
+
+          <Section id="website">
+            <FeatureHead name={PF.website.name} title={PF.website.title} text={PF.website.text} />
+            <div className="mt-8">
+              <Stage image={null} motion={PF.website.motion} caption="The top of the website's home page." />
+            </div>
+          </Section>
         </div>
       </main>
 

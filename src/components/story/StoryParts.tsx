@@ -51,6 +51,50 @@ export function Crop({ image, rect }: { image: StoryImage; rect?: Rect }) {
   )
 }
 
+export type Need = { title: string; text: string; answer: string }
+
+// The head of a feature section: its name, the point it makes, then how it works.
+export function FeatureHead({ name, title, text }: { name: string; title: string; text: string }) {
+  return (
+    <>
+      <p className="m-0 mb-3 text-[15px] leading-[1.4] font-semibold text-[var(--c-accent)]">{name}</p>
+      <h2 className={H2}>{title}</h2>
+      <p className={`${BODY} mt-5`}>{text}</p>
+    </>
+  )
+}
+
+// What the product has to cover on the left, what the design does about it on the right.
+export function Needs({ items }: { items: readonly Need[] }) {
+  return (
+    <ul className="m-0 mt-8 list-none border-t border-line p-0">
+      {items.map((n) => (
+        <Reveal as="li" key={n.title} className="grid gap-x-8 gap-y-3 border-b border-line py-6 min-[701px]:grid-cols-2">
+          <div>
+            <p className="m-0 font-title text-[18px] leading-[1.35] font-semibold tracking-[-0.01em] text-ink">{n.title}</p>
+            <p className="m-0 mt-1.5 text-[16px] leading-[1.6] text-[#3B3B40]">{n.text}</p>
+          </div>
+          <p className="m-0 self-center border-l-2 border-[var(--c-accent)] pl-4 text-[16px] leading-[1.55] font-medium text-ink">{n.answer}</p>
+        </Reveal>
+      ))}
+    </ul>
+  )
+}
+
+// What was designed, as short labelled facts.
+export function Made({ items }: { items: readonly [string, string][] }) {
+  return (
+    <dl className="m-0 mt-5 grid gap-x-8 gap-y-6 border-y border-line py-6 min-[560px]:grid-cols-2">
+      {items.map(([k, v]) => (
+        <div key={k}>
+          <dt className={`${KICK} text-muted`}>{k}</dt>
+          <dd className="m-0 mt-2 text-[15px] leading-[1.5] font-medium text-ink">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
 // Who uses it: the question each person brings leads, because the design answers the question.
 export function Roles({ roles }: { roles: readonly Role[] }) {
   return (
