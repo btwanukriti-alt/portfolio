@@ -72,14 +72,14 @@ const TERMINAL_PLAY: Act[] = [
   { k: 'move', cam: null, at: [860, 610], note: 'The whole read happens on one screen.', hold: 1200 },
 ]
 
-// Quant Lab build: a typed rule compiles into a card, and the card runs as a backtest.
+// Quant Lab build: a typed idea compiles into an editable strategy card, and the card runs as a backtest.
 const BUILD_PLAY: Act[] = [
   { k: 'show', image: SHOT.buildEmpty, note: 'A trader has an idea to test.', hold: 700 },
   { k: 'click', cam: [470, 640, 1440, 900], at: [760, 833], focus: [492, 809, 1385, 857], note: 'They click the text box.' },
-  { k: 'type', box: [496, 813, 1338, 852], text: 'Buy when Regime flips to breakout and price is above value-area-high with fragility under 0.5, take profit 2%, stop 1%', enable: [1345, 817, 1377, 849], note: 'They write the rule in their own words.' },
+  { k: 'type', box: [496, 813, 1338, 852], text: 'Buy when Regime flips to breakout and price is above value-area-high with fragility under 0.5, take profit 2%, stop 1%', enable: [1345, 817, 1377, 849], note: 'They describe the idea in their own words.' },
   { k: 'click', at: [1361, 833], note: 'They send it.', hold: 300 },
-  { k: 'show', cam: null, image: SHOT.build, wipe: [485, 205, 1392, 715], note: 'The rule compiles into a strategy card.', hold: 1000 },
-  { k: 'hover', cam: [480, 200, 1420, 720], at: [900, 452], box: [543, 418, 1372, 455], note: 'Each line shows how the AI read the rule, so a mistake is easy to catch.', hold: 2800 },
+  { k: 'show', cam: null, image: SHOT.build, wipe: [485, 205, 1392, 715], note: 'The idea becomes a strategy card.', hold: 1000 },
+  { k: 'hover', cam: [480, 200, 1420, 720], at: [900, 452], box: [543, 418, 1372, 455], note: 'Each line shows how the AI read the idea: entry, exits, size and market.', hold: 2800 },
   { k: 'click', at: [1333, 676], note: 'The card is right, so they run it.', hold: 300 },
   { k: 'show', cam: null, image: SHOT.backtest, wipe: [485, 185, 1392, 765], note: 'The backtest leads with the key numbers.', hold: 1800 },
   { k: 'hover', cam: [480, 460, 1420, 900], at: [840, 700], box: [728, 669, 931, 764], note: 'Split by regime, the return comes mostly from breakouts.', hold: 3000 },
@@ -113,7 +113,7 @@ export const ALZ = {
   name: 'Alzyon',
   chip: 'Alzyon Tech Solutions, freelance, 2026',
   title: 'An AI platform where crypto traders test an idea before they trade it',
-  lede: 'Alzyon is an intelligence layer for crypto traders. It brings professional charting, AI research and round-the-clock market monitoring into one place. I designed the entire product, its website and its motion.',
+  lede: 'Alzyon is an intelligence layer for crypto traders. It brings professional charting, AI research and round-the-clock market monitoring into one place. I redesigned the entire product and designed its website and motion.',
 
   // ---------- Overview ----------
   aboutTitle: 'About the product',
@@ -121,10 +121,10 @@ export const ALZ = {
     'Alzyon has two sides. The terminal shows the market: charts, alerts, a journal and an AI chatbot. Quant Lab is where a trader researches and tests strategies.',
     'In Quant Lab, a trader types an idea in plain English. They get back a full strategy, tested on past data, with its win rate and returns. It is saved to a library, where they can compare it with others later.',
   ],
-  madeTitle: 'What I designed',
+  madeTitle: 'What I worked on',
   made: [
-    ['Product', "Terminal, Quant Lab, trader's journal, chatbot and alerts"],
-    ['Brand and system', 'Marketing website, design system and motion'],
+    ['Redesigned', "Terminal, Quant Lab, trader's journal, chatbot and alerts"],
+    ['Designed', 'Marketing website, design system and motion'],
     ['Screens', 'Desktop, tablet and mobile'],
     ['Timeline', 'June to August 2026'],
   ] as [string, string][],
@@ -202,14 +202,14 @@ export const ALZ = {
     {
       name: 'Quant Lab: Build and backtest',
       title: 'Turn an idea into a strategy with a win rate',
-      text: 'The typed idea becomes a set of rules. Quant Lab tests them on past data and returns the win rate, total return and drawdown. A form does the same job for traders who prefer to click.',
+      text: 'The typed idea becomes an editable strategy. Quant Lab tests it on past data and returns the win rate, total return and drawdown. A form does the same job for traders who prefer to click.',
       image: SHOT.backtest,
       play: BUILD_PLAY,
       details: [
         {
-          title: 'Check the rules before the test',
-          text: 'The idea comes back as a card with entry, exit, sizing and scope. Edit sits next to Run.',
-          image: img('d2-card.webp', 510, 'A typed rule turned into a strategy card with Copy, Edit and Run', 902),
+          title: 'Edit the strategy before the test',
+          text: 'The idea comes back as a draft: when to enter, when to exit, how much to risk and in which market. The trader can edit it, then run the test.',
+          image: img('d2-card.webp', 510, 'A typed idea turned into a strategy card with Copy, Edit and Run', 902),
         },
         {
           title: 'Results for each kind of market',
